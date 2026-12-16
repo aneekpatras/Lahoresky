@@ -1,0 +1,26 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "vendor:copy": "node -e \"const fs=require('fs');const v=require('./node_modules/libphonenumber-js/package.json').version;const d='public/vendor/libphonenumber-js/'+v;fs.mkdirSync(d,{recursive:true});fs.copyFileSync('node_modules/libphonenumber-js/bundle/libphonenumber-js.min.js',d+'/libphonenumber-js.min.js');console.log('copied',d)\""
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "pixelmatch": "^7.2.0",
+        "playwright": "^1.66.0",
+        "pngjs": "^7.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "libphonenumber-js": "1.13.18"
+    }
+}
