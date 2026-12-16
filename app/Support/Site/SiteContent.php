@@ -34,7 +34,7 @@ class SiteContent
 
     public function option(string $name, mixed $default = ''): mixed
     {
-        $this->options ??= Option::pluck('value', 'key')->all();
+        $this->options ??= SiteCache::remember('options', fn () => Option::pluck('value', 'key')->all());
 
         return $this->options[$name] ?? $default;
     }
@@ -202,7 +202,7 @@ class SiteContent
     /** All categories keyed by id, in name order (wp_get_object_terms / get_terms default). */
     public function allCategories(): Collection
     {
-        return Category::orderBy('name')->get()->keyBy('id');
+        return SiteCache::categories();
     }
 
     /** get_category_link(): /category/parent/child/ */

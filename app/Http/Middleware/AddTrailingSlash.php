@@ -17,7 +17,7 @@ class AddTrailingSlash
     public function handle(Request $request, Closure $next): Response
     {
         $path = parse_url($request->getRequestUri(), PHP_URL_PATH) ?? '/';
-        if ($request->isMethodSafe() && $path !== '/' && ! str_ends_with($path, '/')
+        if ($request->isMethodSafe() && $path !== '/' && ! str_ends_with($path, '/') && ! is_backend_path($path)
             && ! preg_match('~\.[A-Za-z0-9]{1,5}$~', $path) && ! in_array($path, self::EXCLUDE, true)) {
             $query = $request->getQueryString();
 

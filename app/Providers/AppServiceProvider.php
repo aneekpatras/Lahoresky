@@ -42,6 +42,13 @@ class AppServiceProvider extends ServiceProvider
             \Illuminate\Cache\RateLimiting\Limit::perDay(30)->by($r->ip()),
         ]);
         \Illuminate\Support\Facades\RateLimiter::for('comments', fn (\Illuminate\Http\Request $r) => \Illuminate\Cache\RateLimiting\Limit::perHour(20)->by($r->ip()));
+        // any content change makes cached site data (options, categories) fresh again
+        foreach ([\App\Models\Post::class, \App\Models\Property::class, \App\Models\Page::class, \App\Models\Category::class,
+            \App\Models\Tag::class, \App\Models\Media::class, \App\Models\Menu::class, \App\Models\MenuItem::class,
+            \App\Models\Option::class, \App\Models\Slider::class, \App\Models\Testimonial::class, \App\Models\Seo::class,
+            \App\Models\Comment::class] as $model) {
+            $model::observe(\App\Observers\ContentObserver::class);
+        }
         Relation::enforceMorphMap(['post' => \App\Models\Post::class, 'property' => \App\Models\Property::class,
             'page' => \App\Models\Page::class]);
         //

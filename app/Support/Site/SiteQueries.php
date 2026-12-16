@@ -83,7 +83,7 @@ class SiteQueries
     /** All categories keyed by id (name order). */
     public function allCategories(): Collection
     {
-        return $this->categories ??= Category::orderBy('name')->get()->keyBy('id');
+        return $this->categories ??= SiteCache::categories();
     }
 
     /** get_categories() defaults: non-empty (or with a non-empty descendant), by name. */

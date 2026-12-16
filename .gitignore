@@ -59,3 +59,7 @@ __pycache__/
 /tools/convert/private_literals.py
 # local agent tooling state
 /.omc/
+# Filament/Livewire assets, published by "php artisan filament:upgrade" (composer post-autoload-dump)
+/public/css/filament/
+/public/js/filament/
+/public/fonts/filament/

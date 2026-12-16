@@ -15,6 +15,16 @@ class Post extends Model
 
     protected $casts = ['oembed_cache' => 'array', 'old_slugs' => 'array', 'published_at' => 'datetime', 'modified_at' => 'datetime'];
 
+    /** WordPress deletes a post's term relationships and comments with it (wp_delete_post). */
+    protected static function booted(): void
+    {
+        static::deleting(function (self $item) {
+            $item->categories()->detach();
+            $item->tags()->detach();
+            Comment::where('commentable_type', $item->getMorphClass())->where('commentable_id', $item->getKey())->delete();
+        });
+    }
+
     public function wpPostType(): string
     {
         return 'post';

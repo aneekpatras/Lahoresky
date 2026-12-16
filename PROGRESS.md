@@ -439,6 +439,114 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 9. **Tag links in posts**: every post still links its tags (`/tag/…/`, as on live), and those URLs now answer 410. Remove the links in the final polish step (it changes the post markup).
 10. **Staging**: serve `Disallow: /` from robots.txt when `APP_ENV` is not production, so a test copy is never indexed.
 
+## Step 7: Filament admin panel (in progress)
+
+### 7.1 Install ✅
+- **Filament v5.12.6** (latest stable on Packagist, released 2026-12-12; requires PHP ^8.2 and `illuminate/* ^11.28|^12|^13`), Livewire 4.4.13. Plus `pragmarx/google2fa-qrcode` 4.0 for the app 2FA QR code. Panel `admin` in `app/Providers/Filament/AdminPanelProvider.php`; assets in `public/{css,js,fonts}/filament/` (git-ignored, rebuilt by `php artisan filament:assets` on `composer install`).
+
+### Security ✅
+- **Address:** not `/admin`. `ADMIN_PATH` in `.env` (8–40 chars, `a-z0-9-`, not a site slug or a reserved word). Without it, a path derived from `APP_KEY` (`cms-` + 10 hex chars). `php artisan admin:create` prints it. `/admin/`, `/wp-admin/` answer the themed 404. The site middlewares (`LegacyRedirects`, `AddTrailingSlash`) skip the admin, `/livewire*` and `/filament/*` paths.
+- **Role:** `users.role` (default `none`, not mass-assignable); `User::canAccessPanel()` is true only for `admin`. A non-admin with a correct password gets the normal "credentials do not match" error (Filament checks this before 2FA), and a logged-in non-admin gets 403.
+- **2FA required:** app authentication (Google Authenticator etc.) with recovery codes; `isRequired: true`, so an admin without 2FA is sent to the set-up page before anything else. Secret and recovery codes are stored encrypted (`APP_KEY`).
+- **Rate limiting:** 5 login attempts per minute per IP (Filament), separate limit on the 2FA code.
+- **No default credentials:** no seeder user. The factory password is random. The first admin comes from `php artisan admin:create` (interactive only: name, email, password asked twice and hidden; min. 12 chars with upper/lower case, digits and symbols).
+- **Owner action:** add `ADMIN_PATH` to `.env` (optional but recommended), then run `php artisan admin:create`, open the printed address, log in, and scan the QR code. Store the recovery codes offline.
+
+### Cache refresh on save ✅
+- `App\Support\Site\SiteCache`: cross-request cache (options, categories) under a version key. `App\Observers\ContentObserver` bumps the version on every save/delete of any content model, so the next request rebuilds. Only plain arrays are cached (Laravel 13 refuses to unserialize objects by default; this was a real 500 on `/blogs/` with the database cache store, now fixed and covered by `SiteCacheTest`).
+- `App\Support\Site\TermCounts::refresh()` recomputes category/tag counts the WordPress way after a post/property save or delete. The result equals the imported counts (checked, 0 changes).
+
+### Block content editing (shared by posts and properties) ✅
+- WordPress post content is block markup. `App\Support\Wp\Blocks` splits it losslessly into top-level blocks (WordPress's own delimiter regex; 54/54 posts re-join byte-identical). `App\Support\Wp\BlockEditor` maps each block to a form item:
+  - Paragraph, Heading (H1–H6), List: rich text with bold/italic/strike/link;
+  - Image: media picker, size, alt;
+  - Block HTML: anything else (galleries, buttons, embeds, tables…), edited as markup.
+- **An untouched block is saved as its original bytes.** Only an edited block is re-serialized, in the same markup WordPress's editor writes (`<!-- wp:paragraph -->`, `class="wp-block-heading"`, `wp-image-ID`, size URL…). The comparison accounts for the rich editor's own HTML normalization (Filament casts the state twice before saving).
+- **Verified:** an untouched save through the real admin form of **all 54 posts and 44 properties** leaves every stored column and category byte-identical (one-off check; the permanent tests cover one post and one property).
+- Edited lists are written in today's WordPress form (`class="wp-block-list"`); the renderer already adds that class, so the page output is the same.
+- Admins may enter raw block HTML (like WordPress's `unfiltered_html` for administrators). Only admins with 2FA can reach the form.
+
+### 7.2a Posts resource ✅
+- List: title, categories, status, date; search; filters by status and category; newest first.
+- Form: title (slug suggested from it on create), slug, block content, excerpt, status (Published/Draft), publish date (seconds kept, so imported dates never shift), comments open/closed, featured image (media picker), categories, tags (existing tags; tag archives are 410).
+- Save follows WordPress:
+  - an empty publish date is set to now when publishing;
+  - `modified_at` changes only when a field really changed (sitemap `lastmod`);
+  - a changed slug of a published post is kept in `old_slugs`, so the old URL 301s;
+  - a new post gets a new WordPress ID, the highest ID over posts, pages, properties, media, sliders, testimonials and menu items + 1, so `?p=ID` shortlinks and printed IDs never clash;
+  - term counts and the cache are refreshed.
+- Slug rules: lowercase/digits/hyphens, unique, and not a page slug or a site path (`about-us`, `category`, `blogs`, the admin path…), because posts share the `/{slug}/` space with pages. An imported slug that already collides (post 206 `our-location`) can still be saved unchanged.
+- Delete also removes the post's category/tag links and comments (as `wp_delete_post`).
+- **HTML sweep: 0 differences** (167 URLs).
+
+### 7.2b Properties resource ✅
+- List: title, type, bedroom, floors, price, status, date; filters by status, type, bedroom, project.
+- Form: the WordPress "Apartment Details" meta box with the same options and stored values:
+  - Type: Commercial/Residential;
+  - Bedroom: Studio, 1 bed, 2 bed, 3 bed, Penthouses;
+  - Floors: Any = `0`, 1–15;
+  - Project: `lahoresky`/`bahriasky`;
+  - text fields: price, unit size, address, logo image URL, ads image URL.
+  
+  Also: title, slug (`/property-item/{slug}/`), status, date, comments, featured image, categories, excerpt, content (collapsed; all 44 properties have empty content).
+- Meta saved as WordPress did (`sanitize_text_field`): trimmed strings, `''` when empty. Fields that were never saved (`project` null on imported items) stay null while left empty, so an untouched save changes nothing. The `/property/` filters keep comparing the exact strings.
+- **HTML sweep: 0 differences** (167 URLs).
+
+### Tests (Step 7 so far)
+- `AdminAccessTest` (8):
+  - the panel is not at `/admin` or `/wp-admin`;
+  - guests are redirected to the login page;
+  - non-admins get 403 and cannot log in;
+  - an admin without 2FA is sent to the 2FA set-up;
+  - an admin with 2FA gets in, and login asks for the code;
+  - the 6th login attempt in a minute is refused.
+- `AdminContentTest` (8):
+  - an untouched post save and an untouched property save are byte-identical (database and rendered page);
+  - an edited paragraph is written as WordPress block markup and shows on the page (cache refreshed);
+  - a slug change 301s the old URL;
+  - a post slug can't take a page address;
+  - a new post gets the next WordPress ID and updates the category count and archive;
+  - property meta is saved as WordPress strings and the `/property/` filter finds it;
+  - a new property can be created.
+- `SiteCacheTest` (2). Full suite: **69 tests, 1,819 assertions, all pass**. No email or password literals: users come from the factory with random passwords.
+
+### Sweep tooling
+- `tools/snapshot/sweep.py baseline|compare <base>`: fetches every saved live URL + every sitemap URL + sitemap/robots (167) and compares byte for byte with a baseline from the approved commit, served from a separate `git worktree` with its own `vendor/`. The server address is normalized in every form (plain, JSON-escaped, URL-encoded in share links).
+- Found while building the baseline: some source files in the working folder had Windows (CRLF) line endings, which the repository (`.gitattributes eol=lf`) stores as LF. A clean checkout therefore rendered a few whitespace bytes differently. The working files were converted to LF (no content change; live serves LF too).
+
+### 7.3 Pages: what is editable today (analysis, no view changed)
+- Every page's **title** is in the `pages` table, but most page *text* is in the Blade views. Only `why-choose-us` (block content) and `our-project` (Elementor data) have their body in the database. The other 16 published pages have empty content (as in WordPress, where the text was in theme templates or Elementor).
+- Text hard-coded in views (approximate words / headings / images):
+
+| Page | Words | Headings | Images | Already from the database |
+|---|---|---|---|---|
+| Home | ~390 | 26 | 35 | sliders, testimonials, latest posts |
+| about-us | 341 | 5 | 3 | testimonials |
+| contact-us | 62 | 3 | 8 | – |
+| blogs | 14 | 4 | 0 | the post lists |
+| lahore-sky-project | 1,617 | 23 | 68 | – |
+| dfo-mall | 767 | 19 | 16 | – |
+| food-court | 686 | 15 | 8 | – |
+| it-park | 875 | 19 | 18 | – |
+| studio-and-1-bedroom-apartments | 821 | 21 | 18 | – |
+| residential-appartments | 578 | 17 | 14 | – |
+| hotel-appartments | 888 | 21 | 15 | – |
+| thank-you | 59 | 2 | 13 | – |
+| lahore-sky-live | 518 | 4 | 0 | construction sliders, live video option |
+| privacy-policy | 663 | 1 | 0 | heading |
+| our-location | 17 | 2 | 0 | (map iframe) |
+| property | ~650 (incl. filter labels) | 7 | 7 | the property list |
+| why-choose-us | – | – | – | **all** (block content: editable with the block editor) |
+| our-project | – | – | – | **all** (Elementor JSON: read-only in the admin) |
+
+- **Proposal (waiting for owner approval; no view changed yet): editable page sections.**
+  - A `page_sections` table: page, key, type (text / inline rich text / image / link / video URL), value.
+  - Each hard-coded text, image, link or video in a page view becomes one keyed section. The view prints the stored value in exactly the same place and markup, so only the words, image or link change, never the HTML structure or CSS classes.
+  - Seeded from the current views, so the first render is byte-identical (proved with the sweep: 0 differences per page).
+  - The admin gets a "Pages" resource with one form per page, grouped by the page's own blocks (hero, each content block…). Repeated blocks (feature cards, floor lists) have a fixed number of items at first.
+  - Order of work: the long content pages first, then home/about, then the small pages.
+  - Options: leave thank-you, contact-us, our-location and the blogs/property headers hard-coded. our-project stays read-only (Elementor JSON).
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:

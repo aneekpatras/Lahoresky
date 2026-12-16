@@ -43,6 +43,12 @@ return [
     ],
 
 
+    // Admin panel (Filament). The URL path must not be guessable: never "admin". Empty or reserved -> a path derived
+    // from APP_KEY is used instead (see admin_path(); `php artisan admin:create` prints the URL).
+    'admin' => [
+        'path' => env('ADMIN_PATH', ''),
+    ],
+
     // Facebook app key used in the blog "share" login-redirect links (was hard-coded in blog-page.php).
     'share' => [
         'facebook_app_id' => env('FACEBOOK_SHARE_APP_ID', ''),

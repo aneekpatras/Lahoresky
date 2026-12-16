@@ -18,10 +18,10 @@ class LegacyRedirects
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->isMethodSafe()) {
+        $path = parse_url($request->getRequestUri(), PHP_URL_PATH) ?? '/';
+        if (! $request->isMethodSafe() || is_backend_path($path)) {
             return $next($request);
         }
-        $path = parse_url($request->getRequestUri(), PHP_URL_PATH) ?? '/';
         $query = $request->getQueryString();
 
         if ($to = $this->resolver->beforeRouting($path, $request->query())) {
