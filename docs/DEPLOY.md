@@ -30,7 +30,7 @@ Start from `.env.production.example` (committed; key names and safe defaults onl
 - **Mail:** `MAIL_MAILER`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`. The template is set for Gmail (`smtp`, `smtp.gmail.com`, `587`, `MAIL_SCHEME=null` = STARTTLS, the sending address as username and from). `MAIL_PASSWORD` is a Gmail **app password** (Google account → Security → 2-Step Verification → App passwords), never the account password; it is added by hand. Admin 2FA codes depend on mail. Locally `MAIL_MAILER=log` writes each email, code included, to `storage/logs/laravel.log`.
 - **Site contact data:** `SITE_PHONE_PRIMARY`, `SITE_PHONE_SECONDARY`, `SITE_EMAIL`, `SITE_PRIVACY_EMAIL`, `SITE_WHATSAPP`, `FORMS_DEFAULT_DIAL_CODE`.
 - **Tracking:** `GTM_ID`, `GTM_NOSCRIPT_ID`, `GOOGLE_TAG_ID`, `META_PIXEL_ID`, `GOOGLE_ADS_CONVERSION`, `TAWK_PROPERTY_ID`, `FACEBOOK_SHARE_APP_ID`.
-- **Forms:** `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`, `LEADS_NOTIFY_TO`, `LEADS_WEBHOOK_URL`, `LEADS_PROPERTY_WEBHOOK_URL`.
+- **Forms:** `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`, `LEADS_NOTIFY_TO`, `LEADS_WEBHOOK_URL`, `LEADS_PROPERTY_WEBHOOK_URL`, `LEADS_WEBHOOK_ENABLED`. The CRM (Make.com) webhook is called only when `LEADS_WEBHOOK_ENABLED=true` (production template); everywhere else leave it `false`, so test leads are marked "skipped" and never reach the CRM. `launch:check` fails in production unless it is `true` and both webhook URLs are set. Lead mails and the webhook are queued: they need the queue worker (section 4).
 
 `.env` is never committed; keep a copy in the team's password manager.
 
@@ -91,7 +91,7 @@ php artisan queue:restart
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=warning`, HTTPS forced, `APP_URL` correct (compare `.env` with `.env.production.example`).
 - [ ] All `.env` keys of section 3 filled; contact data, tracking IDs and webhooks show correctly (view source of the home page, test the forms).
 - [ ] `php artisan test` passed on a staging copy; HTML sweep 0 differences against the last approved baseline.
-- [ ] A test lead from each form arrives by email and in the CRM; the queue worker is running.
+- [ ] A test lead from each form arrives by email and in the CRM (`LEADS_WEBHOOK_ENABLED=true`); the queue worker is running.
 - [ ] A test comment (wait a few seconds before sending; the form refuses instant posts and filled honeypots) shows in admin → Comments as pending.
 - [ ] Admin created, 2FA working, `ADMIN_PATH` set; logins limited to 5 a minute per IP and per IP+email; `/wp-admin` and `/wp-login.php` answer 404.
 - [ ] Uploads complete; `/sitemap.xml` and `/robots.txt` correct; old URLs redirect (301) as planned.

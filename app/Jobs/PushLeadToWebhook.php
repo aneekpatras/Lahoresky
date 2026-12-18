@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Http;
 /**
  * Sends the lead to the CRM webhook with the same JSON body live sent (so the receiving side needs no change).
  * Contact-type forms use LEADS_WEBHOOK_URL, the property inquiry uses LEADS_PROPERTY_WEBHOOK_URL.
- * An empty URL marks the lead "skipped". Non-200 answers are retried with backoff, then marked "failed".
+ * Disabled (LEADS_WEBHOOK_ENABLED not true, the default) or an empty URL marks the lead "skipped" without any call.
+ * Non-200 answers are retried with backoff, then marked "failed".
  */
 class PushLeadToWebhook implements ShouldQueue
 {
@@ -32,7 +33,7 @@ class PushLeadToWebhook implements ShouldQueue
             return;
         }
         $url = (string) config($this->lead->isPropertyInquiry() ? 'site.leads.property_webhook_url' : 'site.leads.webhook_url');
-        if ($url === '') {
+        if (config('site.leads.webhook_enabled') !== true || $url === '') {
             $this->lead->forceFill(['webhook_status' => 'skipped'])->save();
 
             return;

@@ -766,6 +766,11 @@ What changed compared with the live site (and the approved baseline):
 - Chosen as the safest option: filter on output (covers imported and future content, including raw HTML blocks); existing content has no script/style/iframe/form, so all 117 records render identically (test). Not covered (not Posts/Properties): testimonials and page-section texts, which are still printed raw from admin input.
 - Tests `SafeHtmlTest` (34 attack payloads, byte-identical safe HTML, every imported record unchanged, end-to-end admin → site). Sweep 167 URLs, 0 differences.
 
+### 7.12 Lead webhook switch ✅
+- Cause of missing lead mails locally: `LEADS_NOTIFY_TO` empty and no queue worker (16 lead jobs waiting; none failed). The webhook URLs pointed at the real Make.com scenario, so a local worker would have pushed test leads to the CRM.
+- `PushLeadToWebhook` now calls the webhook only when `LEADS_WEBHOOK_ENABLED=true` (`config('site.leads.webhook_enabled')`, parsed as boolean); otherwise the lead is marked "skipped" with no request. `.env.example` false, `.env.production.example` true. launch:check (19 checks): FAIL in production unless enabled and both URLs set (names only). DEPLOY.md section 3 note.
+- Local data: the 16 pending jobs (8 notification, 8 webhook) deleted; the 8 local leads kept, webhook status set to "skipped". Tests in `LeadFormsTest`, `LaunchCheckTest`, `GoLiveHardeningTest`.
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:

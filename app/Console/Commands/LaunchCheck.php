@@ -108,6 +108,15 @@ class LaunchCheck extends Command
                 return [$missing === [], $missing ? 'missing: '.implode(', ', $missing) : ''];
             },
             'LEADS_NOTIFY_TO is set' => fn () => [config('site.leads.notify_to') !== [], ''],
+            'Lead webhook (CRM) is enabled and both URLs are set' => function () use ($filled) {
+                $missing = array_keys(array_filter([
+                    'LEADS_WEBHOOK_ENABLED=true' => config('site.leads.webhook_enabled') !== true,
+                    'LEADS_WEBHOOK_URL' => ! $filled(config('site.leads.webhook_url')),
+                    'LEADS_PROPERTY_WEBHOOK_URL' => ! $filled(config('site.leads.property_webhook_url')),
+                ]));
+
+                return [$missing === [], $missing ? 'missing: '.implode(', ', $missing) : ''];
+            },
             'reCAPTCHA keys are set' => function () use ($filled) {
                 $missing = array_keys(array_filter(['RECAPTCHA_SITE_KEY' => ! $filled(config('site.recaptcha.site_key')),
                     'RECAPTCHA_SECRET_KEY' => ! $filled(config('site.recaptcha.secret_key'))]));

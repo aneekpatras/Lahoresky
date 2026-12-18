@@ -131,7 +131,9 @@ class GoLiveHardeningTest extends TestCase
             'MAIL_USERNAME' => $sender, 'MAIL_PASSWORD' => ''] as $key => $value) {
             $this->assertSame($value, $prod->get($key), $key);
         }
-        foreach ($prod->except(['MAIL_HOST', 'MAIL_USERNAME']) as $key => $value) {
+        $this->assertSame('true', $prod->get('LEADS_WEBHOOK_ENABLED'), 'the CRM webhook is on in production');
+        $this->assertSame('false', $parse('.env.example')->get('LEADS_WEBHOOK_ENABLED'), 'and off by default elsewhere');
+        foreach ($prod->except(['MAIL_HOST', 'MAIL_USERNAME', 'LEADS_WEBHOOK_ENABLED']) as $key => $value) {
             if (preg_match('/PASSWORD|SECRET|_KEY$|TOKEN|_ID$|WEBHOOK|EMAIL|PHONE|WHATSAPP|NOTIFY|USERNAME|CONVERSION|^APP_URL$|^MAIL_HOST$/', $key)) {
                 $this->assertSame('', $value, "$key must be empty in the template");
             }

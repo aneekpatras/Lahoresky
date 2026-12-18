@@ -31,6 +31,7 @@ class LeadFormsTest extends TestCase
         config([
             'site.leads.webhook_url' => 'https://crm.example.test/hook',
             'site.leads.property_webhook_url' => 'https://crm.example.test/property-hook',
+            'site.leads.webhook_enabled' => true,
             'site.leads.notify_to' => ['sales@example.test'],
             'site.recaptcha.secret_key' => '',
         ]);
@@ -147,6 +148,42 @@ class LeadFormsTest extends TestCase
         $skip = Lead::create(['form' => 'contact', 'name' => 'C', 'email' => 'c@example.test']);
         (new PushLeadToWebhook($skip))->handle();
         $this->assertSame('skipped', $skip->fresh()->webhook_status);
+    }
+
+    /** LEADS_WEBHOOK_ENABLED not true (the default): no call at all, the lead is marked "skipped". */
+    public function test_webhook_is_skipped_unless_enabled(): void
+    {
+        Http::fake(); // and preventStrayRequests() from setUp
+        foreach ([false, null, 'true', 1] as $value) { // only the boolean true (from LEADS_WEBHOOK_ENABLED=true) enables it
+            config(['site.leads.webhook_enabled' => $value]);
+            $lead = Lead::create(['form' => 'contact', 'name' => 'A', 'email' => 'a@example.test']);
+            $property = Lead::create(['form' => 'property_inquiry', 'name' => 'B', 'email' => 'b@example.test']);
+            (new PushLeadToWebhook($lead))->handle();
+            (new PushLeadToWebhook($property))->handle();
+            $this->assertSame('skipped', $lead->fresh()->webhook_status, var_export($value, true));
+            $this->assertSame('skipped', $property->fresh()->webhook_status);
+            $this->assertSame(0, (int) $lead->fresh()->webhook_attempts);
+        }
+        Http::assertNothingSent();
+
+        Http::fake(['crm.example.test/*' => Http::response('ok', 200)]);
+        config(['site.leads.webhook_enabled' => true]);
+        $lead = Lead::create(['form' => 'contact', 'name' => 'A', 'email' => 'a@example.test']);
+        (new PushLeadToWebhook($lead))->handle();
+        $this->assertSame('sent', $lead->fresh()->webhook_status);
+        Http::assertSentCount(1);
+    }
+
+    /** The env value is read as a boolean: "true" enables, anything else (or missing) does not. */
+    public function test_webhook_switch_parses_the_env_value(): void
+    {
+        $parse = fn ($v) => filter_var($v, FILTER_VALIDATE_BOOLEAN);
+        foreach (['true' => true, 'TRUE' => true, '1' => true, 'false' => false, '' => false, 'yes please' => false] as $in => $out) {
+            $this->assertSame($out, $parse($in), var_export($in, true));
+        }
+        $this->assertFalse($parse(null));
+        $this->assertStringContainsString("filter_var(env('LEADS_WEBHOOK_ENABLED', false), FILTER_VALIDATE_BOOLEAN)",
+            file_get_contents(config_path('site.php')));
     }
 
     public function test_notification_mails_are_sent_once(): void

@@ -19,7 +19,7 @@ class LaunchCheckTest extends TestCase
     /** Recognisable fake values: none of them may ever appear in the output. */
     private const SECRETS = ['fake-recaptcha-site-0123', 'fake-recaptcha-secret-0123',
         'fake-mail-password-0123', 'fake-mail-user-0123', 'mail.fake-host.test', 'from@fake-sender.test',
-        'notify@fake-sales.test', 'fake-admin-path-0123', 'launch.fake-site.test'];
+        'notify@fake-sales.test', 'fake-admin-path-0123', 'launch.fake-site.test', 'hook.fake-crm.test'];
 
     protected function setUp(): void
     {
@@ -37,6 +37,8 @@ class LaunchCheckTest extends TestCase
             'mail.mailers.smtp.username' => 'fake-mail-user-0123', 'mail.mailers.smtp.password' => 'fake-mail-password-0123',
             'mail.from.address' => 'from@fake-sender.test',
             'site.leads.notify_to' => ['notify@fake-sales.test'],
+            'site.leads.webhook_enabled' => true, 'site.leads.webhook_url' => 'https://hook.fake-crm.test/a',
+            'site.leads.property_webhook_url' => 'https://hook.fake-crm.test/b',
             'site.recaptcha.site_key' => 'fake-recaptcha-site-0123', 'site.recaptcha.secret_key' => 'fake-recaptcha-secret-0123',
             'site.uploads.path' => $this->uploads, 'cache.default' => 'database',
         ]);
@@ -76,9 +78,9 @@ class LaunchCheckTest extends TestCase
         [$code, $out] = $this->run_();
 
         $this->assertSame(0, $code, $out);
-        $this->assertSame(18, substr_count($out, 'PASS  '), $out);
+        $this->assertSame(19, substr_count($out, 'PASS  '), $out);
         $this->assertStringNotContainsString('FAIL', $out);
-        $this->assertStringContainsString('All 18 checks passed.', $out);
+        $this->assertStringContainsString('All 19 checks passed.', $out);
         $this->assertNoSecrets($out);
     }
 
@@ -89,7 +91,7 @@ class LaunchCheckTest extends TestCase
         config([
             'app.env' => 'local', 'app.debug' => true, 'app.url' => 'http://launch.fake-site.test',
             'logging.channels.single.level' => 'debug', 'session.secure' => false, 'site.admin.path' => 'login',
-            'queue.default' => 'sync', 'mail.mailers.smtp.password' => '', 'site.leads.notify_to' => [],
+            'queue.default' => 'sync', 'mail.mailers.smtp.password' => '', 'site.leads.notify_to' => [], 'site.leads.webhook_enabled' => false,
             'site.recaptcha.secret_key' => '', 'database.default' => 'legacy',
         ]);
 
@@ -102,7 +104,7 @@ class LaunchCheckTest extends TestCase
         foreach (['APP_ENV is production', 'APP_DEBUG is false', 'APP_URL uses https', 'LOG_LEVEL is warning or stricter',
             'SESSION_SECURE_COOKIE is on', 'ADMIN_PATH is set and valid', 'APP_KEY is set',
             'Legacy database is not required by the site', 'Queue connection runs jobs in the background',
-            'Mail settings are filled', 'LEADS_NOTIFY_TO is set', 'reCAPTCHA keys are set',
+            'Mail settings are filled', 'LEADS_NOTIFY_TO is set', 'Lead webhook (CRM) is enabled and both URLs are set', 'reCAPTCHA keys are set',
             'Uploads folder contains no PHP files', 'An admin user with two-factor by email exists'] as $label) {
             $this->assertMatchesRegularExpression('/^FAIL  '.preg_quote($label, '/').'/m', $out, $label);
         }
@@ -117,6 +119,31 @@ class LaunchCheckTest extends TestCase
         $this->assertNoSecrets($out);
     }
 
+    /** The CRM webhook must be switched on with both URLs in production; only key names are printed. */
+    public function test_lead_webhook_must_be_enabled_with_both_urls(): void
+    {
+        $label = 'Lead webhook (CRM) is enabled and both URLs are set';
+        foreach ([
+            [['site.leads.webhook_enabled' => false], 'missing: LEADS_WEBHOOK_ENABLED=true'],
+            [['site.leads.webhook_url' => ''], 'missing: LEADS_WEBHOOK_URL'],
+            [['site.leads.property_webhook_url' => '  '], 'missing: LEADS_PROPERTY_WEBHOOK_URL'],
+            [['site.leads.webhook_enabled' => false, 'site.leads.webhook_url' => '', 'site.leads.property_webhook_url' => ''],
+                'missing: LEADS_WEBHOOK_ENABLED=true, LEADS_WEBHOOK_URL, LEADS_PROPERTY_WEBHOOK_URL'],
+        ] as [$config, $note]) {
+            $saved = array_map(fn ($k) => config($k), array_combine(array_keys($config), array_keys($config)));
+            config($config);
+            [$code, $out] = $this->run_();
+            config($saved);
+
+            $this->assertSame(1, $code, $out);
+            $this->assertMatchesRegularExpression('/^FAIL  '.preg_quote($label, '/').'  \('.preg_quote($note, '/').'\)\r?$/m', $out);
+            $this->assertNoSecrets($out);
+        }
+        [$code, $out] = $this->run_();
+        $this->assertSame(0, $code, $out);
+        $this->assertMatchesRegularExpression('/^PASS  '.preg_quote($label, '/').'\r?$/m', $out);
+    }
+
     /** An empty ADMIN_PATH fails even though the panel itself would work on the default path. "admin" is accepted. */
     public function test_empty_admin_path_fails_and_the_default_path_is_not_accepted(): void
     {
@@ -128,7 +155,7 @@ class LaunchCheckTest extends TestCase
 
             $this->assertSame(1, $code, $out);
             $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(not set; the default path is not accepted in production\)\r?$/m', $out);
-            $this->assertStringContainsString('1 of 18 checks failed.', $out);
+            $this->assertStringContainsString('1 of 19 checks failed.', $out);
             $this->assertNoSecrets($out);
         }
 

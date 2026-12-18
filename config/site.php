@@ -40,6 +40,9 @@ return [
         'notify_to' => array_filter(array_map('trim', explode(',', (string) env('LEADS_NOTIFY_TO', '')))),
         'webhook_url' => env('LEADS_WEBHOOK_URL', ''),
         'property_webhook_url' => env('LEADS_PROPERTY_WEBHOOK_URL', ''),
+        // The CRM (Make.com) webhook is called only when this is true: off by default so local and staging
+        // test leads never reach the real CRM. Production sets it (launch:check fails otherwise).
+        'webhook_enabled' => filter_var(env('LEADS_WEBHOOK_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
     ],
 
 
