@@ -85,7 +85,7 @@
                 </div>
 
                 <!-- COMMENT FORM -->
-                @if ($commentsOpen)
+                @if ($commentsOpen || $commentListHtml !== '')
 @include('partials.comments')
 @endif
             </div>

@@ -12,16 +12,16 @@ See `PLAN.md` for the full plan.
   1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
-- **Group A (7.2c) approved. Group B (7.2d: menus, media) done.** Group C (comments, leads, settings) next, then stop for approval of the page sections.
+- **Group A (7.2c) approved. Group B (7.2d: menus, media, commit 30732ee) and Group C (7.2e: comments, leads, settings) done.** Next: wait for the owner's approval, then the editable page sections (7.3).
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
   1. ~~Sliders~~ ✅
   2. ~~Testimonials~~ ✅
   3. ~~Categories~~ ✅
   4. ~~Menus and menu items~~ ✅
   5. ~~Media library~~ ✅
-  6. Comments moderation (approve/spam/delete; show approved comments on posts) + comment-save test
-  7. Leads (read-only list, filters, CSV export)
-  8. Site settings (whitelisted options only)
+  6. ~~Comments moderation (approve/spam/delete; show approved comments on posts) + comment-save test~~ ✅
+  7. ~~Leads (read-only list, filters, CSV export)~~ ✅
+  8. ~~Site settings (whitelisted options only)~~ ✅
 - How to verify:
   - build the baseline from the last approved commit in a separate `git worktree` with its own `composer install`;
   - run `python -I tools/snapshot/sweep.py baseline|compare <base>`;
@@ -585,6 +585,36 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
   - alt/title edits work;
   - a file in use can't be deleted, and an unused one is removed with its sizes.
 - **End of group:** full suite **84 tests, 2,458 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+
+### 7.2e Group C: comments, leads, site settings ✅
+- **Comments** (Content → Comments; the menu badge counts pending ones):
+  - list with name/email, text, post, status, date; filters by status and type (blog post / property); a View action shows the full comment, website, IP and the comment it answers;
+  - actions: Approve, Unapprove (back to pending), Spam, Delete (permanent; its replies move up one level, like `wp_delete_comment`); bulk Approve / Spam / Delete. The visitor's text is never edited.
+  - Visitors' comments are always stored as **pending** (unchanged `CommentController`). **Only approved comments are shown**; pending, spam and deleted ones never are.
+  - **Display** (`App\Support\Site\CommentList`): GeneratePress `comments.php` + `generate_comment()` + the child theme's `comment_text` wrapper:
+    - "N thought(s) on &ldquo;Title&rdquo;";
+    - threaded, max depth 5 (deeper replies are listed at level 5, like `Walker_Comment`), oldest first, no paging;
+    - classes `comment even|odd alt thread-even|thread-odd depth-N parent`;
+    - date and time in site time (`gmt_offset`, "F j, Y at g:i a");
+    - Gravatar avatars (50 and 100 px, default "mystery", rating G; WordPress default with `show_avatars=1`). Note: this sends a hash of the commenter's email to Gravatar, as live WordPress does.
+  - Visitor text is fully escaped (WordPress allowed a few inline tags; here they show as text), curly quotes like `wptexturize`, paragraphs on blank lines, `<br />` on single line breaks. Author websites are linked only if `http(s)://` (`rel="ugc external nofollow"`).
+  - Reply links work without JavaScript (`?replytocom=ID#respond`): the form then says "Leave a Reply to NAME", shows "Cancel reply" and sends `comment_parent`. Only an approved comment on the same post can be answered. (`comment-reply.js` is not in the backup, so the form is not moved under the comment.)
+  - When comments are closed but approved ones exist: the list plus "Comments are closed.", no form.
+  - **A post with no approved comment renders exactly as before** (sweep 0 differences).
+- **Leads** (Leads → Leads): **read only** (no create, edit or delete). Columns: date, form, name, email, phone, project, webhook status. Filters: form, webhook status, submitted from/until. A View action shows every field (message, UTM, webhook and email times).
+  - **Export CSV** (header button) exports the filtered and sorted list. Contact and form fields only: no IP address, browser or reCAPTCHA data. UTF-8 with BOM (Excel). Cells starting with `= + - @` get a leading apostrophe (formula injection).
+- **Site settings** (Site → Site settings): whitelist only. Site name, the 5 social links (must be `https://`) and the live video ID (11 characters). Everything else in `options` (date formats, front page, sizes, permalinks) is not editable, and secrets are never in `options` (they stay in `.env`). A value is written only when it changed, so an untouched save changes nothing. Saving refreshes the site cache.
+- **Test note:** a test that loads a full admin page leaves Livewire's static "component rendered" flag set, which would inject Livewire scripts into the next test's public pages. `AdminGroupCTest` resets it in `tearDown`. PHP-FPM is not affected (fresh process state per request).
+- **Tests:** `AdminGroupCTest` (8):
+  - a posted comment is pending and invisible (page byte-identical), spam stays invisible, approve shows it with the theme markup, unapprove and delete bring back the byte-identical page;
+  - name, text and a `javascript:` website are escaped or dropped;
+  - replies: the no-JS reply form, pending comments can't be answered, threaded markup;
+  - replies below depth 5 are listed at level 5;
+  - closed comments: the list stays, no form or reply links;
+  - leads: read only, filters, CSV download, formula escaping, no IP in the CSV;
+  - settings: an untouched save leaves all options and 4 pages byte-identical, non-whitelisted keys are ignored, bad links/IDs are refused, and a changed link shows in the footer;
+  - the 3 admin pages load.
+- **End of group:** full suite **92 tests, 2,571 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ### Tests (Step 7 so far)
 - `AdminAccessTest` (8):

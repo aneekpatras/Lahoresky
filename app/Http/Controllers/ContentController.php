@@ -114,7 +114,10 @@ class ContentController extends Controller
             'next' => $nav['next'],
             'commentPath' => parse_url($url, PHP_URL_PATH),
             'commentPostId' => (int) $post->ID,
-            'commentsOpen' => $post->comment_status === 'open', // comments_open() || get_comments_number(): none exist
+            'commentsOpen' => $open = $post->comment_status === 'open',
+            // approved comments only ('' when none, so the page is unchanged); comments.php shows when open or any exist
+            'commentListHtml' => app(\App\Support\Site\CommentList::class)->render($model, $title, $open),
+            'replyTo' => $open ? \App\Support\Site\CommentList::replyTarget($model, request()->query('replytocom')) : null,
             'categoryListHtml' => $this->q->visibleCategories()->map(fn ($c) => '<li><a href="'.e($this->q->categoryUrl($c)).'">'.$c->name.'</a></li>')->implode(''),
             'latestPerCategoryHtml' => $this->latestPerCategory(),
         ]);
