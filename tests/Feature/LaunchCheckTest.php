@@ -1,0 +1,178 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use App\Support\Env\EnvFile;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Str;
+use PragmaRX\Google2FA\Google2FA;
+use Tests\TestCase;
+
+class LaunchCheckTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private string $uploads;
+
+    /** Recognisable fake values: none of them may ever appear in the output. */
+    private const SECRETS = ['fake-recaptcha-site-0123', 'fake-recaptcha-secret-0123',
+        'fake-mail-password-0123', 'fake-mail-user-0123', 'mail.fake-host.test', 'from@fake-sender.test',
+        'notify@fake-sales.test', 'fake-admin-path-0123', 'launch.fake-site.test'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->uploads = sys_get_temp_dir().DIRECTORY_SEPARATOR.'launch-check-'.Str::random(8);
+        mkdir($this->uploads.DIRECTORY_SEPARATOR.'2024', 0777, true);
+        file_put_contents($this->uploads.DIRECTORY_SEPARATOR.'2024'.DIRECTORY_SEPARATOR.'photo.webp', 'x');
+
+        config([
+            'app.env' => 'production', 'app.debug' => false, 'app.url' => 'https://launch.fake-site.test',
+            'logging.default' => 'stack', 'logging.channels.stack.channels' => ['single'], 'logging.channels.single.level' => 'warning',
+            'session.secure' => true, 'site.admin.path' => 'fake-admin-path-0123',
+            'queue.default' => 'database',
+            'mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'mail.fake-host.test', 'mail.mailers.smtp.port' => 587,
+            'mail.mailers.smtp.username' => 'fake-mail-user-0123', 'mail.mailers.smtp.password' => 'fake-mail-password-0123',
+            'mail.from.address' => 'from@fake-sender.test',
+            'site.leads.notify_to' => ['notify@fake-sales.test'],
+            'site.recaptcha.site_key' => 'fake-recaptcha-site-0123', 'site.recaptcha.secret_key' => 'fake-recaptcha-secret-0123',
+            'site.uploads.path' => $this->uploads,
+        ]);
+        $admin = User::factory()->create(['password' => Str::random(32)]);
+        $admin->role = User::ROLE_ADMIN;
+        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
+        $admin->save();
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->uploads, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST) as $f) {
+            $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
+        }
+        rmdir($this->uploads);
+        parent::tearDown();
+    }
+
+    /** @return array{0: int, 1: string} exit code and output */
+    private function run_(): array
+    {
+        $code = Artisan::call('launch:check');
+
+        return [$code, Artisan::output()];
+    }
+
+    private function assertNoSecrets(string $out): void
+    {
+        $this->assertNotSame('', (string) config('app.key'));
+        foreach ([...self::SECRETS, (string) config('app.key'), substr((string) config('app.key'), 7, 16)] as $secret) {
+            $this->assertStringNotContainsString($secret, $out);
+        }
+    }
+
+    public function test_all_checks_pass_on_a_ready_server_and_print_no_values(): void
+    {
+        [$code, $out] = $this->run_();
+
+        $this->assertSame(0, $code, $out);
+        $this->assertSame(18, substr_count($out, 'PASS  '), $out);
+        $this->assertStringNotContainsString('FAIL', $out);
+        $this->assertStringContainsString('All 18 checks passed.', $out);
+        $this->assertNoSecrets($out);
+    }
+
+    public function test_each_problem_is_reported_as_fail_without_values(): void
+    {
+        file_put_contents($this->uploads.DIRECTORY_SEPARATOR.'2024'.DIRECTORY_SEPARATOR.'shell.php', '<?php');
+        User::where('role', User::ROLE_ADMIN)->update(['app_authentication_secret' => null]);
+        config([
+            'app.env' => 'local', 'app.debug' => true, 'app.url' => 'http://launch.fake-site.test',
+            'logging.channels.single.level' => 'debug', 'session.secure' => false, 'site.admin.path' => 'admin',
+            'queue.default' => 'sync', 'mail.mailers.smtp.password' => '', 'site.leads.notify_to' => [],
+            'site.recaptcha.secret_key' => '', 'database.default' => 'legacy',
+        ]);
+
+        $key = (string) config('app.key');
+        config(['app.key' => '']);
+        [$code, $out] = $this->run_();
+        config(['app.key' => $key]);
+
+        $this->assertSame(1, $code);
+        foreach (['APP_ENV is production', 'APP_DEBUG is false', 'APP_URL uses https', 'LOG_LEVEL is warning or stricter',
+            'SESSION_SECURE_COOKIE is on', 'ADMIN_PATH is set and valid', 'APP_KEY is set',
+            'Legacy database is not required by the site', 'Queue connection runs jobs in the background',
+            'Mail settings are filled', 'LEADS_NOTIFY_TO is set', 'reCAPTCHA keys are set',
+            'Uploads folder contains no PHP files', 'An admin user with two-factor authentication exists'] as $label) {
+            $this->assertMatchesRegularExpression('/^FAIL  '.preg_quote($label, '/').'/m', $out, $label);
+        }
+        foreach (['storage/ and bootstrap/cache/ are writable', 'public/.htaccess exists'] as $label) {
+            $this->assertMatchesRegularExpression('/^PASS  '.preg_quote($label, '/').'/m', $out, $label);
+        }
+        $this->assertStringContainsString('missing: MAIL_PASSWORD', $out);
+        $this->assertStringContainsString('missing: RECAPTCHA_SECRET_KEY', $out);
+        $this->assertStringContainsString('1 PHP file(s) found', $out);
+        $this->assertStringContainsString('driver: sync', $out);
+        $this->assertStringContainsString('now: debug', $out);
+        $this->assertNoSecrets($out);
+    }
+
+    /** An empty ADMIN_PATH fails even though the panel itself would work on the APP_KEY-derived path. */
+    public function test_empty_admin_path_fails_and_the_derived_path_is_not_accepted(): void
+    {
+        foreach (['', '   ', '/'] as $empty) {
+            config(['site.admin.path' => $empty]);
+            $this->assertMatchesRegularExpression('/^cms-[0-9a-f]{10}$/', admin_path(), 'fallback still exists for local use');
+
+            [$code, $out] = $this->run_();
+
+            $this->assertSame(1, $code, $out);
+            $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(not set; the APP_KEY-derived path is not accepted in production\)\r?$/m', $out);
+            $this->assertStringContainsString('1 of 18 checks failed.', $out);
+            $this->assertStringNotContainsString(admin_path(), $out);
+            $this->assertNoSecrets($out);
+        }
+
+        config(['site.admin.path' => 'login']);
+        [, $out] = $this->run_();
+        $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(invalid or reserved/m', $out);
+    }
+
+    public function test_env_file_problems_name_only_the_line_and_key(): void
+    {
+        $file = $this->uploads.DIRECTORY_SEPARATOR.'env-test';
+        file_put_contents($file, "APP_NAME=\"Fine\"\nGOOD_KEY=ok\n");
+        $this->assertNull(EnvFile::problem($file));
+        $this->assertNull(EnvFile::problem($file.'-missing'));
+
+        file_put_contents($file, "APP_NAME=\"Fine\"\nBROKEN_KEY=\"\"null value-secret-0123\nGOOD_KEY=ok\n");
+        $this->assertSame('line 2: BROKEN_KEY', EnvFile::problem($file));
+    }
+
+    /** A real `php artisan` process with an unparseable env file: launch:check reports it, other commands still stop. */
+    public function test_an_unparseable_env_is_one_fail_line_and_no_crash(): void
+    {
+        $env = base_path('.env.launchtest');
+        file_put_contents($env, "APP_NAME=\"Fine\"\nBROKEN_KEY=\"\"null value-secret-0123\n");
+        try {
+            $run = fn (array $args) => tap(new \Symfony\Component\Process\Process([PHP_BINARY, 'artisan', ...$args], base_path(),
+                ['APP_ENV' => 'launchtest', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '1'], null, 120))->run();
+
+            $check = $run(['launch:check']);
+            $out = $check->getOutput().$check->getErrorOutput();
+            $this->assertSame(1, $check->getExitCode(), $out);
+            $this->assertMatchesRegularExpression('/^FAIL\s+\.env file parses\s+\(line 2: BROKEN_KEY; its values were not loaded\)\r?$/m', $out);
+            $this->assertStringContainsString('checks failed.', $out, 'every check still runs');
+            $this->assertStringNotContainsString('value-secret-0123', $out);
+            $this->assertStringNotContainsString('null value', $out);
+            $this->assertStringNotContainsString('The environment file is invalid', $out);
+
+            $other = $run(['about', '--only=environment']);
+            $this->assertSame(1, $other->getExitCode());
+            $this->assertStringContainsString('The environment file is invalid', $other->getOutput().$other->getErrorOutput());
+        } finally {
+            @unlink($env);
+        }
+    }
+}
