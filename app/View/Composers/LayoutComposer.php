@@ -18,7 +18,7 @@ class LayoutComposer
         $cache = request()->attributes->get('layout.shared');
         if ($cache === null) {
             // The queried page stays the menu's "current" item on paged URLs (/blogs/page/2/ -> /blogs/).
-            $current = view()->shared('menuCurrentUrl') ?? rtrim(url()->current(), '/').'/';
+            $current = request()->attributes->get('menuCurrentUrl') ?? rtrim(url()->current(), '/').'/';
             $isFront = request()->is('/');
             $cache = [
                 'site' => $this->site,

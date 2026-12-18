@@ -30,7 +30,7 @@ class ContentController extends Controller
         $pages = (int) ceil($total / 10);
         abort_if($page > max(1, $pages), 404); // same rule as /blogs/page/N/
         view()->share('wpQueryOverridden', true);
-        view()->share('menuCurrentUrl', wp_url('/property/'));
+        request()->attributes->set('menuCurrentUrl', wp_url('/property/'));
 
         $properties = $rows->values()->map(function (Property $p, $i) {
             $thumb = (int) ($p->featuredMedia?->wp_id ?? 0);
@@ -83,7 +83,7 @@ class ContentController extends Controller
         $thumb = (int) ($model->featuredMedia?->wp_id ?? 0);
         // the_title(): wptexturize on the raw title (then only "&" style escaping, no quote escaping)
         $title = e(Texturize::apply($post->post_title), false);
-        view()->share('menuCurrentUrl', $url);
+        request()->attributes->set('menuCurrentUrl', $url);
         $nav = [];
         foreach (['prev' => true, 'next' => false] as $key => $previous) {
             $a = $this->q->adjacent($model, $previous);
@@ -148,7 +148,7 @@ class ContentController extends Controller
         $pages = (int) ceil($ids->count() / 10);
         abort_if($page > max(1, $pages), 404);
         $base = $this->q->categoryUrl($term);
-        view()->share('menuCurrentUrl', $base);
+        request()->attributes->set('menuCurrentUrl', $base);
         $posts = $this->site->postCards(10, ($page - 1) * 10, $ids->all());
 
         return view('pages.archive', [

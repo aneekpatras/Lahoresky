@@ -24,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // The router keeps a controller instance on its route, with the services injected into it (SiteContent,
+        // SiteQueries and their per-request memos). Drop it after each request, so a process that serves several
+        // requests (tests, long-running workers) never answers with another request's data.
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Foundation\Http\Events\RequestHandled::class,
+            fn ($event) => $event->request->route()?->flushController());
+
         View::composer(['layouts.app', 'partials.*', 'pages.*'], LayoutComposer::class);
         // the exception handler renders "errors::404"; errors/410 includes "errors.404"
         View::composer(['errors::404', 'errors.404'],\App\View\Composers\NotFoundComposer::class);

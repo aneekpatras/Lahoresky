@@ -59,7 +59,7 @@ class PageController extends Controller
         view()->share('wpQueryOverridden', $overridesQuery);
 
         $base = wp_url('/'.$slug.'/');
-        view()->share('menuCurrentUrl', $base);
+        request()->attributes->set('menuCurrentUrl', $base);
         $title = Texturize::apply(e($post->post_title));
         $data = [
             'pageTitle' => $title.($page > 1 ? ' &#8211; Page '.$page : '').' &#8211; '.e($this->site->option('blogname', 'Lahore Sky')),

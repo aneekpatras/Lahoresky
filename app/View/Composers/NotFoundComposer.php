@@ -21,7 +21,7 @@ class NotFoundComposer
 
     public function compose(View $view): void
     {
-        view()->share('menuCurrentUrl', '');
+        request()->attributes->set('menuCurrentUrl', '');
         view()->share('wpQueryOverridden', false);
         view()->share('elementorStyles', false);
         view()->share('commentsOpen', false);

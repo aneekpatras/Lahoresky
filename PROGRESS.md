@@ -12,10 +12,11 @@ See `PLAN.md` for the full plan.
   1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
-- Next resources, in order. After each one: tests, sweep compare (0 new differences), PROGRESS.md update.
-  1. Sliders (home/construction, desktop + mobile image, link)
-  2. Testimonials
-  3. Categories (parent, slug, description; counts stay computed)
+- **Group A (sliders, testimonials, categories) is done** (7.2c). Waiting for owner approval before groups B and C.
+- Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
+  1. ~~Sliders~~ ✅
+  2. ~~Testimonials~~ ✅
+  3. ~~Categories~~ ✅
   4. Menus and menu items (order, parent, custom/page/category links)
   5. Media library (uploads to `/wp-content/uploads/YYYY/MM/` with WordPress size names)
   6. Comments moderation (approve/spam/delete; show approved comments on posts) + comment-save test
@@ -517,6 +518,30 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
   Also: title, slug (`/property-item/{slug}/`), status, date, comments, featured image, categories, excerpt, content (collapsed; all 44 properties have empty content).
 - Meta saved as WordPress did (`sanitize_text_field`): trimmed strings, `''` when empty. Fields that were never saved (`project` null on imported items) stay null while left empty, so an untouched save changes nothing. The `/property/` filters keep comparing the exact strings.
 - **HTML sweep: 0 differences** (167 URLs).
+
+### 7.2c Group A: sliders, testimonials, categories ✅
+- **Sliders** (Content → Sliders): title (list only), page (Home / Lahore Sky live), status, publish date (each page shows its 10 newest published slides), desktop image + link, mobile image + link (no mobile image = no mobile slide).
+  - The theme saves the desktop link but never prints it (desktop slides are not clickable on live). The field is kept and labelled so.
+  - Links must be `https://…`/`http://…` or a site path `/…` (WordPress `esc_url` dropped `javascript:` and similar). Empty links are stored as `''`.
+- **Testimonials:** text (plain text, printed exactly as typed, like WordPress `get_the_content()`), client name, designation (shown as " - Designation"), status, publish date (10 newest shown on home and about-us). New ones get the WordPress-style title "Testimonial - {ID}".
+- **Categories:** name, slug (unique, lowercase/digits/hyphens), parent (not itself or a descendant), description. The count is not edited (recomputed after every save).
+  - Delete works like `wp_delete_term()`: children move up to the deleted category's parent; posts/properties left without a category get the default category (term 1, "Uncategorized"), which can't be deleted.
+  - A category linked in a menu can't be deleted (remove the menu item first).
+  - A changed category slug is not redirected, as in WordPress (the helper text says so).
+- New items get WordPress IDs (`WpIds`: post ID space for sliders/testimonials, term ID space for categories). See the ID-clash risk in "Resume here".
+- **Two bugs found and fixed in shared code** (no output change; sweep 0 differences). Both only matter when one PHP process serves several requests (tests, long-running workers such as Octane), not under PHP-FPM:
+  1. The menu's "current" URL was kept with `view()->share()`, which survives into the next request. It now lives on the request (`request()->attributes`).
+  2. The router keeps each controller instance (with its injected `SiteContent`/`SiteQueries` and their memos) on the route. It is now dropped after every request (`Route::flushController()` on `RequestHandled`).
+- **Tests:** `AdminGroupATest` (7):
+  - saving every untouched slider (28), testimonial (2) and category (53) leaves all rows, category links and 6 rendered pages byte-identical;
+  - a new slide appears first in both carousels;
+  - a slide link edit shows, a draft hides the slide, and `javascript:` links are refused;
+  - a testimonial edit shows on home and about-us, and a new one is created;
+  - a category rename shows, a child category gets the next term ID, count and archive work, and the parent can't become its own child;
+  - category slugs are validated;
+  - category delete re-parents children and falls back to the default category, which can't be deleted.
+- **End of group:** full suite **76 tests, 2,079 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+- Local note (2026-12-18): MariaDB was down after a restart. The owner restored the XAMPP data folder from backup. `CHECK TABLE` was OK on all 32 tables, and the row counts equal the import. Nothing was rebuilt.
 
 ### Tests (Step 7 so far)
 - `AdminAccessTest` (8):
