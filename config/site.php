@@ -49,6 +49,16 @@ return [
         'path' => env('ADMIN_PATH', ''),
     ],
 
+    // Media library uploads: same place and URL scheme as WordPress (/wp-content/uploads/YYYY/MM/). Images only,
+    // re-encoded on upload (no metadata, no embedded payloads). PHP's upload_max_filesize / post_max_size must allow
+    // max_kb on the server.
+    'uploads' => [
+        'path' => public_path('wp-content/uploads'),
+        'max_kb' => 5120,
+        'max_pixels' => 30_000_000,
+        'max_side' => 8000,
+    ],
+
     // Facebook app key used in the blog "share" login-redirect links (was hard-coded in blog-page.php).
     'share' => [
         'facebook_app_id' => env('FACEBOOK_SHARE_APP_ID', ''),

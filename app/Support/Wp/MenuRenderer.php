@@ -108,7 +108,9 @@ class MenuRenderer
                 $title = $title !== '' ? $title : $obj->title;
             } elseif ($type === 'taxonomy') {
                 $term = ($object === 'post_tag' ? Tag::class : Category::class)::where('wp_id', $objectId)->first();
-                $url = $term ? url(($object === 'post_tag' ? '/tag/' : '/category/').$term->slug).'/' : $url;
+                // get_term_link(): a child category's address includes its parents (/category/parent/child/)
+                $url = $term ? ($term instanceof Category ? app(\App\Support\Site\SiteQueries::class)->categoryUrl($term)
+                    : url('/tag/'.$term->slug).'/') : $url;
                 $title = $title !== '' ? $title : ($term->name ?? '');
             }
 

@@ -13,7 +13,7 @@ class HomeController extends Controller
         // "/?s=…" was WordPress search (not built): owner decision, 404 instead of showing the home page
         abort_if(request()->query->has('s'), 404);
         $frontId = $site->frontPageId();
-        view()->share('wpQueryOverridden', true); // frontpage.php reassigns $wp_query
+        request()->attributes->set('wpQueryOverridden', true); // frontpage.php reassigns $wp_query
 
         return view('pages.front-page', [
             'pageTitle' => e($site->option('blogname', 'Lahore Sky')),

@@ -56,7 +56,7 @@ class PageController extends Controller
         abort_unless($model && isset(self::TEMPLATES[$template]), 404);
         $post = $model->wp();
         [$view, $overridesQuery] = self::TEMPLATES[$template];
-        view()->share('wpQueryOverridden', $overridesQuery);
+        request()->attributes->set('wpQueryOverridden', $overridesQuery);
 
         $base = wp_url('/'.$slug.'/');
         request()->attributes->set('menuCurrentUrl', $base);

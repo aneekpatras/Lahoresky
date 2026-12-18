@@ -12,13 +12,13 @@ See `PLAN.md` for the full plan.
   1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
-- **Group A (sliders, testimonials, categories) is done** (7.2c). Waiting for owner approval before groups B and C.
+- **Group A (7.2c) approved. Group B (7.2d: menus, media) done.** Group C (comments, leads, settings) next, then stop for approval of the page sections.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
   1. ~~Sliders~~ ✅
   2. ~~Testimonials~~ ✅
   3. ~~Categories~~ ✅
-  4. Menus and menu items (order, parent, custom/page/category links)
-  5. Media library (uploads to `/wp-content/uploads/YYYY/MM/` with WordPress size names)
+  4. ~~Menus and menu items~~ ✅
+  5. ~~Media library~~ ✅
   6. Comments moderation (approve/spam/delete; show approved comments on posts) + comment-save test
   7. Leads (read-only list, filters, CSV export)
   8. Site settings (whitelisted options only)
@@ -542,6 +542,49 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
   - category delete re-parents children and falls back to the default category, which can't be deleted.
 - **End of group:** full suite **76 tests, 2,079 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 - Local note (2026-12-18): MariaDB was down after a restart. The owner restored the XAMPP data folder from backup. `CHECK TABLE` was OK on all 32 tables, and the row counts equal the import. Nothing was rebuilt.
+
+### 7.2d Group B: menus, media library ✅
+- **Menus** (Site → Menus): the 4 theme menus (header left, header right, mobile, footer quick links). They can't be created or deleted, because the layout finds them by slug. The name is editable (admin only).
+  - **Items** (on the menu's page):
+    - link to a page, blog post, property, category or custom URL (`#`, `/path`, `https://`, `tel:`, `mailto:`; `javascript:` is refused);
+    - navigation label (empty = the object's title);
+    - parent item (nesting; an item can't go under itself or its children);
+    - new tab, and (advanced) title attribute, CSS classes, XFN.
+  - Drag to reorder: one menu-wide order, like WordPress's `menu_order`.
+  - Stored the WordPress way:
+    - `type`/`object`/`object_wp_id` (a custom link points at itself);
+    - classes as a list (`[""]` when empty), and the stored list is kept when the text is unchanged;
+    - target `''` or `_blank`;
+    - new items get a WordPress ID and go to the end.
+  - Deleting an item moves its children up to its parent (as WordPress does). The markup still comes from `MenuRenderer` (unchanged ids and classes).
+  - Fixed: a category link now uses the full path (`/category/parent/child/`, like `get_term_link()`). No existing item links a category, so the output is unchanged.
+- **Media library** (Site → Media): list with thumbnail, search (title, file, alt), filter images/other; edit alt text and title; shows the address, type/size and where the file is used.
+  - **Upload** (one image): JPEG, PNG, WebP or GIF up to 5 MB, max. 8000 px per side and 30 MP (`config/site.php` → `uploads`).
+    - The type is checked by content (`getimagesize` and `finfo` must agree), not by name or browser. SVG is refused.
+    - Every image is **re-encoded with GD**, which removes EXIF/GPS and anything appended to the file (tested with PHP code appended to a PNG).
+    - Saved as `/wp-content/uploads/YYYY/MM/{name}-{6 random chars}.{real type}`.
+    - The WordPress sizes are generated in WordPress's metadata order and naming (`name-300x180.jpg`): medium, large, thumbnail (150×150 crop), medium_large, 1536, 2048. Only sizes smaller than the original are made.
+    - Animated GIFs keep only the first frame.
+    - **Server note:** PHP `upload_max_filesize`/`post_max_size` must allow 5 MB (the local CLI default is 2 MB).
+  - **Delete only when unused.** `MediaUsage` checks:
+    - featured images, sliders, site logo/icon;
+    - the file path (any size, plain or JSON-escaped) or `wp-image-ID` / `"id":ID` in post, page and property content, Elementor data, property image URLs, testimonials, menu links, options;
+    - the Blade views and theme/Elementor CSS.
+
+    A file in use is refused with a list of where it's used. Deleting removes the file and all its sizes (only inside the uploads folder). Today 749 of 924 files are in use.
+- **Bug fixed in shared code** (same family as group A): the "query overridden" flag that decides the footer menu's current item was kept with `view()->share()`. It now lives on the request. No output change.
+- **Tests:** `AdminGroupBTest` (8):
+  - untouched saves of all 4 menus and 44 items, and of a sample of 30 media files, leave rows and 5 rendered pages byte-identical;
+  - adding a page link and a nested custom link gives WordPress markup (`menu-item-has-children`, `target="_blank"`);
+  - reordering moves an item to the top;
+  - an item can't be nested under its own child, and deleting a parent moves its children up;
+  - a category link gets the full path, and `javascript:` URLs are refused;
+  - an upload creates the right sizes and file names;
+  - SVG, a PHP file named `.jpg` and an oversized file are refused;
+  - a PNG with code appended is re-encoded and named by its real type;
+  - alt/title edits work;
+  - a file in use can't be deleted, and an unused one is removed with its sizes.
+- **End of group:** full suite **84 tests, 2,458 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ### Tests (Step 7 so far)
 - `AdminAccessTest` (8):

@@ -29,7 +29,7 @@ class ContentController extends Controller
         [$rows, $total] = $this->q->properties($get, $page);
         $pages = (int) ceil($total / 10);
         abort_if($page > max(1, $pages), 404); // same rule as /blogs/page/N/
-        view()->share('wpQueryOverridden', true);
+        request()->attributes->set('wpQueryOverridden', true);
         request()->attributes->set('menuCurrentUrl', wp_url('/property/'));
 
         $properties = $rows->values()->map(function (Property $p, $i) {

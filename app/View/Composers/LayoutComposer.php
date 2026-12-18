@@ -31,7 +31,7 @@ class LayoutComposer
                     // Templates that overwrite the global $wp_query (frontpage.php, blog-page.php, property.php)
                     // make WordPress lose the "current" context before the footer menu renders.
                     'quicklinks' => $this->menus->render('quicklinks', ['menu_class' => 'quicklinks'],
-                        view()->shared('wpQueryOverridden', false) ? '' : $current),
+                        request()->attributes->get('wpQueryOverridden', false) ? '' : $current),
                 ],
             ];
             request()->attributes->set('layout.shared', $cache);
