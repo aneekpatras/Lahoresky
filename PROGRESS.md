@@ -12,7 +12,10 @@ See `PLAN.md` for the full plan.
   1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
-- **Group A (7.2c) approved. Group B (7.2d: menus, media, commit 30732ee) and Group C (7.2e: comments, leads, settings) done.** Next: wait for the owner's approval, then the editable page sections (7.3).
+- **Groups A, B and C (7.2c–e) approved** (owner, 2026-12-18: local placeholder avatar instead of Gravatar; comments stay plain text; Reply link as it is).
+- **Page sections (7.3c), Batch 1 done:** infrastructure + lahore-sky-project, it-park, hotel-appartments (why-choose-us stays block content). **Waiting for the owner's approval** before Batch 2.
+  - Next batches: dfo-mall, food-court, studio-and-1-bedroom-apartments, residential-appartments; then home + about-us; then lahore-sky-live, privacy-policy. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
+  - Hard-coded by decision: thank-you, contact-us, our-location, the blogs header, the property header.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
   1. ~~Sliders~~ ✅
   2. ~~Testimonials~~ ✅
@@ -596,7 +599,7 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
     - threaded, max depth 5 (deeper replies are listed at level 5, like `Walker_Comment`), oldest first, no paging;
     - classes `comment even|odd alt thread-even|thread-odd depth-N parent`;
     - date and time in site time (`gmt_offset`, "F j, Y at g:i a");
-    - Gravatar avatars (50 and 100 px, default "mystery", rating G; WordPress default with `show_avatars=1`). Note: this sends a hash of the commenter's email to Gravatar, as live WordPress does.
+    - avatars (50 and 100 px): a local placeholder image `public/images/comment-avatar.svg` (owner decision: no Gravatar, nothing sent to other sites).
   - Visitor text is fully escaped (WordPress allowed a few inline tags; here they show as text), curly quotes like `wptexturize`, paragraphs on blank lines, `<br />` on single line breaks. Author websites are linked only if `http(s)://` (`rel="ugc external nofollow"`).
   - Reply links work without JavaScript (`?replytocom=ID#respond`): the form then says "Leave a Reply to NAME", shows "Cancel reply" and sends `comment_parent`. Only an approved comment on the same post can be answered. (`comment-reply.js` is not in the backup, so the form is not moved under the comment.)
   - When comments are closed but approved ones exist: the list plus "Comments are closed.", no form.
@@ -670,6 +673,23 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
   - The admin gets a "Pages" resource with one form per page, grouped by the page's own blocks (hero, each content block…). Repeated blocks (feature cards, floor lists) have a fixed number of items at first.
   - Order of work: the long content pages first, then home/about, then the small pages.
   - Options: leave thank-you, contact-us, our-location and the blogs/property headers hard-coded. our-project stays read-only (Elementor JSON).
+
+### 7.3c Editable page sections, Batch 1 ✅
+- **Table `page_sections`**: page slug, key (`b03.text4`: block 3, 4th text), type, block label, field label, sort, value. Unique per page and key.
+- **First fill** from the views by `tools/sections/convert.py` (one run per view): it writes `database/data/page-sections/{slug}.json` and replaces each value in the view with `{!! $sec->text|attr|rich|url('key') !!}` in the same place. The migration `seed_page_sections_batch1` inserts missing rows only (never overwrites an edit). `php artisan migrate` on the server fills them.
+  - Converted: element texts, short inline-formatted texts (`rich`), image `src`/`<source srcset>`, image `alt`, links, the YouTube embed.
+  - Left in the view: SVG/script/style, anything with Blade code (phone/email/config links), `#`/`tel:`/`mailto:` links, CSS background images, icons (`<i class="fas …">` stay fixed next to the edited words).
+  - Counts: lahore-sky-project 253, hotel-appartments 118, it-park 104.
+- **Output (`App\Support\Site\PageSections`)**: values are stored as they were in the HTML (entities kept), and always escaped for their place: text (`& < >`, existing entities kept), alt text (also `"`), addresses with `e()` (`{site}` = this site's address). Rich text is printed only if it passes the allow-list (strong, b, em, i, u, br, span, a, sup, sub, small; class/style/href/target/rel/title; no events, no `url()`/`javascript:`), otherwise escaped.
+- **Admin: Content → Pages** lists pages with sections; "Edit sections" shows one form per page, grouped by the page's blocks (first block open). Field types: text/textarea, rich textarea, image address (with preview), link, YouTube embed. Refused:
+  - script/HTML in plain text is escaped; disallowed tags/attributes in rich text;
+  - email addresses, phone numbers, tracking IDs, `tel:`/`mailto:`, `javascript:`, `//host` links;
+  - images that are not an existing JPEG/PNG/WebP/GIF in the media library (`/wp-content/uploads/…`) or the theme folder (SVG only from the theme). New images are uploaded in Site → Media (checked and re-encoded there).
+  - Only changed fields are written; an untouched field keeps its stored value byte for byte.
+- `legacy:import` does not touch `page_sections`.
+- **Test note:** `phpunit.xml` sets `memory_limit=512M`. The full suite keeps many Livewire test components in one process; one edit request of the largest page peaks at about 77 MB.
+- **Tests:** `PageSectionsBatch1Test` (5): every key in the 3 views is seeded with the matching type and the seeds are safe (rich allow-list, no contact data, safe addresses); an untouched save of each page leaves rows and HTML byte-identical; edits show and are escaped (text, alt, video); 16 unsafe values are refused while safe rich text, a local link and a media image are accepted; re-seeding never overwrites, and the admin list/edit pages load. `AdminGroupCTest` also checks the local avatar (no Gravatar).
+- **End of batch:** full suite **97 tests, 3,685 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.

@@ -129,13 +129,10 @@ class CommentList
         return $html;
     }
 
-    /** get_avatar(): Gravatar (WordPress default for show_avatars=1, default image "mystery", rating G). */
+    /** get_avatar() markup with a local placeholder image (owner decision: no Gravatar, no email hash sent anywhere). */
     private function avatar(Comment $c, int $size, bool $newline = true): string
     {
-        $hash = hash('sha256', strtolower(trim((string) $c->author_email)));
-        $src = fn (int $s) => 'https://secure.gravatar.com/avatar/'.$hash.'?s='.$s.'&#038;d=mm&#038;r=g';
-
-        return "<img alt='' src='".$src($size)."' srcset='".$src($size * 2)." 2x' class='avatar avatar-".$size." photo' height='"
+        return "<img alt='' src='".e(url('/images/comment-avatar.svg'))."' class='avatar avatar-".$size." photo' height='"
             .$size."' width='".$size."' loading='lazy' decoding='async'/>".($newline ? "\n" : '');
     }
 

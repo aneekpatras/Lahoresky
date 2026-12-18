@@ -10,14 +10,14 @@
                 <div class="nawa-content">
                     <div class="nawa-logo">
                         <img
-                            src="{{ $themeUri }}/assets/images/nawa-logo.webp"
-                            alt="nawa lahore sky"
+                            src="{!! $sec->url('b01.img1') !!}"
+                            alt="{!! $sec->attr('b01.img1-alt') !!}"
                         />
                     </div>
                     <div class="nawa-slogan">
                         <img
-                            src="{{ $themeUri }}/assets/images/nawa-slogan.webp"
-                            alt="nawa noor lahore sky"
+                            src="{!! $sec->url('b01.img2') !!}"
+                            alt="{!! $sec->attr('b01.img2-alt') !!}"
                         />
                     </div>
                     <div class="nawalahore"></div>
@@ -25,45 +25,26 @@
                 <div class="newbanner">
                     <div class="elementor-widget-container">
                         <img
-                            src="{{ url('/') }}/wp-content/uploads/2024/05/2048x-1675.webp"
-                            alt="nawaproject"
+                            src="{!! $sec->url('b01.img3') !!}"
+                            alt="{!! $sec->attr('b01.img3-alt') !!}"
                         />
                     </div>
                 </div>
 					</div>
                     <div class="nawa-write">
                         <p class="overview">
-                            Step into the world of high-rise and top-tier luxury
-                            within a 6-tower community living project named
-                            Lahore Sky (a project by OZ Developers). A
-                            futuristic community living blended into a
-                            residential, commercial, and thriving IT workspace
-                            awaits you at main Ferozpur Road, Lahore. A place
-                            that harbors comfort, accessibility, and luxury for
-                            your future!<br /><br />
-                            Welcome to Punjab’s highest building that stands
-                            proudly to change the real estate landscape in
-                            Lahore. The cantilever design and aesthetically
-                            appealing appearance make it a one-of-a-kind
-                            high-rise structure in the heart of the city. Lahore
-                            Sky makes it possible for you to stay connected to
-                            the city and notable landmarks. You are minutes away
-                            from the Allama International Airport, Ring Road,
-                            important highways, and CBD. Transform your life
-                            with Lahore Sky and secure your future investments
-                            within a secure and next-level community living
-                            project right now!
+                            {!! $sec->rich('b01.text1') !!}
                         </p>
                     </div>
                     <div class="d-flex button-plan desktop-button">
                         <button class="openModal btn-primary">
-                            PAYMENT PLAN
+                            {!! $sec->text('b01.text2') !!}
                         </button>
                         <a
-                            href="{{ url('/wp-content/uploads/2026/04/Lahore-Sky-Brochure-26.pdf') }}"
+                            href="{!! $sec->url('b01.link1') !!}"
                             target="_blank"
                         >
-                            <button class="btn-primary">BROCHURE</button>
+                            <button class="btn-primary">{!! $sec->text('b01.text3') !!}</button>
                         </a>
                     </div>
                 </div>
@@ -73,19 +54,19 @@
                 <div class="newbanner desktop-button">
                     <div class="elementor-widget-container">
                         <img
-                            src="{{ url('/') }}/wp-content/uploads/2026/04/Lahore-Sky-Brochure-26-1.pdf"
-                            alt="nawaproject"
+                            src="{!! $sec->url('b01.img4') !!}"
+                            alt="{!! $sec->attr('b01.img4-alt') !!}"
                         />
                     </div>
                 </div>
                 <div class="d-flex button-plan mobile-button p-3">
-                    <button class="openModal btn-primary">PAYMENT PLAN</button>
+                    <button class="openModal btn-primary">{!! $sec->text('b01.text4') !!}</button>
 
                     <a
-                        href="{{ url('/wp-content/uploads/2024/10/Lahore-Sky-Brochure.pdf') }}"
+                        href="{!! $sec->url('b01.link2') !!}"
                         class="btn-primary"
                         target="_blank"
-                        >BROCHURE</a
+                        >{!! $sec->text('b01.text5') !!}</a
                     >
                 </div>
             </div>
@@ -99,7 +80,7 @@
     <div class="container p-3">
         <div class="row">
             <div class="col-12 video-nawa">
-                <iframe id="videoFrame" width="100%" height="630px" src="https://www.youtube.com/embed/SB0kxjFWCb4" allow="autoplay; encrypted-media" frameborder="0" allowfullscreen></iframe>
+                <iframe id="videoFrame" width="100%" height="630px" src="{!! $sec->url('b02.video1') !!}" allow="autoplay; encrypted-media" frameborder="0" allowfullscreen></iframe>
             </div>
         </div>
     </div>
@@ -108,7 +89,7 @@
 <section>
     <div class="container">
         <p class="offer-writes">
-            Lahore Sky offers exactly what you expect from a modern community living residential or commercial space. Spanning a total area of 73 Kanals, you get a spacious and well-planned area that improves your living or work experience to new heights. As our slogan reflects “NAWA Lahore in the Sky”, we promise something that has never been done in the real estate industry and the city of Lahore. The cutting-edge technological aspects of Lahore Sky far exceed your expectations by many folds. You get an outstanding smart living home or work space secured with a gated society under the watchful eyes of leading-edge security installations nearby. We always keep you updated with all the upcoming alerts related to Lahore Sky via 24/7 access to live updates. So, what are you waiting for? Be a part of the premium lifestyle in the ever-evolving city with Lahore Sky!
+            {!! $sec->text('b03.text1') !!}
         </p>
     </div>
 </section>
@@ -119,19 +100,19 @@
         <div class="swiper details detailsimg">
             <div class="swiper-wrapper">
                 <div class="swiper-slide details-2">
-                    <img src="{{ $themeUri }}/assets/images/kanal.png" alt="kanal">
+                    <img src="{!! $sec->url('b04.img1') !!}" alt="{!! $sec->attr('b04.img1-alt') !!}">
                 </div>
                 <div class="swiper-slide details-2">
-                    <img src="{{ $themeUri }}/assets/images/car-parking.png" alt="car parking">
+                    <img src="{!! $sec->url('b04.img2') !!}" alt="{!! $sec->attr('b04.img2-alt') !!}">
                 </div>
                 <div class="swiper-slide details-2">
-                    <img src="{{ $themeUri }}/assets/images/apartments.png" alt="apartment">
+                    <img src="{!! $sec->url('b04.img3') !!}" alt="{!! $sec->attr('b04.img3-alt') !!}">
                 </div>
                 <div class="swiper-slide details-2">
-                    <img src="{{ $themeUri }}/assets/images/shops-1.png" alt="shopes">
+                    <img src="{!! $sec->url('b04.img4') !!}" alt="{!! $sec->attr('b04.img4-alt') !!}">
                 </div>
                 <div class="swiper-slide details-2">
-                    <img src="{{ $themeUri }}/assets/images/offices.png" alt="offices">
+                    <img src="{!! $sec->url('b04.img5') !!}" alt="{!! $sec->attr('b04.img5-alt') !!}">
                 </div>
             </div>
             <div class="swiper-pagination"></div>
@@ -173,25 +154,25 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan</h3>
+            <h3 class="m-01">{!! $sec->text('b05.text1') !!}</h3>
         </div>
 		<div class="mobile-button">
-        <img src="{{ $themeUri }}/assets/images/high-rise.webp" alt="A FLAWLESS HIGH-RISE AND 6-TOWER COMMUNITY LIVING IN PAKISTAN">
+        <img src="{!! $sec->url('b05.img1') !!}" alt="{!! $sec->attr('b05.img1-alt') !!}">
     </div>
         <p class="overview">
-            Lahore Sky redefines urban living with its 6-Tower Community Living, presenting a breathtaking architectural blend of modernity and tradition. This high-rise gated community living building is known as the tallest building in Punjab. This best-voted elevation has a sleek and contemporary cantilever design that sets a new standard for community living with the integration of various features and amenities. This innovation signifies the city’s progressive spirit and commitment to sustainable development. Here are some of the unique aspects of Lahore Sky as a 6-tower community livings structure:
+            {!! $sec->text('b05.text2') !!}
         </p>
         <ul class="nawa-ul">
-            <li>State-of-the-art residential units in each tower showcase panoramic city views and luxurious amenities.</li>
-            <li>The community fosters a strong sense of belonging and connection.</li>
-            <li>Designated community spaces for social gatherings and recreation events.</li>
-            <li>Landscaped gardens and green spaces woven throughout the complex promote harmony with nature. Advanced security systems.</li>
-            <li>A dedicated 1000-car parking space ensures your safety and convenience.</li>
-            <li>A vibrant mix of retail outlets, dining options, and entertainment venues provides a convenient urban lifestyle.</li>
+            <li>{!! $sec->text('b05.text3') !!}</li>
+            <li>{!! $sec->text('b05.text4') !!}</li>
+            <li>{!! $sec->text('b05.text5') !!}</li>
+            <li>{!! $sec->text('b05.text6') !!}</li>
+            <li>{!! $sec->text('b05.text7') !!}</li>
+            <li>{!! $sec->text('b05.text8') !!}</li>
         </ul>
     </div>
     <div class="desktop-button">
-        <img src="{{ $themeUri }}/assets/images/high-rise.webp" alt="A FLAWLESS HIGH-RISE AND 6-TOWER COMMUNITY LIVING IN PAKISTAN">
+        <img src="{!! $sec->url('b05.img2') !!}" alt="{!! $sec->attr('b05.img2-alt') !!}">
     </div>
 </section>
 
@@ -229,17 +210,17 @@
                             </g>
                         </svg>
                     </div>
-                    <h3 class="m-01">LAHORE SKY AMENITIES</h3>
+                    <h3 class="m-01">{!! $sec->text('b06.text1') !!}</h3>
                 </div>
         <div class="row p-3">
             <div class="col-12 col-md-12 col-lg-6">
                 <div class="swiper amenities-slider">
                     <div class="swiper-wrapper">
-                        <img class="swiper-slide" src="{{ $themeUri }}/assets/images/amenities-1.webp" alt="amenities-1">
-                        <img class="swiper-slide" src="{{ $themeUri }}/assets/images/amenities-2.webp" alt="amenities-2">
-                        <img class="swiper-slide" src="{{ $themeUri }}/assets/images/amenities-3.webp" alt="amenities-3">
-                        <img class="swiper-slide" src="{{ $themeUri }}/assets/images/amenities-4.webp" alt="amenities-4">
-                        <img class="swiper-slide" src="{{ $themeUri }}/assets/images/amenities-5.webp" alt="amenities-5">
+                        <img class="swiper-slide" src="{!! $sec->url('b06.img1') !!}" alt="{!! $sec->attr('b06.img1-alt') !!}">
+                        <img class="swiper-slide" src="{!! $sec->url('b06.img2') !!}" alt="{!! $sec->attr('b06.img2-alt') !!}">
+                        <img class="swiper-slide" src="{!! $sec->url('b06.img3') !!}" alt="{!! $sec->attr('b06.img3-alt') !!}">
+                        <img class="swiper-slide" src="{!! $sec->url('b06.img4') !!}" alt="{!! $sec->attr('b06.img4-alt') !!}">
+                        <img class="swiper-slide" src="{!! $sec->url('b06.img5') !!}" alt="{!! $sec->attr('b06.img5-alt') !!}">
                     </div>
                     <div class="swiper-button-prev"></div>
                     <div class="swiper-button-next"></div>
@@ -281,23 +262,23 @@
                             </g>
                         </svg>
                     </div>
-                    <h3 class="m-01">LAHORE SKY AMENITIES</h3>
+                    <h3 class="m-01">{!! $sec->text('b06.text2') !!}</h3>
                 </div>
-                <p class="overview">What does Lahore Sky have to offer you? From a scenic view to a high-tech IT Park, this high-rise project in Lahore makes it possible to fulfill your residential and business needs under a single roof. Here are the versatile amenities that Lahore Sky has to offer:</p>
+                <p class="overview">{!! $sec->text('b06.text3') !!}</p>
                 <div class="row project-amenities">
                     <div class="col-12 col-md-6 col-lg-6">
-                        <p><i class="fa-light fa-greater-than"></i> Commercial Spaces</p>
-                        <p><i class="fa-light fa-greater-than"></i> Dedicated Parking</p>
-                        <p><i class="fa-light fa-greater-than"></i> Community Space on Roof</p>
-                        <p><i class="fa-light fa-greater-than"></i> Sauna</p>
-                        <p><i class="fa-light fa-greater-than"></i> Dedicated Play Area for Children</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text4') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text5') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text6') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text7') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text8') !!}</p>
                     </div>
                     <div class="col-12 col-md-6 col-lg-6">
-                        <p><i class="fa-light fa-greater-than"></i> Fitness Area</p>
-                        <p><i class="fa-light fa-greater-than"></i> Swimming Pool</p>
-                        <p><i class="fa-light fa-greater-than"></i> Spa</p>
-                        <p><i class="fa-light fa-greater-than"></i> Restaurent</p>
-                        <p><i class="fa-light fa-greater-than"></i> Mosque</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text9') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text10') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text11') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text12') !!}</p>
+                        <p><i class="fa-light fa-greater-than"></i> {!! $sec->text('b06.text13') !!}</p>
                     </div>
                 </div>
             </div>
@@ -310,25 +291,22 @@
     <div class="w-width p-3">
         <div class="w-40 prl-2">
             <div class="ideal-invest">
-                <h1>IDEAL<br>
-                    INVESTMENT<br>
-                    OPPORTUNITY</h1>
+                <h1>{!! $sec->rich('b07.text1') !!}</h1>
                 <div class="nawa-write">
 					<div class="w-60 mobile-button">
             <div class="newbanner">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/ideal-invest.webp" alt="IDEAL INVESTMENT OPPORTUNITY">
+                    <img src="{!! $sec->url('b07.img1') !!}" alt="{!! $sec->attr('b07.img1-alt') !!}">
                 </div>
             </div>
         </div>
                     <p class="overview">
-                        Do you want to invest in a secure and reliable real estate project in Lahore? Lahore Sky offers you opportunities that come along once in a lifetime! Whether you are looking for a residential space or a commercial space, this high-rise project makes sure that it offers something for a variety of investors in Lahore.<br><br>
-                        For people looking for a small or larger investment plan, Lahore Sky offers 1-bedroom to 3-bedroom high-rise apartments that ensure excellent returns as sales or rentals in the future. If you are looking for something even more premium then check out our “Penthouses” for a luxury-oriented approach. Let your guests, business partners, or clientele at Lahore Sky and let them enjoy a premium lifestyle that they have never seen before.
+                        {!! $sec->rich('b07.text2') !!}
                     </p>
                 </div>
                 <div class="d-flex button-plan">
                     <button class="btn-primary openModal">
-                        ENQUIRE NOW
+                        {!! $sec->text('b07.text3') !!}
                     </button>
                 </div>
             </div>
@@ -337,7 +315,7 @@
         <div class="w-60 desktop-button">
             <div class="newbanner">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/ideal-invest.webp" alt="IDEAL INVESTMENT OPPORTUNITY">
+                    <img src="{!! $sec->url('b07.img2') !!}" alt="{!! $sec->attr('b07.img2-alt') !!}">
                 </div>
             </div>
         </div>
@@ -348,7 +326,7 @@
 <section class="nawabg mtb-1 p-3 desktop-button">
     <div class="newbanner">
         <div class="elementor-widget-container">
-            <img src="{{ $themeUri }}/assets/images/community-shop.webp" alt="IDEAL INVESTMENT OPPORTUNITY 2">
+            <img src="{!! $sec->url('b08.img1') !!}" alt="{!! $sec->attr('b08.img1-alt') !!}">
         </div>
     </div>
 </section>
@@ -387,15 +365,15 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">Community and Luxury Life Style</h3>
+            <h3 class="m-01">{!! $sec->text('b09.text1') !!}</h3>
         </div>
 		<div class="newbanner mobile-button">
 			<div class="elementor-widget-container">
-				<img src="{{ $themeUri }}/assets/images/community-shop.webp" alt="IDEAL INVESTMENT OPPORTUNITY 2">
+				<img src="{!! $sec->url('b09.img1') !!}" alt="{!! $sec->attr('b09.img1-alt') !!}">
 			</div>
     	</div>
         <p class="offer-writes">
-            Lahore Sky has elevated community living to new heights by integrating the best features, structures, and facilities under a single roof. At Lahore Sky, you can reside in the middle of the city with access to the business hub and connecting roads to other cities. Imagine leaving your home space towards your office located in the IT Park of this community high-rise building and then coming back after visiting the Direct Factory Outlets (DFO) at Lahore Sky Mall. Amazing right? Whether you are a residential space owner, operating in a shop in the mall, or running a business at IT Park, you get the best facilities within Lahore. Why the wait then? Nawa Lahore in the Sky awaits you in the sky!
+            {!! $sec->text('b09.text2') !!}
         </p>
     </div>
 </section>
@@ -405,12 +383,12 @@
 	<div class="container-fluid">
     <div class="w-width p-3">
 		<div class="timeless mobile-button">
-                    <h3>TIMELESS INTERIOR</h3>
+                    <h3>{!! $sec->text('b10.text1') !!}</h3>
 		</div>
         <div class="w-60">
             <div class="newbanner-black">
                 <div class="elementor-widget-container floor-plan">
-                    <img src="{{ $themeUri }}/assets/images/timeless2.webp" alt="COMMUNITY AND LUXURY">
+                    <img src="{!! $sec->url('b10.img1') !!}" alt="{!! $sec->attr('b10.img1-alt') !!}">
                 </div>
             </div>
         </div>
@@ -418,15 +396,15 @@
             <div class="timeless-image">
                 <div class="newbanner-black">
                     <div class="elementor-widget-container floor-plan">
-                        <img src="{{ $themeUri }}/assets/images/timeless1.webp" alt="TIMELESS INTERIOR">
+                        <img src="{!! $sec->url('b10.img2') !!}" alt="{!! $sec->attr('b10.img2-alt') !!}">
                     </div>
                 </div>
                 <div class="timeless">
 					<div class="desktop-button">
-                    	<h3>TIMELESS INTERIOR</h3>
+                    	<h3>{!! $sec->text('b10.text2') !!}</h3>
 					</div>
                     <p class="overview">
-                        Let’s talk about the interior of this high-rise building! The design is an incredible marvel of tech and premium finish blended into an appealing structural display of modern architecture.
+                        {!! $sec->text('b10.text3') !!}
                     </p>
                 </div>
             </div>
@@ -469,26 +447,26 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">Perfect Community Living</h3>
+            <h3 class="m-01">{!! $sec->text('b11.text1') !!}</h3>
         </div>
         <p class="offer-writes">
-            Lahore Sky has elevated community living to new heights by integrating the best features, structures, and facilities under a single roof. At Lahore Sky, you can reside in the middle of the city with access to the business hub and connecting roads to other cities. Imagine leaving your home space towards your office located in the IT Park of this community high-rise building and then coming back after visiting the Direct Factory Outlets (DFO) at Lahore Sky Mall. Amazing right? Whether you are a residential space owner, operating in a shop in the mall, or running a business at IT Park, you get the best facilities within Lahore. Why the wait then? Nawa Lahore in the Sky awaits you in the sky!
+            {!! $sec->text('b11.text2') !!}
         </p>
     </div>
     <div class="container beds">
         <div class="newbanner-black">
             <div class="elementor-widget-container floor-plan">
-                <img src="{{ $themeUri }}/assets/images/1-BED.webp" alt="1bed room apartment">
+                <img src="{!! $sec->url('b11.img1') !!}" alt="{!! $sec->attr('b11.img1-alt') !!}">
             </div>
         </div>
         <div class="newbanner-black">
             <div class="elementor-widget-container floor-plan">
-                <img src="{{ $themeUri }}/assets/images/2-BED.webp" alt="2bed room apartment">
+                <img src="{!! $sec->url('b11.img2') !!}" alt="{!! $sec->attr('b11.img2-alt') !!}">
             </div>
         </div>
         <div class="newbanner-black">
             <div class="elementor-widget-container floor-plan">
-                <img src="{{ $themeUri }}/assets/images/3-BED.webp" alt="3bed room apartment">
+                <img src="{!! $sec->url('b11.img3') !!}" alt="{!! $sec->attr('b11.img3-alt') !!}">
             </div>
         </div>
     </div>
@@ -529,10 +507,10 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">Dedicated Play and Gaming Area for Children</h3>
+            <h3 class="m-01">{!! $sec->text('b12.text1') !!}</h3>
         </div>
         <p class="overview">
-            Are you living with children at Lahore Sky? Your kids are in for a surprise! A dedicated full-floor space houses rides, gaming, recreational spaces (soft play areas), and VR gaming. Children of all ages will have a time of their lives in a secure and fun environment here. Be a part of it now!
+            {!! $sec->text('b12.text2') !!}
         </p>
     </div>
 
@@ -541,31 +519,31 @@
             <div class="col-6 col-md-6 col-lg-4">
                 <div class="newbanner playarea">
                     <div class="elementor-widget-container">
-                        <img src="{{ $themeUri }}/assets/images/play-1.webp" alt="GAMING AREA FOR CHILDREN 1">
+                        <img src="{!! $sec->url('b12.img1') !!}" alt="{!! $sec->attr('b12.img1-alt') !!}">
                     </div>
                 </div>
                 <div class="newbanner playarea">
                     <div class="elementor-widget-container">
-                        <img src="{{ $themeUri }}/assets/images/play-2.webp" alt="GAMING AREA FOR CHILDREN 2">
+                        <img src="{!! $sec->url('b12.img2') !!}" alt="{!! $sec->attr('b12.img2-alt') !!}">
                     </div>
                 </div>
             </div>
             <div class="col-6 col-md-6 col-lg-4">
                 <div class="newbanner playarea">
                     <div class="elementor-widget-container">
-                        <img src="{{ $themeUri }}/assets/images/play-3.webp" alt="GAMING AREA FOR CHILDREN 3">
+                        <img src="{!! $sec->url('b12.img3') !!}" alt="{!! $sec->attr('b12.img3-alt') !!}">
                     </div>
                 </div>
                 <div class="newbanner playarea">
                     <div class="elementor-widget-container">
-                        <img src="{{ $themeUri }}/assets/images/play-4.webp" alt="GAMING AREA FOR CHILDREN 4">
+                        <img src="{!! $sec->url('b12.img4') !!}" alt="{!! $sec->attr('b12.img4-alt') !!}">
                     </div>
                 </div>
             </div>
             <div class="col-12 col-md-12 col-lg-4">
                 <div class="newbanner playarea-big">
                     <div class="elementor-widget-container">
-                        <img src="{{ url('/') }}/wp-content/uploads/2024/05/400x-600.webp" alt="GAMING AREA FOR CHILDREN 5">
+                        <img src="{!! $sec->url('b12.img5') !!}" alt="{!! $sec->attr('b12.img5-alt') !!}">
                     </div>
                 </div>
             </div>
@@ -579,7 +557,7 @@
     <div class="container">
         <div class="newbanner-black">
             <div class="elementor-widget-container floor-plan">
-                <img src="{{ $themeUri }}/assets/images/penthouse.webp" alt="penthouses">
+                <img src="{!! $sec->url('b13.img1') !!}" alt="{!! $sec->attr('b13.img1-alt') !!}">
             </div>
         </div>
     </div>
@@ -620,10 +598,10 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">LAHORE SKY NEIGHBORHOODS</h3>
+            <h3 class="m-01">{!! $sec->text('b14.text1') !!}</h3>
         </div>
         <div class="container map-img">
-            <img src="{{ $themeUri }}/assets/images/map.jpg" alt="location">
+            <img src="{!! $sec->url('b14.img1') !!}" alt="{!! $sec->attr('b14.img1-alt') !!}">
         </div>
 </section>
 
@@ -662,95 +640,95 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">FLOOR PLANS</h3>
+            <h3 class="m-01">{!! $sec->text('b15.text1') !!}</h3>
         </div>
 
         <div class="tab-container">
-            <button class="tablink" onclick="openTab(event, 'tab1')">Basement Floor Plan</button>
+            <button class="tablink" onclick="openTab(event, 'tab1')">{!! $sec->text('b15.text2') !!}</button>
             <button class="tablink" onclick="openTab(event, 'tab2')">Car Parking & Ground Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab3')">Ground Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab4')">1st Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab5')">2nd Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab6')">3rd Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab7')">4th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab8')">5th to 9th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab9')">10th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab10')">11th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab11')">12th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab12')">13th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab13')">14th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab14')">15th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab15')">16th Floor Plan</button>
-            <button class="tablink" onclick="openTab(event, 'tab16')">17th Floor Plan</button>
+            <button class="tablink" onclick="openTab(event, 'tab3')">{!! $sec->text('b15.text3') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab4')">{!! $sec->text('b15.text4') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab5')">{!! $sec->text('b15.text5') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab6')">{!! $sec->text('b15.text6') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab7')">{!! $sec->text('b15.text7') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab8')">{!! $sec->text('b15.text8') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab9')">{!! $sec->text('b15.text9') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab10')">{!! $sec->text('b15.text10') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab11')">{!! $sec->text('b15.text11') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab12')">{!! $sec->text('b15.text12') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab13')">{!! $sec->text('b15.text13') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab14')">{!! $sec->text('b15.text14') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab15')">{!! $sec->text('b15.text15') !!}</button>
+            <button class="tablink" onclick="openTab(event, 'tab16')">{!! $sec->text('b15.text16') !!}</button>
             <button class="tablink" onclick="openTab(event, 'tab17')">18th & 22st Floor Plan</button>
         </div>
 
         <div id="tab1" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/03/1st-to-3rd-basement-floor-plan-scaled.webp') }}" alt="Basement Floor Plan">
+            <img src="{!! $sec->url('b15.img1') !!}" alt="{!! $sec->attr('b15.img1-alt') !!}">
         </div>
 
         <div id="tab2" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/GROUND-WITH-PARKING_unlocked-1.webp') }}" alt="car parking">
+            <img src="{!! $sec->url('b15.img2') !!}" alt="{!! $sec->attr('b15.img2-alt') !!}">
         </div>
 
         <div id="tab3" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/ground-scaled.webp') }}" alt="ground floor">
+            <img src="{!! $sec->url('b15.img3') !!}" alt="{!! $sec->attr('b15.img3-alt') !!}">
         </div>
 
         <div id="tab4" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/1st-f-scaled.webp') }}" alt="1st floor">
+            <img src="{!! $sec->url('b15.img4') !!}" alt="{!! $sec->attr('b15.img4-alt') !!}">
         </div>
 
         <div id="tab5" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/2nd-f-scaled.webp') }}" alt="2nd floor">
+            <img src="{!! $sec->url('b15.img5') !!}" alt="{!! $sec->attr('b15.img5-alt') !!}">
         </div>
 
         <div id="tab6" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/3rd-f-scaled.webp') }}" alt="3rd floor">
+            <img src="{!! $sec->url('b15.img6') !!}" alt="{!! $sec->attr('b15.img6-alt') !!}">
         </div>
 
         <div id="tab7" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/4th-f-scaled.webp') }}" alt="4th floor">
+            <img src="{!! $sec->url('b15.img7') !!}" alt="{!! $sec->attr('b15.img7-alt') !!}">
         </div>
 
         <div id="tab8" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/5th-f-scaled.webp') }}" alt="5th to 9th floor">
+            <img src="{!! $sec->url('b15.img8') !!}" alt="{!! $sec->attr('b15.img8-alt') !!}">
         </div>
 
         <div id="tab9" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/SKY-TERRACE-OASIS-APARTMENTS-scaled.webp') }}" alt="11floor">
+            <img src="{!! $sec->url('b15.img9') !!}" alt="{!! $sec->attr('b15.img9-alt') !!}">
         </div>
 
         <div id="tab10" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/11th-f-scaled.webp') }}" alt="12th floor">
+            <img src="{!! $sec->url('b15.img10') !!}" alt="{!! $sec->attr('b15.img10-alt') !!}">
         </div>
 
         <div id="tab11" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/12th-f-scaled.webp') }}" alt="13th floor">
+            <img src="{!! $sec->url('b15.img11') !!}" alt="{!! $sec->attr('b15.img11-alt') !!}">
         </div>
 
         <div id="tab12" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/13th-f-scaled.webp') }}" alt="14th floor">
+            <img src="{!! $sec->url('b15.img12') !!}" alt="{!! $sec->attr('b15.img12-alt') !!}">
         </div>
 
         <div id="tab13" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/14th-f-scaled.webp') }}" alt="15th floor">
+            <img src="{!! $sec->url('b15.img13') !!}" alt="{!! $sec->attr('b15.img13-alt') !!}">
         </div>
 
         <div id="tab14" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/15th-f-scaled.webp') }}" alt="16th floor">
+            <img src="{!! $sec->url('b15.img14') !!}" alt="{!! $sec->attr('b15.img14-alt') !!}">
         </div>
 
         <div id="tab15" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/16th-f-scaled.webp') }}" alt="17th floor">
+            <img src="{!! $sec->url('b15.img15') !!}" alt="{!! $sec->attr('b15.img15-alt') !!}">
         </div>
 
         <div id="tab16" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/17th-f-scaled.webp') }}" alt="18th,20th & 22nd Floor Plan">
+            <img src="{!! $sec->url('b15.img16') !!}" alt="18th,20th & 22nd Floor Plan">
         </div>
 
         <div id="tab17" class="tab-content floor-plan">
-            <img src="{{ url('/wp-content/uploads/2025/02/18th-floor-to-22th-floor-scaled.webp') }}" alt="18th & 22st Floor Plan">
+            <img src="{!! $sec->url('b15.img17') !!}" alt="18th & 22st Floor Plan">
         </div>
     </div>
 
@@ -791,34 +769,34 @@
                     </g>
                 </svg>
             </div>
-            <h3 class="m-01">APARTMENTS PLANS</h3>
+            <h3 class="m-01">{!! $sec->text('b16.text1') !!}</h3>
         </div>
 
         <div class="tab-container-apartment">
-            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab18')">1 BEDROOM</button>
-            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab19')">2 BEDROOM</button>
-            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab20')">3 BEDROOM</button>
-            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab21')">PENTHOUSE</button>
+            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab18')">{!! $sec->text('b16.text2') !!}</button>
+            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab19')">{!! $sec->text('b16.text3') !!}</button>
+            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab20')">{!! $sec->text('b16.text4') !!}</button>
+            <button class="tablink-apartment" onclick="openApartmentTab(event, 'tab21')">{!! $sec->text('b16.text5') !!}</button>
         </div>
 
         <div id="tab18" class="tab-content-apartment">
             <div class="row">
                 <div class="col-12 col-lg-6">
                     <h5>
-                        Kitchen living room and bedroom all together. Large and come with more amenities usually the more comfortable option for a couple.
+                        {!! $sec->text('b16.text6') !!}
                     </h5>
                     <ul>
-                        <li>FLOORS 4TH to 14TH</li>
-                        <li>1 BEDROOMS</li>
-                        <li>APPROXIMATE AREA SQ.F.(GROSS) 670</li>
-                        <li>PARKING: YES</li>
+                        <li>{!! $sec->text('b16.text7') !!}</li>
+                        <li>{!! $sec->text('b16.text8') !!}</li>
+                        <li>{!! $sec->text('b16.text9') !!}</li>
+                        <li>{!! $sec->text('b16.text10') !!}</li>
                     </ul>
                     <div>
-                        <button class="openModal btn-primary">SCHEDULE A VISIT</button>
+                        <button class="openModal btn-primary">{!! $sec->text('b16.text11') !!}</button>
                     </div>
                 </div>
                 <div class="col-12 col-lg-6 floor-plan">
-                    <img src="{{ $themeUri }}/assets/images/apartment-1.webp" alt="1bedroom">
+                    <img src="{!! $sec->url('b16.img1') !!}" alt="{!! $sec->attr('b16.img1-alt') !!}">
                 </div>
             </div>
         </div>
@@ -826,20 +804,20 @@
             <div class="row">
                 <div class="col-12 col-lg-6">
                     <h5>
-                        Kitchen living room and bedroom all together. Large and come with more amenities. Usually the more affordable option great small family.
+                        {!! $sec->text('b16.text12') !!}
                     </h5>
                     <ul>
-                        <li>FLOOR 4TH to 14TH</li>
-                        <li>2 BEDROOMS</li>
-                        <li>APPROXIMATE AREA SQ.F.(GROSS) 970</li>
-                        <li>PARKING: YES</li>
+                        <li>{!! $sec->text('b16.text13') !!}</li>
+                        <li>{!! $sec->text('b16.text14') !!}</li>
+                        <li>{!! $sec->text('b16.text15') !!}</li>
+                        <li>{!! $sec->text('b16.text16') !!}</li>
                     </ul>
                     <div>
-                        <button class="openModal btn-primary">SCHEDULE A VISIT</button>
+                        <button class="openModal btn-primary">{!! $sec->text('b16.text17') !!}</button>
                     </div>
                 </div>
                 <div class="col-12 col-lg-6 floor-plan">
-                    <img src="{{ $themeUri }}/assets/images/apartment-2.webp" alt="2bedroom">
+                    <img src="{!! $sec->url('b16.img2') !!}" alt="{!! $sec->attr('b16.img2-alt') !!}">
                 </div>
             </div>
         </div>
@@ -847,20 +825,20 @@
             <div class="row">
                 <div class="col-12 col-lg-6">
                     <h5>
-                        Kitchen living room and bedroom all together. Large and come with more amenities. Usually the more affordable option great large family.
+                        {!! $sec->text('b16.text18') !!}
                     </h5>
                     <ul>
-                        <li>FLOOR 4TH to 14TH</li>
-                        <li>3 BEDROOMS</li>
-                        <li>APPROXIMATE AREA SQ.F.(GROSS) 1370</li>
-                        <li>PARKING:YES</li>
+                        <li>{!! $sec->text('b16.text19') !!}</li>
+                        <li>{!! $sec->text('b16.text20') !!}</li>
+                        <li>{!! $sec->text('b16.text21') !!}</li>
+                        <li>{!! $sec->text('b16.text22') !!}</li>
                     </ul>
                     <div>
-                        <button class="openModal btn-primary">SCHEDULE A VISIT</button>
+                        <button class="openModal btn-primary">{!! $sec->text('b16.text23') !!}</button>
                     </div>
                 </div>
                 <div class="col-12 col-lg-6 floor-plan">
-                    <img src="{{ $themeUri }}/assets/images/apartment-3.webp" alt="3bedroom">
+                    <img src="{!! $sec->url('b16.img3') !!}" alt="{!! $sec->attr('b16.img3-alt') !!}">
                 </div>
             </div>
         </div>
@@ -868,20 +846,20 @@
             <div class="row">
                 <div class="col-12 col-lg-6">
                     <h5>
-                        Enjoy the real nature. Large and come with more amenities.
+                        {!! $sec->text('b16.text24') !!}
                     </h5>
                     <ul>
-                        <li>FLOOR 15TH</li>
-                        <li>3 BEDROOMS, 1 TV, 1 MAID ROOM, 1 TERRACE</li>
-                        <li>APPROXIMATE AREA SQ.F.(GROSS) 1570;</li>
-                        <li>PARKING: YES</li>
+                        <li>{!! $sec->text('b16.text25') !!}</li>
+                        <li>{!! $sec->text('b16.text26') !!}</li>
+                        <li>{!! $sec->text('b16.text27') !!}</li>
+                        <li>{!! $sec->text('b16.text28') !!}</li>
                     </ul>
                     <div>
-                        <button class="openModal btn-primary">SCHEDULE A VISIT</button>
+                        <button class="openModal btn-primary">{!! $sec->text('b16.text29') !!}</button>
                     </div>
                 </div>
                 <div class="col-12 col-lg-6 floor-plan">
-                    <img src="{{ $themeUri }}/assets/images/apartment-4.webp" alt="penthouse">
+                    <img src="{!! $sec->url('b16.img4') !!}" alt="{!! $sec->attr('b16.img4-alt') !!}">
                 </div>
             </div>
         </div>
@@ -924,118 +902,118 @@
                         </g>
                     </svg>
                 </div>
-                <h3 class="m-01">LAHORE SKY GALLERY</h3>
+                <h3 class="m-01">{!! $sec->text('b17.text1') !!}</h3>
             </div>
         </div>
         <div class="d-flex flex-wrap justify-content-center mtb-1">
-            <button class="filter-button" data-filter="all">All</button>
-            <button class="filter-button" data-filter="exterior">Exterior</button>
-            <button class="filter-button" data-filter="shops">Shops</button>
-            <button class="filter-button" data-filter="parking">Car Parking</button>
-            <button class="filter-button" data-filter="offices">Offices</button>
+            <button class="filter-button" data-filter="all">{!! $sec->text('b17.text2') !!}</button>
+            <button class="filter-button" data-filter="exterior">{!! $sec->text('b17.text3') !!}</button>
+            <button class="filter-button" data-filter="shops">{!! $sec->text('b17.text4') !!}</button>
+            <button class="filter-button" data-filter="parking">{!! $sec->text('b17.text5') !!}</button>
+            <button class="filter-button" data-filter="offices">{!! $sec->text('b17.text6') !!}</button>
         </div>
         <div class="row">
             <div class="col-md-3 imagezoom filter shops">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-1.webp" alt="LAHORE SKY GALLERY 1">
+                    <img src="{!! $sec->url('b17.img1') !!}" alt="{!! $sec->attr('b17.img1-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text7') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter offices">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-2.webp" alt="LAHORE SKY GALLERY 2">
+                    <img src="{!! $sec->url('b17.img2') !!}" alt="{!! $sec->attr('b17.img2-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text8') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter shops">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-3.webp" alt="LAHORE SKY GALLERY 3">
+                    <img src="{!! $sec->url('b17.img3') !!}" alt="{!! $sec->attr('b17.img3-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text9') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter exterior">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-4.webp" alt="LAHORE SKY GALLERY 4">
+                    <img src="{!! $sec->url('b17.img4') !!}" alt="{!! $sec->attr('b17.img4-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text10') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter exterior">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-5.webp" alt="LAHORE SKY GALLERY 5">
+                    <img src="{!! $sec->url('b17.img5') !!}" alt="{!! $sec->attr('b17.img5-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text11') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter exterior">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-6.webp" alt="LAHORE SKY GALLERY 6">
+                    <img src="{!! $sec->url('b17.img6') !!}" alt="{!! $sec->attr('b17.img6-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text12') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter offices">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-7.webp" alt="LAHORE SKY GALLERY 7">
+                    <img src="{!! $sec->url('b17.img7') !!}" alt="{!! $sec->attr('b17.img7-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text13') !!}</div>
                     </div>
                 </div>
             </div>
 			<div class="col-md-3 imagezoom filter parking">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ url('/wp-content/uploads/2024/06/LAHORE-SKY_INTERIOR-1-copy-scaled.webp') }}" alt="LAHORE SKY GALLERY 12">
+                    <img src="{!! $sec->url('b17.img8') !!}" alt="{!! $sec->attr('b17.img8-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text14') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter offices">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-8.webp" alt="LAHORE SKY GALLERY 8">
+                    <img src="{!! $sec->url('b17.img9') !!}" alt="{!! $sec->attr('b17.img9-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text15') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter exterior">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-9.webp" alt="LAHORE SKY GALLERY 9">
+                    <img src="{!! $sec->url('b17.img10') !!}" alt="{!! $sec->attr('b17.img10-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text16') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter shops">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-10.webp" alt="LAHORE SKY GALLERY 10">
+                    <img src="{!! $sec->url('b17.img11') !!}" alt="{!! $sec->attr('b17.img11-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text17') !!}</div>
                     </div>
                 </div>
             </div>
             <div class="col-md-3 imagezoom filter shops">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ $themeUri }}/assets/images/gallery-11.webp" alt="LAHORE SKY GALLERY 11">
+                    <img src="{!! $sec->url('b17.img12') !!}" alt="{!! $sec->attr('b17.img12-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text18') !!}</div>
                     </div>
                 </div>
             </div>
 			<div class="col-md-3 imagezoom filter parking">
                 <div class="item animated wow fadeIn ">
-                    <img src="{{ url('/wp-content/uploads/2024/06/LAHORE-SKY_INTERIOR-28-copy-scaled.webp') }}" alt="LAHORE SKY GALLERY 12">
+                    <img src="{!! $sec->url('b17.img13') !!}" alt="{!! $sec->attr('b17.img13-alt') !!}">
                     <div class="overlay fade-overlay">
-                        <div class="text">+</div>
+                        <div class="text">{!! $sec->text('b17.text19') !!}</div>
                     </div>
                 </div>
             </div>
@@ -1047,7 +1025,7 @@
 <!-- CONNECTIVITY -->
 <section class="overviewbg mtb-1 p-3">
     <div class="container">
-        <img src="{{ $themeUri }}/assets/images/connectivity.webp" alt="CONNECTIVITY">
+        <img src="{!! $sec->url('b18.img1') !!}" alt="{!! $sec->attr('b18.img1-alt') !!}">
     </div>
 </section>
 
@@ -1084,10 +1062,10 @@
                 </g>
             </svg>
         </div>
-        <h3 class="m-01">SITE PLANS</h3>
+        <h3 class="m-01">{!! $sec->text('b19.text1') !!}</h3>
     </div>
     <div class="container">
-        <img src="{{ $themeUri }}/assets/images/site-plan-map.webp" alt="site-plan">
+        <img src="{!! $sec->url('b19.img1') !!}" alt="{!! $sec->attr('b19.img1-alt') !!}">
     </div>
 </section>
 
@@ -1096,60 +1074,24 @@
 <section class="overviewbg mtb-1 p-3">
    
     <div class="container text-justify">
-        <h3 class="mt-1 mb-1 d-flex text-sm-start"><strong>Nawa Lahore Community Livings</strong></h3>
+        <h3 class="mt-1 mb-1 d-flex text-sm-start"><strong>{!! $sec->text('b20.text1') !!}</strong></h3>
 
-        Luxury, trendiness, and coziness are the perfect explanations for Nawa
-        Lahore's community living. The combination of high-rise buildings
-        reflects the peak of architectural and technological marvels in Lahore.
-        While revolutionizing the meaning of community living, Lahore Sky
-        promotes community living that guarantees the safety of investment,
-        security, and a high-end lifestyle experience. These are some of the
-        aspects that one can hardly find in the same project. To appeal more to
-        the audience, the cantilever design, which was created with the combined
-        effort of Australian consultants, is one of the main attractions of the
-        project.
+        {!! $sec->text('b20.text2') !!}
 
-            <h3 class="mtb-1"><b>The Iconic Look of Nawa Lahore </b></h3>
-        Lahore Sky has an iconic look, and being voted the best elevation makes
-        its look even more credible. To give you a sense of how stunning the
-        view can be, let's put it this way: imagine standing on the terrace of
-        your 1 bed, 2 bed, or 4 bed apartments, or in one of the high-end
-        luxurious penthouses while staring at the cityscape. What a view, right?
-        Lahore Sky is a masterpiece that intends to cater to all kinds of
-        audiences with varying needs in terms of home space, luxury, comfort,
-        and investment, whether it is residential or commercial property.
-            <h3 class="mtb-1"><b>Nawa Lahore and its Perks </b></h3>
-        Lahore Sky is being developed to cater to the residential and commercial
-        needs of investors under one roof. The commercial spaces within the IT
-        Park located between the 6 towers community livings in Lahore are a
-        sight to observe. This business hub actively promotes innovation and
-        equips businesses, companies, or startups with the right tools to
-        thrive. Another exclusive attraction is the direct factory outlets (DFO)
-        within Lahore Sky. Numerous international brands are directly sourced
-        from the main outlet to Pakistan, and they are also at the best prices
-        you can find!
+            <h3 class="mtb-1"><b>{!! $sec->text('b20.text3') !!} </b></h3>
+        {!! $sec->text('b20.text4') !!}
+            <h3 class="mtb-1"><b>{!! $sec->text('b20.text5') !!} </b></h3>
+        {!! $sec->text('b20.text6') !!}
             <h3 class="mtb-1">
-                <b>Community Environment and Luxury Livings </b>
+                <b>{!! $sec->text('b20.text7') !!} </b>
             </h3>
-        Lahore Sky takes the safety and security of its residents and business
-        owners very seriously. Upon entering, multiple security checks, CCTV,
-        and luggage/belonging scans ensure that no external threat endangers the
-        community within. Even the parking area is under security surveillance
-        24/7, making it a stress-free lifestyle while residing in this community
-        living space.
+        {!! $sec->text('b20.text8') !!}
             <h3 class="mtb-1">
-                <b>What does Nawa Lahore in the Sky Offer? </b>
+                <b>{!! $sec->text('b20.text9') !!} </b>
             </h3>
-        The high-rise project takes immense pride in generating ample power
-        sources to keep all the areas in complete functionality. Imagine never
-        having power cuts or losing power due to a nationwide technical issue.
-        The self-sufficient power generation system (on-site power plant)
-        guarantees that the power is maintained around the clock.
+        {!! $sec->text('b20.text10') !!}
         <br /><br />
-        Another advantage of Lahore Sky's location is its accessibility to the
-        whole city and proximity to the key locations for business, travel, and
-        networking. You are minutes away from the airport, the central business
-        district, and the highway.
+        {!! $sec->text('b20.text11') !!}
     </div>
 </section>
 

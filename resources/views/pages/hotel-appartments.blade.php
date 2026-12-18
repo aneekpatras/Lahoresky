@@ -4,8 +4,8 @@
 
 <section class="mian-itpark">
     <picture>
-        <source media="(max-width:650px)" srcset="{{ url('/wp-content/uploads/2025/03/hotel.webp') }}">
-        <img src="{{ url('/wp-content/uploads/2025/03/hotel.webp') }}" alt="food court banner">
+        <source media="(max-width:650px)" srcset="{!! $sec->url('b01.img1') !!}">
+        <img src="{!! $sec->url('b01.img2') !!}" alt="{!! $sec->attr('b01.img2-alt') !!}">
     </picture>
 </section>
 
@@ -42,12 +42,12 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2> Luxury Hotel Apartments at Lahore Sky – Live, Relax, Invest </h2>
+                <h2> {!! $sec->text('b02.text1') !!} </h2>
             </div>
-                <p> Lahore, the cultural heart of Pakistan, is known for its historical landmarks, vibrant lifestyle, and rapidly growing real estate sector.   </p>
+                <p> {!! $sec->text('b02.text2') !!}   </p>
             </div>
-            <p>Among the latest additions to its luxurious skyline is Lahore Sky, a prestigious development by <a href="https://ozdevelopers.com/"><b>OZ Developers</b></a>, strategically located on Ferozepur Road, opposite Bilqees Sarwar Hospital? </p>
-			<p>This grand project redefines luxury living with<a href="{{ wp_url('/residential-appartments/') }}"><b> hotel apartments</b></a>, penthouses, food courts, restaurants, IT hubs, and a rooftop spanning 2 to 2.5 kanals. It is golden opportunities for those looking to live, relax, and invest in a world-class residential experience. </p>
+            <p>{!! $sec->rich('b02.text3') !!} </p>
+			<p>{!! $sec->text('b02.text4') !!}<a href="{!! $sec->url('b02.link1') !!}"><b> {!! $sec->text('b02.text5') !!}</b></a>{!! $sec->text('b02.text6') !!} </p>
 		</div>
 	</div>
 </section>
@@ -59,7 +59,7 @@
             <div class="w-60">
                 <div class="newbanner">
                     <div class="elementor-widget-container">
-                        <img src="{{ url('/wp-content/uploads/2025/03/hotel-Apartments-image-01.webp') }}" alt="Why Choose US">
+                        <img src="{!! $sec->url('b03.img1') !!}" alt="{!! $sec->attr('b03.img1-alt') !!}">
                     </div>
                 </div>
             </div>
@@ -93,27 +93,27 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2>Why Choose Lahore Sky?</h2>
+                <h2>{!! $sec->text('b03.text1') !!}</h2>
 					   <br>
 					   <br>
             </div>
                 <div class="col-md-12">
 					<p>
-						Lahore Sky is more than just a residential complex; it’s a lifestyle destination offering a blend of comfort, convenience, and modern living. 
+						{!! $sec->text('b03.text2') !!} 
 					</p>
 					<p>
-						<b>Some key reasons to invest in this exceptional project include:</b>
+						<b>{!! $sec->text('b03.text3') !!}</b>
 					</p>
 				   <p>
-					    <strong>• Prime Location – </strong>Located on Ferozepur Road, one of Lahore’s most sought-after areas.</p>
+					    {!! $sec->rich('b03.text4') !!}</p>
 				   <p>
-					   <strong>• World-Class Amenities – </strong> Featuring a <a href="{{ wp_url('/dfo-text/') }}"><b>DFO (Direct Factory Outlet)</b></a>, swimming pool, mosque, school, gym, IT hub, and more.
+					   <strong>{!! $sec->text('b03.text5') !!} </strong> {!! $sec->text('b03.text6') !!} <a href="{!! $sec->url('b03.link1') !!}"><b>{!! $sec->text('b03.text7') !!}</b></a>{!! $sec->text('b03.text8') !!}
 				   </p>
 				   <p>
-					  <strong>• Luxurious Living Spaces – </strong>Offering 1, 2, and 3-bedroom apartments, penthouses, and hotel apartments.
+					  {!! $sec->rich('b03.text9') !!}
 				   </p>
 				   <p>
-					  <strong>•	Investment Potential – </strong>A lucrative opportunity for investors looking for high rental yields and property value appreciation.
+					  {!! $sec->rich('b03.text10') !!}
 				   </p>	
             </div>
             </div>
@@ -121,13 +121,13 @@
 		<br>
 		<br>
 		<p>
-			Let’s take a detailed look at what makes Lahore Sky the ultimate destination for luxury living.
+			{!! $sec->text('b03.text11') !!}
 		</p>
 		<p>
-			<b>Premium Hotel Apartments – A New Standard of Comfort</b>
+			<b>{!! $sec->text('b03.text12') !!}</b>
 		</p>
 		<p>
-			The hotel apartments at Lahore Sky bring the best of hospitality and residential living together. 
+			{!! $sec->text('b03.text13') !!} 
 		</p>
     </div>
 </section>
@@ -171,22 +171,21 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2> These fully furnished, elegantly designed spaces provide residents with:</h2>
+                <h2> {!! $sec->text('b05.text1') !!}</h2>
 				   <br>
             </div>
 				   <br>
                 <p>
-					    <strong>• 24/7 Concierge Services – </strong>Ensuring top-tier hospitality at all times.</p>
+					    {!! $sec->rich('b05.text2') !!}</p>
 				   <p>
-					   <br>
-					   <strong>• High-End Interiors – </strong>Designed with contemporary aesthetics and premium fittings.
+					   {!! $sec->rich('b05.text3') !!}
 				   </p>
 				   <p>
 					  <strong>•	Housekeeping & Maintenance – </strong>Hassle-free living with dedicated services.
 				   </p>
 				   <br>
 				   <p>
-					  <strong>•	Scenic Views – </strong>Enjoy breathtaking views of Lahore’s skyline from spacious balconies.
+					  {!! $sec->rich('b05.text4') !!}
 				   </p>	
 				   
 		</div>
@@ -195,7 +194,7 @@
             <div class="w-60">
                 <div class="newbanner">
                     <div class="elementor-widget-container">
-                        <img src="{{ url('/wp-content/uploads/2025/03/hotel-Apartments-image-02.webp') }}" alt="Lahore Sky Overview">
+                        <img src="{!! $sec->url('b05.img1') !!}" alt="{!! $sec->attr('b05.img1-alt') !!}">
                     </div>
                 </div>
             </div>
@@ -229,26 +228,26 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2>Rooftop Living – 2 to 2.5 Kanals of Serenity</h2>
+                <h2>{!! $sec->text('b05.text5') !!}</h2>
 				   <br>
             </div>
 				   <p>
-					 One of the highlight features of Lahore Sky is its massive rooftop area spanning 2 to 2.5 kanals. This exclusive space offers:
+					 {!! $sec->text('b05.text6') !!}
 				   </p>	
 				   <p>
-					  <strong>•	A Relaxing Ambience – </strong>Perfect for enjoying peaceful evenings with a panoramic city view.
+					  {!! $sec->rich('b05.text7') !!}
 				   </p>	
 				   <p>
-					  <strong>•	Skyline Dining – </strong>Restaurants offering fine dining under the open sky.
+					  {!! $sec->rich('b05.text8') !!}
 				   </p>	
 				   <p>
 					  <strong>•	Leisure & Recreation – </strong>Ideal for social gatherings, fitness activities, and relaxation.
 				   </p>	
 		<p>
-			Whether you are an investor or someone looking for a luxurious living experience, these hotel apartments offer an unmatched lifestyle.
+			{!! $sec->text('b05.text9') !!}
 		</p>
 		<p>
-			The rooftop at <a href="https://lahoresky.com.pk/"><b>Lahore Sky</b></a> transforms urban living by providing an elevated luxury experience like no other.
+			{!! $sec->rich('b05.text10') !!}
 		</p>
     </div>
 </section>
@@ -260,7 +259,7 @@
             <div class="w-60">
                 <div class="newbanner">
                     <div class="elementor-widget-container">
-                        <img src="{{ url('/wp-content/uploads/2025/03/hotel-Apartments-image-04.webp') }}" alt="Why Choose US">
+                        <img src="{!! $sec->url('b06.img1') !!}" alt="{!! $sec->attr('b06.img1-alt') !!}">
                     </div>
                 </div>
             </div>
@@ -300,34 +299,34 @@
             </div>
                 <div class="col-md-12">
 					<p>
-						Lahore Sky offers a range of spacious and well-designed apartments to cater to different family sizes and lifestyle needs:
+						{!! $sec->text('b06.text1') !!}
 					</p>
 					<p>
-						<strong>1-Bedroom Apartments</strong>
+						<strong>{!! $sec->text('b06.text2') !!}</strong>
 					</p>
-				   <p>• Ideal for young professionals, couples, and small families.</p>
+				   <p>{!! $sec->text('b06.text3') !!}</p>
 				   <p>
-					   • Compact yet elegant design with modern kitchens and bathrooms.
+					   {!! $sec->text('b06.text4') !!}
 				   </p>
 				   <p>
-						<strong>2-Bedroom Apartments</strong>
+						<strong>{!! $sec->text('b06.text5') !!}</strong>
 					</p>
-				   <p>• Perfect for growing families.</p>
+				   <p>{!! $sec->text('b06.text6') !!}</p>
 				   <p>
-					   • Spacious living and dining areas with contemporary interiors.
+					   {!! $sec->text('b06.text7') !!}
 				   </p>
 					<p>
-						<strong>3-Bedroom Apartments</strong>
+						<strong>{!! $sec->text('b06.text8') !!}</strong>
 					</p>
-				   <p>•	Best suited for larger families seeking comfort and space.</p>
+				   <p>{!! $sec->text('b06.text9') !!}</p>
 				   <p>
-					   • Features multiple balconies, large bedrooms, and premium finishes.
+					   {!! $sec->text('b06.text10') !!}
 				   </p>
             </div>
             </div>
         </div>
 		<p>
-			Each apartment is designed to maximize natural light, ventilation, and aesthetic appeal, making them the perfect home.
+			{!! $sec->text('b06.text11') !!}
 		</p>
     </div>
 </section>
@@ -349,13 +348,13 @@
                         <g><rect x="14" y="1" class="st0" width="3" height="3"></rect></g>
                         <g><rect x="10" y="5" class="st0" width="3" height="3"></rect></g>
                     </svg>
-                    <h2>Penthouses – The Ultimate Luxury Experience</h2>
+                    <h2>{!! $sec->text('b07.text1') !!}</h2>
                 </div>
-                <p>For those looking for the pinnacle of luxury, Lahore Sky offers exclusive penthouses featuring:</p>
-                <p><strong>• Expansive Living Areas –</strong> Designed for those who desire space and sophistication.</p>
-                <p><strong>• Private Terraces –</strong> Enjoy breathtaking city views and outdoor living.</p>
-                <p><strong>• Customizable Interiors –</strong> Tailor your space according to your taste.</p>
-                <p>These penthouses are a statement of status, elegance, and ultimate comfort.</p>
+                <p>{!! $sec->text('b07.text2') !!}</p>
+                <p>{!! $sec->rich('b07.text3') !!}</p>
+                <p>{!! $sec->rich('b07.text4') !!}</p>
+                <p>{!! $sec->rich('b07.text5') !!}</p>
+                <p>{!! $sec->text('b07.text6') !!}</p>
                  <div class="d-flex itpark-text dfo-text">
                     <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
                         <style type="text/css">
@@ -369,14 +368,14 @@
                         <g><rect x="14" y="1" class="st0" width="3" height="3"></rect></g>
                         <g><rect x="10" y="5" class="st0" width="3" height="3"></rect></g>
                     </svg>
-                    <h2>Amenities That Redefine Luxury Living</h2>
+                    <h2>{!! $sec->text('b07.text7') !!}</h2>
                 </div>
-                <p><strong>• Direct Factory Outlet (DFO) –</strong> Shop at Your Convenience.</p>
+                <p>{!! $sec->rich('b07.text8') !!}</p>
                 <p><strong>• Food Court & Restaurants –</strong> A Culinary Delight.</p>
-                <p><strong>• IT Hub –</strong> A Business and Innovation Center.</p>
+                <p>{!! $sec->rich('b07.text9') !!}</p>
                 <p><strong>• Swimming Pool & Gym –</strong> Fitness and Wellness.</p>
                 <p><strong>• Mosque & School –</strong> A Community-Centered Approach.</p>
-                <p><strong>• 3 Basements –</strong> Ample Parking Space.</p>
+                <p>{!! $sec->rich('b07.text10') !!}</p>
                  <div class="d-flex itpark-text dfo-text">
                     <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
                         <style type="text/css">
@@ -390,7 +389,7 @@
                         <g><rect x="14" y="1" class="st0" width="3" height="3"></rect></g>
                         <g><rect x="10" y="5" class="st0" width="3" height="3"></rect></g>
                     </svg>
-                    <h2>Investment Potential – Why Lahore Sky is a Smart Choice?</h2>
+                    <h2>{!! $sec->text('b07.text11') !!}</h2>
                 </div>
                 <p><strong>• High Rental Yields & ROI </strong><br> With the growing demand for luxury apartments and hotel residences, Lahore Sky promises attractive rental income and property appreciation.</p>
                 <p><strong>• Secure & Gated Community </strong><br> The highly secure and gated environment ensures peace of mind for both investors and residents.</p>
@@ -408,10 +407,10 @@
                         <g><rect x="14" y="1" class="st0" width="3" height="3"></rect></g>
                         <g><rect x="10" y="5" class="st0" width="3" height="3"></rect></g>
                     </svg>
-                    <h2>Final Thoughts – Live, Relax, Invest at Lahore Sky</h2>
+                    <h2>{!! $sec->text('b07.text12') !!}</h2>
                 </div>
-                <p>Lahore Sky is a game-changer in the real estate market, offering a world-class living experience with unparalleled amenities, luxury apartments, and high investment potential.</p>
-                <p>Whether you are looking for a comfortable home, a lifestyle upgrade, or a lucrative investment opportunity, Lahore Sky has something for everyone.</p>
+                <p>{!! $sec->text('b07.text13') !!}</p>
+                <p>{!! $sec->text('b07.text14') !!}</p>
                  <div class="d-flex itpark-text dfo-text">
                     <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
                         <style type="text/css">
@@ -425,13 +424,13 @@
                         <g><rect x="14" y="1" class="st0" width="3" height="3"></rect></g>
                         <g><rect x="10" y="5" class="st0" width="3" height="3"></rect></g>
                     </svg>
-                    <h2>FAQs</h2>
+                    <h2>{!! $sec->text('b07.text15') !!}</h2>
                 </div>
-                <p><strong>1. Where is Lahore Sky located?</strong><br> Lahore Sky is located on Ferozepur Road, opposite Bilqees Sarwar Hospital, a prime area in Lahore.</p>
-                <p><strong>2. What types of apartments are available in Lahore Sky?</strong><br> Lahore Sky offers 1, 2, and 3-bedroom apartments, hotel apartments, and penthouses.</p>
-                <p><strong>3. What amenities are included in Lahore Sky?</strong><br> The project includes a DFO, food court, restaurants, IT hub, swimming pool, gym, mosque, school, and more.</p>
-                <p><strong>4. Is Lahore Sky a good investment opportunity?</strong><br> Yes! With its prime location, high rental potential, and modern infrastructure, it is an excellent investment choice.</p>
-                <p><strong>5. Who is the developer of Lahore Sky?</strong><br> Lahore Sky is developed by OZ Developers, known for high-quality real estate projects.</p>
+                <p>{!! $sec->rich('b07.text16') !!}</p>
+                <p>{!! $sec->rich('b07.text17') !!}</p>
+                <p>{!! $sec->rich('b07.text18') !!}</p>
+                <p>{!! $sec->rich('b07.text19') !!}</p>
+                <p>{!! $sec->rich('b07.text20') !!}</p>
             </div>
         </div>
     </div>
@@ -470,13 +469,13 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2>Hotel Appartments Floor Plan</h2>
+                <h2>{!! $sec->text('b08.text1') !!}</h2>
             </div>
             
 				<div class="col-12 col-md-12 col-lg-12 p-3">
 					<div class="swiper amenities-slider">
 						<div class="swiper-wrapper">
-							<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2025/03/hotel-apartments-floor-plan-scaled.webp" alt="LS-SKY-1">
+							<img class="swiper-slide" src="{!! $sec->url('b08.img1') !!}" alt="{!! $sec->attr('b08.img1-alt') !!}">
 						</div>
 						<div class="swiper-button-prev"></div>
 						<div class="swiper-button-next"></div>
@@ -489,20 +488,20 @@
 
 <section class="immediate">
     <div class="container">
-        <h3>AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!</h3>
+        <h3>{!! $sec->rich('b09.text1') !!}</h3>
         <div class=" signing-btn">
             <div class="signing-btn book-btn">
                 <div class="row">
                     <div class="signing-btn">
 
 						<button class="openModal btn-primary text-light">
-                        Book Now
+                        {!! $sec->text('b09.text2') !!}
                     </button>
 
                         <div id="myModalbook" class="modal">
                             <div class="modal-content">
-                                <span class="closebook">&times;</span>
-                                <h2>Book Now</h2>
+                                <span class="closebook">{!! $sec->text('b09.text3') !!}</span>
+                                <h2>{!! $sec->text('b09.text4') !!}</h2>
                                 <form id="footer-form" method="post">
 									<label>
 										<b>Full Name</b>
@@ -583,58 +582,32 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h2>GALLERY OF Hotel Appartments</h2>
+            <h2>{!! $sec->text('b10.text1') !!}</h2>
         </div>
 		
         <div class="gallery-images">
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-						<img class="" src="{{ url('/wp-content/uploads') }}/2025/03/01-scaled.webp" alt="LS-SKY-1">
+						<img class="" src="{!! $sec->url('b10.img1') !!}" alt="{!! $sec->attr('b10.img1-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text2') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn">
-                       <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/02-scaled.webp" alt="LS-SKY-1">
+                       <img class="" src="{!! $sec->url('b10.img2') !!}" alt="{!! $sec->attr('b10.img2-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text3') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/03-scaled.webp" alt="LS-SKY-1">
+                        <img class="" src="{!! $sec->url('b10.img3') !!}" alt="{!! $sec->attr('b10.img3-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/04-scaled.webp" alt="LS-SKY-1">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/05-scaled.webp" alt="LS-SKY-1">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/06-scaled.webp" alt="LS-SKY-1">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text4') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -642,25 +615,51 @@
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/07-scaled.webp" alt="LS-SKY-1">
+                        <img class="" src="{!! $sec->url('b10.img4') !!}" alt="{!! $sec->attr('b10.img4-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text5') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                       <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/08-scaled.webp" alt="LS-SKY-1">
+                        <img class="" src="{!! $sec->url('b10.img5') !!}" alt="{!! $sec->attr('b10.img5-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text6') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads') }}/2025/03/09.webp" alt="LS-SKY-1">
+                        <img class="" src="{!! $sec->url('b10.img6') !!}" alt="{!! $sec->attr('b10.img6-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b10.text7') !!}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                        <img class="" src="{!! $sec->url('b10.img7') !!}" alt="{!! $sec->attr('b10.img7-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b10.text8') !!}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                       <img class="" src="{!! $sec->url('b10.img8') !!}" alt="{!! $sec->attr('b10.img8-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b10.text9') !!}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                        <img class="" src="{!! $sec->url('b10.img9') !!}" alt="{!! $sec->attr('b10.img9-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b10.text10') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -700,7 +699,7 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h3 class="m-01 text-light">LAHORE SKY NEIGHBORHOODS</h3>
+            <h3 class="m-01 text-light">{!! $sec->text('b11.text1') !!}</h3>
         </div>
         <div class="row">
             <div class="col-md-4 last-dropdown">
@@ -723,60 +722,56 @@
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Central Park Socitey in right side towards Kasur.
+                        {!! $sec->text('b11.text2') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                            LAHORE SKY
+                            {!! $sec->text('b11.text3') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Biggest Shopping Mall in Lahore.
+                        {!! $sec->text('b11.text4') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              GAJJU MATAH RING ROAD
+                              {!! $sec->text('b11.text5') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        To Onwards Gajju Matah Ring Road
+                        {!! $sec->text('b11.text6') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              METRO BUS STATION
+                              {!! $sec->text('b11.text7') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Lahore Sky – Seamless City Connectivity at Your
-                         Doorstep! With the Metro Bus Station right in
-                         front of Lahore Sky, Enjoy hassle-free travel,
-						 seamless access to the city, and a prime location
-						 that keeps you connected.
+                         {!! $sec->text('b11.text8') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              MOTORWAY INTERCHAGE 
+                              {!! $sec->text('b11.text9') !!} 
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Motorway interchange Towards Kasur.
+                        {!! $sec->text('b11.text10') !!}
                     </div>
                 </div>
             </div>
             <div class="col-md-8 neighborbg">
-                <img class="" src="{{ url('/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp') }}" alt="NEIGHBORHOODS">
+                <img class="" src="{!! $sec->url('b11.img1') !!}" alt="{!! $sec->attr('b11.img1-alt') !!}">
             </div>
         </div>
     </div>

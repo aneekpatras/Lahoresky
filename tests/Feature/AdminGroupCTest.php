@@ -100,6 +100,8 @@ class AdminGroupCTest extends TestCase
         $this->assertStringContainsString('<li id="comment-'.$comment->id.'" class="comment even thread-even depth-1">', $html);
         $this->assertStringContainsString('<div class="comments-comment">First &#8220;question&#8221; here</div>', $html);
         $this->assertStringContainsString('<span class="comments-author-name">Visitor</span>', $html);
+        $this->assertStringContainsString("<img alt='' src='".url('/images/comment-avatar.svg')."' class='avatar avatar-50 photo'", $html);
+        $this->assertStringNotContainsString('gravatar', $html);
         $this->assertStringContainsString('<div id="respond" class="comment-respond">', $html);
 
         Livewire::test(ListComments::class)->callAction(TestAction::make('unapprove')->table($comment));

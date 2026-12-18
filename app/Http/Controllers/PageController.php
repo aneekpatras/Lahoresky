@@ -66,6 +66,7 @@ class PageController extends Controller
             'canonical' => $base,
             'shortlink' => wp_shortlink((int) $post->ID),
             'bodyClass' => BodyClass::forPage((int) $post->ID, $template, paged: $page),
+            'sec' => new \App\Support\Site\PageSections($slug), // editable page sections (Step 7.3)
         ];
 
         if ($template === 'elementor_header_footer') {

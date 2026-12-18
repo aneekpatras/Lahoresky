@@ -40,6 +40,7 @@ How the live WordPress data (UpdraftPlus backup of 2026-12-14) became the `lahor
 | `sliders` | type `slider` | `_page` → `page_key` (`home`/`construction`). `_image_id` and `_image_id2` → media foreign keys. `_image_link` and `_image_link2` → `link` and `link_mobile`. |
 | `testimonials` | type `testimonials` | The serialized `_testimonial` meta → `client_name` and `designation`. |
 | `seo` | one row per published URL | `_aioseo_*` meta is kept in `seo.aioseo`. Overrides stay null, because live prints no AIOSEO tags. |
+| `page_sections` | not WordPress: the texts, images and links of the theme's page templates, taken from the converted views (`database/data/page-sections/*.json`, filled by migrations) | Not touched by `legacy:import`; admin edits survive a re-import. |
 
 Every table keeps the WordPress dates (`post_date` → `published_at`, `post_modified` → `modified_at`), statuses and comment status.
 

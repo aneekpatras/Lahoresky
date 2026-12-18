@@ -7,8 +7,8 @@
 
 <section class="mian-itpark">
     <picture>
-        <source media="(max-width:650px)" srcset="{{ $themeUri }}/assets/images/IT-Park-scaled.webp">
-        <img src="{{ $themeUri }}/assets/images/IT-Park-1-2048x580.webp" alt="itpark banner">
+        <source media="(max-width:650px)" srcset="{!! $sec->url('b01.img1') !!}">
+        <img src="{!! $sec->url('b01.img2') !!}" alt="{!! $sec->attr('b01.img2-alt') !!}">
     </picture>
 </section>
 
@@ -43,16 +43,10 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h2>What Does the IT Park in Lahore Offers You?</h2>
+            <h2>{!! $sec->text('b02.text1') !!}</h2>
         </div>
         <div>
-            <p>Be a part of the IT Park in Lahore with a dynamic structure and vibrant ecosystem! Lahore Sky presents
-                excellent opportunities for aspiring technopreneurs looking for an environment that supports
-                collaboration and innovations. Thrive in a Community of tech professionals with state-of-the-art
-                facilities like high-speed internet, cutting-edge infrastructure, and 24/7 uninterrupted power supply.
-                Get to know leading-edge businesses to unlock the possibilities, creativity, learning, and achievement
-                for your venture. Be a part of IT Park in Lahore which is Community-Centric &amp; by investing in
-                top-tier commercial spaces for your IT Company now!</p>
+            <p>{!! $sec->text('b02.text2') !!}</p>
         </div>
     </div>
 </section>
@@ -89,54 +83,49 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h3 class="m-01 text-light">Benefits of IT-Park</h3>
+                <h3 class="m-01 text-light">{!! $sec->text('b03.text1') !!}</h3>
             </div>
 			<div class="newbanner mobile-button">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/BENEFITS-OF-IT-PARK.webp" alt="BENEFITS OF IT-PARK">
+                    <img src="{!! $sec->url('b03.img1') !!}" alt="{!! $sec->attr('b03.img1-alt') !!}">
                 </div>
             </div>
             <div>
-                <p>Here are some of the benefits for businesses, entrepreneurs, and investors at IT Park of Lahore
-                    Sky:</p>
+                <p>{!! $sec->text('b03.text2') !!}</p>
             </div>
             <div>
-                <p><strong>Investment Benefits in IT Park</strong></p>
+                <p><strong>{!! $sec->text('b03.text3') !!}</strong></p>
             </div>
             <ul>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">High Returns on Sale or
-                        Rent Out</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Secure
-                        Environment</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">State-of-the-art
-                        Architecture</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Excellent Professional
-                        Atmosphere</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text4') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text5') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text6') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text7') !!}</span></li>
             </ul>
             <div>
-                <p><strong>10 Years Tax Exemptions</strong></p>
+                <p><strong>{!! $sec->text('b03.text8') !!}</strong></p>
             </div>
             <ul>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">No Sales Tax</span>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text9') !!}</span>
                 </li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">No Income Tax</span>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text10') !!}</span>
                 </li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">No Duty</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b03.text11') !!}</span></li>
             </ul>
 			<div class="d-flex button-plan p-3 ">
 
                     <button class="openModal btn-primary text-light">
-                        PAYMENT PLAN
+                        {!! $sec->text('b03.text12') !!}
                     </button>
 
-                    <button class="openModal btn-primary text-light">SCHEDULE A VISIT</button>
+                    <button class="openModal btn-primary text-light">{!! $sec->text('b03.text13') !!}</button>
 
                 </div>
         </div>
         <div class="w-60 desktop-button">
             <div class="newbanner">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/BENEFITS-OF-IT-PARK.webp" alt="BENEFITS OF IT-PARK">
+                    <img src="{!! $sec->url('b03.img2') !!}" alt="{!! $sec->attr('b03.img2-alt') !!}">
                 </div>
             </div>
         </div>
@@ -148,7 +137,7 @@
         <div class="w-60 desktop-button">
             <div class="newbanner">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/BENEFITS-OF-IT-PARK.webp" alt="BENEFITS FOR INVESTORS">
+                    <img src="{!! $sec->url('b04.img1') !!}" alt="{!! $sec->attr('b04.img1-alt') !!}">
                 </div>
             </div>
         </div>
@@ -182,41 +171,31 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h3 class="m-01 text-light">Benefits for Investors</h3>
+                <h3 class="m-01 text-light">{!! $sec->text('b04.text1') !!}</h3>
             </div>
 			<div class="newbanner mobile-button">
                 <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/BENEFITS-OF-IT-PARK.webp" alt="BENEFITS OF IT-PARK">
+                    <img src="{!! $sec->url('b04.img2') !!}" alt="{!! $sec->attr('b04.img2-alt') !!}">
                 </div>
             </div>
             <ul>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Easy to Rent</span>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text2') !!}</span>
                 </li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Cutting-edge Technology
-                        Integrated into the Structure</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Excellent Opportunity
-                        for Startups and Entrepreneurs</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Be a Part of a Larger
-                        IT Ecosystem</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">High Yearly
-                        Appreciation Rate</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Safe Investment for
-                        Foreigners</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">24/7 Customer
-                        Support</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Own Power Generation
-                        (Uninterrupted Electricity Supply)</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text3') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text4') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text5') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text6') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text7') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text8') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text9') !!}</span></li>
             </ul>
             <div>
-                <p><strong>IT Revolution</strong></p>
+                <p><strong>{!! $sec->text('b04.text10') !!}</strong></p>
             </div>
             <ul>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">High-Speed
-                        Internet</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Modern
-                        Infrastructure</span></li>
-                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">Networking with Other
-                        Businesses</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text11') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text12') !!}</span></li>
+                <li style="font-weight: 400;" aria-level="1"><span style="font-weight: 400;">{!! $sec->text('b04.text13') !!}</span></li>
             </ul>
         </div>
     </div>
@@ -255,51 +234,34 @@
                             <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                         </g>
                     </svg>
-                    <h2>Benefits of MOU Signing</h2>
+                    <h2>{!! $sec->text('b05.text1') !!}</h2>
                 </div>
 				<div class="newbanner-black mobile-button">
                     <div class="elementor-widget-container text-center">
-                        <img src="{{ $themeUri }}/assets/images/MOU-.webp" alt="BENEFITS OF MOU SIGNING" />
+                        <img src="{!! $sec->url('b05.img1') !!}" alt="{!! $sec->attr('b05.img1-alt') !!}" />
                     </div>
                 </div>
                 <div>
                     <p>
-                        The MOU establishes clear terms and responsibilities,
-                        ensuring a shared understanding between the parties.
-                        This ensures legal clarity and understanding while
-                        offering benefits to investors, businesses, and
-                        audiences. Here are some of the benefits:
+                        {!! $sec->text('b05.text2') !!}
                     </p>
                     <p>
-                        – LahoreSky’s top-tier infrastructure gives Enablers a
-                        cutting-edge platform to implement groundbreaking tech
-                        innovations.<br />– With leading-edge technology and IT
-                        Park, LahoreSky gives Enablers a platform for impactful
-                        “Incubator Centers”.<br />– Get access to the “Enablers
-                        School” that nourishes the minds of entrepreneurs,
-                        business owners, and young prospects.<br />– Technology
-                        zones make sure that discovery, innovation, and
-                        implementation are part of daily routine.<br />–
-                        Investors can take advantage of an already-built
-                        tech-orientated ecosystem whether renting out or running
-                        their own business.<br />– Take advantage of the
-                        amenities present at the IT Park that empower your
-                        business or tech venture.
+                        {!! $sec->rich('b05.text3') !!}
                     </p>
                 </div>
             </div>
             <div class="col-lg-6 col-md-12 col-sm-12 signing">
                 <div class="newbanner-black desktop-button">
                     <div class="elementor-widget-container text-center">
-                        <img src="{{ $themeUri }}/assets/images/MOU-.webp" alt="BENEFITS OF MOU SIGNING" />
+                        <img src="{!! $sec->url('b05.img2') !!}" alt="{!! $sec->attr('b05.img2-alt') !!}" />
                     </div>
                 </div>
                 <div class="d-flex button-plan mtb-1">
                     <button class="openModal btn-primary">
-                        PAYMENT PLAN
+                        {!! $sec->text('b05.text4') !!}
                     </button>
-                    <a href="{{ url('/wp-content/uploads/2024/10/Lahore-Sky-Brochure.pdf') }}" target="_blank">
-                        <button class="btn-primary">BROCHURE</button>
+                    <a href="{!! $sec->url('b05.link1') !!}" target="_blank">
+                        <button class="btn-primary">{!! $sec->text('b05.text5') !!}</button>
                     </a>
                 </div>
             </div>
@@ -340,10 +302,10 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2>IT Park Floor Plan</h2>
+                <h2>{!! $sec->text('b06.text1') !!}</h2>
             </div>
             <div class="floor-plan">
-                <img src="{{ url('/wp-content/uploads/2025/03/it-park-floor-plan-scaled.webp') }}" alt="Floor plan">
+                <img src="{!! $sec->url('b06.img1') !!}" alt="{!! $sec->attr('b06.img1-alt') !!}">
             </div>
         </div>
         </div>
@@ -352,20 +314,20 @@
 
 <section class="immediate">
     <div class="container">
-        <h3>AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!</h3>
+        <h3>{!! $sec->rich('b07.text1') !!}</h3>
         <div class=" signing-btn">
             <div class="signing-btn book-btn">
                 <div class="row">
                     <div class="signing-btn">
 
 						<button class="openModal btn-primary text-light">
-                        Book Now
+                        {!! $sec->text('b07.text2') !!}
                     </button>
 
                         <div id="myModalbook" class="modal">
                             <div class="modal-content">
-                                <span class="closebook">&times;</span>
-                                <h2>Book Now</h2>
+                                <span class="closebook">{!! $sec->text('b07.text3') !!}</span>
+                                <h2>{!! $sec->text('b07.text4') !!}</h2>
                                 <form id="footer-form" method="post">
 									<label>
 										<b>Full Name</b>
@@ -448,57 +410,31 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h2>GALLERY OF IT-PARK</h2>
+            <h2>{!! $sec->text('b08.text1') !!}</h2>
         </div>
         <div class="gallery-images">
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/1-1024x576.webp" alt="GALLERY OF IT-PARK 1">
+                        <img class="" src="{!! $sec->url('b08.img1') !!}" alt="{!! $sec->attr('b08.img1-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text2') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn">
-                        <img class="" src="{{ $themeUri }}/assets/images/2-1024x576.webp" alt="GALLERY OF IT-PARK 2">
+                        <img class="" src="{!! $sec->url('b08.img2') !!}" alt="{!! $sec->attr('b08.img2-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text3') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/3-1024x576.webp" alt="GALLERY OF IT-PARK 3">
+                        <img class="" src="{!! $sec->url('b08.img3') !!}" alt="{!! $sec->attr('b08.img3-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/4-1024x576.webp" alt="GALLERY OF IT-PARK 4">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/5-1024x576.webp" alt="GALLERY OF IT-PARK 5">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 imagezoom">
-                    <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/6-1024x576.webp" alt="GALLERY OF IT-PARK 6">
-                        <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text4') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -506,25 +442,51 @@
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/7-1024x576.webp" alt="GALLERY OF IT-PARK 7">
+                        <img class="" src="{!! $sec->url('b08.img4') !!}" alt="{!! $sec->attr('b08.img4-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text5') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/8-1024x576.webp" alt="GALLERY OF IT-PARK 8">
+                        <img class="" src="{!! $sec->url('b08.img5') !!}" alt="{!! $sec->attr('b08.img5-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text6') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ $themeUri }}/assets/images/9-2048x1152.webp" alt="GALLERY OF IT-PARK 9">
+                        <img class="" src="{!! $sec->url('b08.img6') !!}" alt="{!! $sec->attr('b08.img6-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b08.text7') !!}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                        <img class="" src="{!! $sec->url('b08.img7') !!}" alt="{!! $sec->attr('b08.img7-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b08.text8') !!}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                        <img class="" src="{!! $sec->url('b08.img8') !!}" alt="{!! $sec->attr('b08.img8-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b08.text9') !!}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 imagezoom">
+                    <div class="item animated wow fadeIn ">
+                        <img class="" src="{!! $sec->url('b08.img9') !!}" alt="{!! $sec->attr('b08.img9-alt') !!}">
+                        <div class="overlay fade-overlay">
+                            <div class="text">{!! $sec->text('b08.text10') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -565,7 +527,7 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h3 class="m-01 text-light">LAHORE SKY NEIGHBORHOODS</h3>
+            <h3 class="m-01 text-light">{!! $sec->text('b09.text1') !!}</h3>
         </div>
         <div class="row">
             <div class="col-md-4 last-dropdown">
@@ -588,60 +550,56 @@
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Central Park Socitey in right side towards Kasur.
+                        {!! $sec->text('b09.text2') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                            LAHORE SKY
+                            {!! $sec->text('b09.text3') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Biggest Shopping Mall in Lahore.
+                        {!! $sec->text('b09.text4') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              GAJJU MATAH RING ROAD
+                              {!! $sec->text('b09.text5') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        To Onwards Gajju Matah Ring Road
+                        {!! $sec->text('b09.text6') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              METRO BUS STATION
+                              {!! $sec->text('b09.text7') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Lahore Sky – Seamless City Connectivity at Your
-                         Doorstep! With the Metro Bus Station right in
-                         front of Lahore Sky, Enjoy hassle-free travel,
-						 seamless access to the city, and a prime location
-						 that keeps you connected.
+                         {!! $sec->text('b09.text8') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              MOTORWAY INTERCHAGE 
+                              {!! $sec->text('b09.text9') !!} 
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Motorway interchange Towards Kasur.
+                         {!! $sec->text('b09.text10') !!}
                     </div>
                 </div>
             </div>
             <div class="col-md-8 neighborbg">
-                <img class="" src="{{ url('/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp') }}" alt="NEIGHBORHOODS">
+                <img class="" src="{!! $sec->url('b09.img1') !!}" alt="{!! $sec->attr('b09.img1-alt') !!}">
             </div>
         </div>
     </div>
@@ -651,49 +609,14 @@
 <section class="overviewbg mtb-1">
     <div class="container p-3">
         <p class="text-justify">
-            <b><h2>Lahore's IT Park Joins Hands with Enablers</h2></b>
-            Lahore is known for its cultural richness and a blend of technology;
-            Lahore Sky brings forth its IT Park in Lahore with the goal of
-            equipping startups and companies. The cutting-edge ecosystem at the
-            technology park in Lahore is an ecosystem that delivers facilities,
-            infrastructure, and networks that are perfect for the IT sector to
-            grow exponentially. Lahore Sky has an emphasis on state-of-the-art
-            facilities and accessibility to the city's business hub. For new
-            startups and tech giants, Lahore Sky's IT Park is a place that ticks
-            all the boxes on the checklist. Learning more about the technology
-            Park in Lahore can be a game changer for your business!
-            <h3><b>Signing the MOU between Lahore Sky and Enablers</b></h3>
-            The signing of the Memorandum of Understanding (MOU) with Enablers
-            has proved to be a critical step for the IT Park at Lahore Sky. A
-            famous technology incubator and innovator coming on board with the
-            infrastructure and vision of Lahore Sky presents unrivaled benefits
-            for companies in the city. Imagine getting mentorship from the best
-            while availing of funding opportunities and access to a huge tech
-            network of seasoned experts within the same boundary. Getting to an
-            even footing with the global market is now easier with Enablers MOU
-            with Lahore Sky IT Park, as the combination of tech expertise and
-            environment will now help businesses thrive even more.
-            <h2><b>IT Park Floor Plans</b></h2>
-            The IT Park floor plans are carefully designed to accommodate the
-            diverse needs of tech startups and companies that will ultimately
-            function in Lahore Sky's technology hub. The spacious office layout,
-            high-speed internet, amenities, and tech-oriented ecosystem are only
-            the tip of the iceberg here! Companies, startups, and potential tech
-            enthusiasts planning to invest in IT Park are in for a surprise as
-            they will get the best environment to grow their identity in the
-            city and globally.
-            <h3><b>Relaxing Environment in the Technology Park</b></h3>
-            The IT Park gallery offers a pleasant and mind-soothing environment
-            in which to generate the best ideas. The aesthetic and technological
-            ambiance promises an impressive impact on business strategies. The
-            building's architectural design is enriched with green areas that
-            are perfect for naturalistic people. Imagine sipping a cup of coffee
-            and being surrounded by nature while working on groundbreaking ideas
-            that level up your business. Mind-blowing, right? Such IT Park
-            images offer insight into how this high-rise project is heading in
-            the right direction while relating to the cultural values of Lahore.
-            This aspect of Lahore Sky will catch the eye of international
-            investors and local businesses.
+            <b><h2>{!! $sec->text('b10.text1') !!}</h2></b>
+            {!! $sec->text('b10.text2') !!}
+            <h3><b>{!! $sec->text('b10.text3') !!}</b></h3>
+            {!! $sec->text('b10.text4') !!}
+            <h2><b>{!! $sec->text('b10.text5') !!}</b></h2>
+            {!! $sec->text('b10.text6') !!}
+            <h3><b>{!! $sec->text('b10.text7') !!}</b></h3>
+            {!! $sec->text('b10.text8') !!}
         </p>
     </div>
 </section>

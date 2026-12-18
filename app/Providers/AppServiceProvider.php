@@ -52,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
         foreach ([\App\Models\Post::class, \App\Models\Property::class, \App\Models\Page::class, \App\Models\Category::class,
             \App\Models\Tag::class, \App\Models\Media::class, \App\Models\Menu::class, \App\Models\MenuItem::class,
             \App\Models\Option::class, \App\Models\Slider::class, \App\Models\Testimonial::class, \App\Models\Seo::class,
-            \App\Models\Comment::class] as $model) {
+            \App\Models\Comment::class, \App\Models\PageSection::class] as $model) {
             $model::observe(\App\Observers\ContentObserver::class);
         }
         Relation::enforceMorphMap(['post' => \App\Models\Post::class, 'property' => \App\Models\Property::class,

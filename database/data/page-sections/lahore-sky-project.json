@@ -1,0 +1,2026 @@
+[
+ {
+  "key": "b01.img1",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image",
+  "sort": 1,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/nawa-logo.webp"
+ },
+ {
+  "key": "b01.img1-alt",
+  "type": "attr",
+  "group_label": "Block 1",
+  "label": "Image alt text",
+  "sort": 2,
+  "value": "nawa lahore sky"
+ },
+ {
+  "key": "b01.img2",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image",
+  "sort": 3,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/nawa-slogan.webp"
+ },
+ {
+  "key": "b01.img2-alt",
+  "type": "attr",
+  "group_label": "Block 1",
+  "label": "Image alt text",
+  "sort": 4,
+  "value": "nawa noor lahore sky"
+ },
+ {
+  "key": "b01.img3",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image",
+  "sort": 5,
+  "value": "{site}/wp-content/uploads/2024/05/2048x-1675.webp"
+ },
+ {
+  "key": "b01.img3-alt",
+  "type": "attr",
+  "group_label": "Block 1",
+  "label": "Image alt text",
+  "sort": 6,
+  "value": "nawaproject"
+ },
+ {
+  "key": "b01.text1",
+  "type": "rich",
+  "group_label": "Block 1",
+  "label": "Paragraph (formatted)",
+  "sort": 7,
+  "value": "Step into the world of high-rise and top-tier luxury\n                            within a 6-tower community living project named\n                            Lahore Sky (a project by OZ Developers). A\n                            futuristic community living blended into a\n                            residential, commercial, and thriving IT workspace\n                            awaits you at main Ferozpur Road, Lahore. A place\n                            that harbors comfort, accessibility, and luxury for\n                            your future!<br /><br />\n                            Welcome to Punjab’s highest building that stands\n                            proudly to change the real estate landscape in\n                            Lahore. The cantilever design and aesthetically\n                            appealing appearance make it a one-of-a-kind\n                            high-rise structure in the heart of the city. Lahore\n                            Sky makes it possible for you to stay connected to\n                            the city and notable landmarks. You are minutes away\n                            from the Allama International Airport, Ring Road,\n                            important highways, and CBD. Transform your life\n                            with Lahore Sky and secure your future investments\n                            within a secure and next-level community living\n                            project right now!"
+ },
+ {
+  "key": "b01.text2",
+  "type": "text",
+  "group_label": "Block 1",
+  "label": "Button text",
+  "sort": 8,
+  "value": "PAYMENT PLAN"
+ },
+ {
+  "key": "b01.link1",
+  "type": "url",
+  "group_label": "Block 1",
+  "label": "Link address",
+  "sort": 9,
+  "value": "{site}/wp-content/uploads/2026/04/Lahore-Sky-Brochure-26.pdf"
+ },
+ {
+  "key": "b01.text3",
+  "type": "text",
+  "group_label": "Block 1",
+  "label": "Button text",
+  "sort": 10,
+  "value": "BROCHURE"
+ },
+ {
+  "key": "b01.img4",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image",
+  "sort": 11,
+  "value": "{site}/wp-content/uploads/2026/04/Lahore-Sky-Brochure-26-1.pdf"
+ },
+ {
+  "key": "b01.img4-alt",
+  "type": "attr",
+  "group_label": "Block 1",
+  "label": "Image alt text",
+  "sort": 12,
+  "value": "nawaproject"
+ },
+ {
+  "key": "b01.text4",
+  "type": "text",
+  "group_label": "Block 1",
+  "label": "Button text",
+  "sort": 13,
+  "value": "PAYMENT PLAN"
+ },
+ {
+  "key": "b01.link2",
+  "type": "url",
+  "group_label": "Block 1",
+  "label": "Link address",
+  "sort": 14,
+  "value": "{site}/wp-content/uploads/2024/10/Lahore-Sky-Brochure.pdf"
+ },
+ {
+  "key": "b01.text5",
+  "type": "text",
+  "group_label": "Block 1",
+  "label": "Link text",
+  "sort": 15,
+  "value": "BROCHURE"
+ },
+ {
+  "key": "b02.video1",
+  "type": "video",
+  "group_label": "Block 2",
+  "label": "YouTube video",
+  "sort": 16,
+  "value": "https://www.youtube.com/embed/SB0kxjFWCb4"
+ },
+ {
+  "key": "b03.text1",
+  "type": "text",
+  "group_label": "Block 3",
+  "label": "Paragraph",
+  "sort": 17,
+  "value": "Lahore Sky offers exactly what you expect from a modern community living residential or commercial space. Spanning a total area of 73 Kanals, you get a spacious and well-planned area that improves your living or work experience to new heights. As our slogan reflects “NAWA Lahore in the Sky”, we promise something that has never been done in the real estate industry and the city of Lahore. The cutting-edge technological aspects of Lahore Sky far exceed your expectations by many folds. You get an outstanding smart living home or work space secured with a gated society under the watchful eyes of leading-edge security installations nearby. We always keep you updated with all the upcoming alerts related to Lahore Sky via 24/7 access to live updates. So, what are you waiting for? Be a part of the premium lifestyle in the ever-evolving city with Lahore Sky!"
+ },
+ {
+  "key": "b04.img1",
+  "type": "image",
+  "group_label": "Block 4",
+  "label": "Image",
+  "sort": 18,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/kanal.png"
+ },
+ {
+  "key": "b04.img1-alt",
+  "type": "attr",
+  "group_label": "Block 4",
+  "label": "Image alt text",
+  "sort": 19,
+  "value": "kanal"
+ },
+ {
+  "key": "b04.img2",
+  "type": "image",
+  "group_label": "Block 4",
+  "label": "Image",
+  "sort": 20,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/car-parking.png"
+ },
+ {
+  "key": "b04.img2-alt",
+  "type": "attr",
+  "group_label": "Block 4",
+  "label": "Image alt text",
+  "sort": 21,
+  "value": "car parking"
+ },
+ {
+  "key": "b04.img3",
+  "type": "image",
+  "group_label": "Block 4",
+  "label": "Image",
+  "sort": 22,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/apartments.png"
+ },
+ {
+  "key": "b04.img3-alt",
+  "type": "attr",
+  "group_label": "Block 4",
+  "label": "Image alt text",
+  "sort": 23,
+  "value": "apartment"
+ },
+ {
+  "key": "b04.img4",
+  "type": "image",
+  "group_label": "Block 4",
+  "label": "Image",
+  "sort": 24,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/shops-1.png"
+ },
+ {
+  "key": "b04.img4-alt",
+  "type": "attr",
+  "group_label": "Block 4",
+  "label": "Image alt text",
+  "sort": 25,
+  "value": "shopes"
+ },
+ {
+  "key": "b04.img5",
+  "type": "image",
+  "group_label": "Block 4",
+  "label": "Image",
+  "sort": 26,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/offices.png"
+ },
+ {
+  "key": "b04.img5-alt",
+  "type": "attr",
+  "group_label": "Block 4",
+  "label": "Image alt text",
+  "sort": 27,
+  "value": "offices"
+ },
+ {
+  "key": "b05.text1",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Heading",
+  "sort": 28,
+  "value": "Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan"
+ },
+ {
+  "key": "b05.img1",
+  "type": "image",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Image",
+  "sort": 29,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/high-rise.webp"
+ },
+ {
+  "key": "b05.img1-alt",
+  "type": "attr",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Image alt text",
+  "sort": 30,
+  "value": "A FLAWLESS HIGH-RISE AND 6-TOWER COMMUNITY LIVING IN PAKISTAN"
+ },
+ {
+  "key": "b05.text2",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Paragraph",
+  "sort": 31,
+  "value": "Lahore Sky redefines urban living with its 6-Tower Community Living, presenting a breathtaking architectural blend of modernity and tradition. This high-rise gated community living building is known as the tallest building in Punjab. This best-voted elevation has a sleek and contemporary cantilever design that sets a new standard for community living with the integration of various features and amenities. This innovation signifies the city’s progressive spirit and commitment to sustainable development. Here are some of the unique aspects of Lahore Sky as a 6-tower community livings structure:"
+ },
+ {
+  "key": "b05.text3",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 32,
+  "value": "State-of-the-art residential units in each tower showcase panoramic city views and luxurious amenities."
+ },
+ {
+  "key": "b05.text4",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 33,
+  "value": "The community fosters a strong sense of belonging and connection."
+ },
+ {
+  "key": "b05.text5",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 34,
+  "value": "Designated community spaces for social gatherings and recreation events."
+ },
+ {
+  "key": "b05.text6",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 35,
+  "value": "Landscaped gardens and green spaces woven throughout the complex promote harmony with nature. Advanced security systems."
+ },
+ {
+  "key": "b05.text7",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 36,
+  "value": "A dedicated 1000-car parking space ensures your safety and convenience."
+ },
+ {
+  "key": "b05.text8",
+  "type": "text",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "List item",
+  "sort": 37,
+  "value": "A vibrant mix of retail outlets, dining options, and entertainment venues provides a convenient urban lifestyle."
+ },
+ {
+  "key": "b05.img2",
+  "type": "image",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Image",
+  "sort": 38,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/high-rise.webp"
+ },
+ {
+  "key": "b05.img2-alt",
+  "type": "attr",
+  "group_label": "Block 5: Lahore Sky: A Flawless High-Rise and 6-Tower Community Living in Pakistan",
+  "label": "Image alt text",
+  "sort": 39,
+  "value": "A FLAWLESS HIGH-RISE AND 6-TOWER COMMUNITY LIVING IN PAKISTAN"
+ },
+ {
+  "key": "b06.text1",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Heading",
+  "sort": 40,
+  "value": "LAHORE SKY AMENITIES"
+ },
+ {
+  "key": "b06.img1",
+  "type": "image",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image",
+  "sort": 41,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/amenities-1.webp"
+ },
+ {
+  "key": "b06.img1-alt",
+  "type": "attr",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image alt text",
+  "sort": 42,
+  "value": "amenities-1"
+ },
+ {
+  "key": "b06.img2",
+  "type": "image",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image",
+  "sort": 43,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/amenities-2.webp"
+ },
+ {
+  "key": "b06.img2-alt",
+  "type": "attr",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image alt text",
+  "sort": 44,
+  "value": "amenities-2"
+ },
+ {
+  "key": "b06.img3",
+  "type": "image",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image",
+  "sort": 45,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/amenities-3.webp"
+ },
+ {
+  "key": "b06.img3-alt",
+  "type": "attr",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image alt text",
+  "sort": 46,
+  "value": "amenities-3"
+ },
+ {
+  "key": "b06.img4",
+  "type": "image",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image",
+  "sort": 47,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/amenities-4.webp"
+ },
+ {
+  "key": "b06.img4-alt",
+  "type": "attr",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image alt text",
+  "sort": 48,
+  "value": "amenities-4"
+ },
+ {
+  "key": "b06.img5",
+  "type": "image",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image",
+  "sort": 49,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/amenities-5.webp"
+ },
+ {
+  "key": "b06.img5-alt",
+  "type": "attr",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Image alt text",
+  "sort": 50,
+  "value": "amenities-5"
+ },
+ {
+  "key": "b06.text2",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Heading",
+  "sort": 51,
+  "value": "LAHORE SKY AMENITIES"
+ },
+ {
+  "key": "b06.text3",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 52,
+  "value": "What does Lahore Sky have to offer you? From a scenic view to a high-tech IT Park, this high-rise project in Lahore makes it possible to fulfill your residential and business needs under a single roof. Here are the versatile amenities that Lahore Sky has to offer:"
+ },
+ {
+  "key": "b06.text4",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 53,
+  "value": "Commercial Spaces"
+ },
+ {
+  "key": "b06.text5",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 54,
+  "value": "Dedicated Parking"
+ },
+ {
+  "key": "b06.text6",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 55,
+  "value": "Community Space on Roof"
+ },
+ {
+  "key": "b06.text7",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 56,
+  "value": "Sauna"
+ },
+ {
+  "key": "b06.text8",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 57,
+  "value": "Dedicated Play Area for Children"
+ },
+ {
+  "key": "b06.text9",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 58,
+  "value": "Fitness Area"
+ },
+ {
+  "key": "b06.text10",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 59,
+  "value": "Swimming Pool"
+ },
+ {
+  "key": "b06.text11",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 60,
+  "value": "Spa"
+ },
+ {
+  "key": "b06.text12",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 61,
+  "value": "Restaurent"
+ },
+ {
+  "key": "b06.text13",
+  "type": "text",
+  "group_label": "Block 6: LAHORE SKY AMENITIES",
+  "label": "Paragraph",
+  "sort": 62,
+  "value": "Mosque"
+ },
+ {
+  "key": "b07.text1",
+  "type": "rich",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Heading (formatted)",
+  "sort": 63,
+  "value": "IDEAL<br>\n                    INVESTMENT<br>\n                    OPPORTUNITY"
+ },
+ {
+  "key": "b07.img1",
+  "type": "image",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Image",
+  "sort": 64,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/ideal-invest.webp"
+ },
+ {
+  "key": "b07.img1-alt",
+  "type": "attr",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Image alt text",
+  "sort": 65,
+  "value": "IDEAL INVESTMENT OPPORTUNITY"
+ },
+ {
+  "key": "b07.text2",
+  "type": "rich",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Paragraph (formatted)",
+  "sort": 66,
+  "value": "Do you want to invest in a secure and reliable real estate project in Lahore? Lahore Sky offers you opportunities that come along once in a lifetime! Whether you are looking for a residential space or a commercial space, this high-rise project makes sure that it offers something for a variety of investors in Lahore.<br><br>\n                        For people looking for a small or larger investment plan, Lahore Sky offers 1-bedroom to 3-bedroom high-rise apartments that ensure excellent returns as sales or rentals in the future. If you are looking for something even more premium then check out our “Penthouses” for a luxury-oriented approach. Let your guests, business partners, or clientele at Lahore Sky and let them enjoy a premium lifestyle that they have never seen before."
+ },
+ {
+  "key": "b07.text3",
+  "type": "text",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Button text",
+  "sort": 67,
+  "value": "ENQUIRE NOW"
+ },
+ {
+  "key": "b07.img2",
+  "type": "image",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Image",
+  "sort": 68,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/ideal-invest.webp"
+ },
+ {
+  "key": "b07.img2-alt",
+  "type": "attr",
+  "group_label": "Block 7: IDEAL INVESTMENT OPPORTUNITY",
+  "label": "Image alt text",
+  "sort": 69,
+  "value": "IDEAL INVESTMENT OPPORTUNITY"
+ },
+ {
+  "key": "b08.img1",
+  "type": "image",
+  "group_label": "Block 8",
+  "label": "Image",
+  "sort": 70,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/community-shop.webp"
+ },
+ {
+  "key": "b08.img1-alt",
+  "type": "attr",
+  "group_label": "Block 8",
+  "label": "Image alt text",
+  "sort": 71,
+  "value": "IDEAL INVESTMENT OPPORTUNITY 2"
+ },
+ {
+  "key": "b09.text1",
+  "type": "text",
+  "group_label": "Block 9: Community and Luxury Life Style",
+  "label": "Heading",
+  "sort": 72,
+  "value": "Community and Luxury Life Style"
+ },
+ {
+  "key": "b09.img1",
+  "type": "image",
+  "group_label": "Block 9: Community and Luxury Life Style",
+  "label": "Image",
+  "sort": 73,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/community-shop.webp"
+ },
+ {
+  "key": "b09.img1-alt",
+  "type": "attr",
+  "group_label": "Block 9: Community and Luxury Life Style",
+  "label": "Image alt text",
+  "sort": 74,
+  "value": "IDEAL INVESTMENT OPPORTUNITY 2"
+ },
+ {
+  "key": "b09.text2",
+  "type": "text",
+  "group_label": "Block 9: Community and Luxury Life Style",
+  "label": "Paragraph",
+  "sort": 75,
+  "value": "Lahore Sky has elevated community living to new heights by integrating the best features, structures, and facilities under a single roof. At Lahore Sky, you can reside in the middle of the city with access to the business hub and connecting roads to other cities. Imagine leaving your home space towards your office located in the IT Park of this community high-rise building and then coming back after visiting the Direct Factory Outlets (DFO) at Lahore Sky Mall. Amazing right? Whether you are a residential space owner, operating in a shop in the mall, or running a business at IT Park, you get the best facilities within Lahore. Why the wait then? Nawa Lahore in the Sky awaits you in the sky!"
+ },
+ {
+  "key": "b10.text1",
+  "type": "text",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Heading",
+  "sort": 76,
+  "value": "TIMELESS INTERIOR"
+ },
+ {
+  "key": "b10.img1",
+  "type": "image",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Image",
+  "sort": 77,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/timeless2.webp"
+ },
+ {
+  "key": "b10.img1-alt",
+  "type": "attr",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Image alt text",
+  "sort": 78,
+  "value": "COMMUNITY AND LUXURY"
+ },
+ {
+  "key": "b10.img2",
+  "type": "image",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Image",
+  "sort": 79,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/timeless1.webp"
+ },
+ {
+  "key": "b10.img2-alt",
+  "type": "attr",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Image alt text",
+  "sort": 80,
+  "value": "TIMELESS INTERIOR"
+ },
+ {
+  "key": "b10.text2",
+  "type": "text",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Heading",
+  "sort": 81,
+  "value": "TIMELESS INTERIOR"
+ },
+ {
+  "key": "b10.text3",
+  "type": "text",
+  "group_label": "Block 10: TIMELESS INTERIOR",
+  "label": "Paragraph",
+  "sort": 82,
+  "value": "Let’s talk about the interior of this high-rise building! The design is an incredible marvel of tech and premium finish blended into an appealing structural display of modern architecture."
+ },
+ {
+  "key": "b11.text1",
+  "type": "text",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Heading",
+  "sort": 83,
+  "value": "Perfect Community Living"
+ },
+ {
+  "key": "b11.text2",
+  "type": "text",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Paragraph",
+  "sort": 84,
+  "value": "Lahore Sky has elevated community living to new heights by integrating the best features, structures, and facilities under a single roof. At Lahore Sky, you can reside in the middle of the city with access to the business hub and connecting roads to other cities. Imagine leaving your home space towards your office located in the IT Park of this community high-rise building and then coming back after visiting the Direct Factory Outlets (DFO) at Lahore Sky Mall. Amazing right? Whether you are a residential space owner, operating in a shop in the mall, or running a business at IT Park, you get the best facilities within Lahore. Why the wait then? Nawa Lahore in the Sky awaits you in the sky!"
+ },
+ {
+  "key": "b11.img1",
+  "type": "image",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image",
+  "sort": 85,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/1-BED.webp"
+ },
+ {
+  "key": "b11.img1-alt",
+  "type": "attr",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image alt text",
+  "sort": 86,
+  "value": "1bed room apartment"
+ },
+ {
+  "key": "b11.img2",
+  "type": "image",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image",
+  "sort": 87,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/2-BED.webp"
+ },
+ {
+  "key": "b11.img2-alt",
+  "type": "attr",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image alt text",
+  "sort": 88,
+  "value": "2bed room apartment"
+ },
+ {
+  "key": "b11.img3",
+  "type": "image",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image",
+  "sort": 89,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/3-BED.webp"
+ },
+ {
+  "key": "b11.img3-alt",
+  "type": "attr",
+  "group_label": "Block 11: Perfect Community Living",
+  "label": "Image alt text",
+  "sort": 90,
+  "value": "3bed room apartment"
+ },
+ {
+  "key": "b12.text1",
+  "type": "text",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Heading",
+  "sort": 91,
+  "value": "Dedicated Play and Gaming Area for Children"
+ },
+ {
+  "key": "b12.text2",
+  "type": "text",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Paragraph",
+  "sort": 92,
+  "value": "Are you living with children at Lahore Sky? Your kids are in for a surprise! A dedicated full-floor space houses rides, gaming, recreational spaces (soft play areas), and VR gaming. Children of all ages will have a time of their lives in a secure and fun environment here. Be a part of it now!"
+ },
+ {
+  "key": "b12.img1",
+  "type": "image",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image",
+  "sort": 93,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/play-1.webp"
+ },
+ {
+  "key": "b12.img1-alt",
+  "type": "attr",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image alt text",
+  "sort": 94,
+  "value": "GAMING AREA FOR CHILDREN 1"
+ },
+ {
+  "key": "b12.img2",
+  "type": "image",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image",
+  "sort": 95,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/play-2.webp"
+ },
+ {
+  "key": "b12.img2-alt",
+  "type": "attr",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image alt text",
+  "sort": 96,
+  "value": "GAMING AREA FOR CHILDREN 2"
+ },
+ {
+  "key": "b12.img3",
+  "type": "image",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image",
+  "sort": 97,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/play-3.webp"
+ },
+ {
+  "key": "b12.img3-alt",
+  "type": "attr",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image alt text",
+  "sort": 98,
+  "value": "GAMING AREA FOR CHILDREN 3"
+ },
+ {
+  "key": "b12.img4",
+  "type": "image",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image",
+  "sort": 99,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/play-4.webp"
+ },
+ {
+  "key": "b12.img4-alt",
+  "type": "attr",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image alt text",
+  "sort": 100,
+  "value": "GAMING AREA FOR CHILDREN 4"
+ },
+ {
+  "key": "b12.img5",
+  "type": "image",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image",
+  "sort": 101,
+  "value": "{site}/wp-content/uploads/2024/05/400x-600.webp"
+ },
+ {
+  "key": "b12.img5-alt",
+  "type": "attr",
+  "group_label": "Block 12: Dedicated Play and Gaming Area for Children",
+  "label": "Image alt text",
+  "sort": 102,
+  "value": "GAMING AREA FOR CHILDREN 5"
+ },
+ {
+  "key": "b13.img1",
+  "type": "image",
+  "group_label": "Block 13",
+  "label": "Image",
+  "sort": 103,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/penthouse.webp"
+ },
+ {
+  "key": "b13.img1-alt",
+  "type": "attr",
+  "group_label": "Block 13",
+  "label": "Image alt text",
+  "sort": 104,
+  "value": "penthouses"
+ },
+ {
+  "key": "b14.text1",
+  "type": "text",
+  "group_label": "Block 14: LAHORE SKY NEIGHBORHOODS",
+  "label": "Heading",
+  "sort": 105,
+  "value": "LAHORE SKY NEIGHBORHOODS"
+ },
+ {
+  "key": "b14.img1",
+  "type": "image",
+  "group_label": "Block 14: LAHORE SKY NEIGHBORHOODS",
+  "label": "Image",
+  "sort": 106,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/map.jpg"
+ },
+ {
+  "key": "b14.img1-alt",
+  "type": "attr",
+  "group_label": "Block 14: LAHORE SKY NEIGHBORHOODS",
+  "label": "Image alt text",
+  "sort": 107,
+  "value": "location"
+ },
+ {
+  "key": "b15.text1",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Heading",
+  "sort": 108,
+  "value": "FLOOR PLANS"
+ },
+ {
+  "key": "b15.text2",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 109,
+  "value": "Basement Floor Plan"
+ },
+ {
+  "key": "b15.text3",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 110,
+  "value": "Ground Floor Plan"
+ },
+ {
+  "key": "b15.text4",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 111,
+  "value": "1st Floor Plan"
+ },
+ {
+  "key": "b15.text5",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 112,
+  "value": "2nd Floor Plan"
+ },
+ {
+  "key": "b15.text6",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 113,
+  "value": "3rd Floor Plan"
+ },
+ {
+  "key": "b15.text7",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 114,
+  "value": "4th Floor Plan"
+ },
+ {
+  "key": "b15.text8",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 115,
+  "value": "5th to 9th Floor Plan"
+ },
+ {
+  "key": "b15.text9",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 116,
+  "value": "10th Floor Plan"
+ },
+ {
+  "key": "b15.text10",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 117,
+  "value": "11th Floor Plan"
+ },
+ {
+  "key": "b15.text11",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 118,
+  "value": "12th Floor Plan"
+ },
+ {
+  "key": "b15.text12",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 119,
+  "value": "13th Floor Plan"
+ },
+ {
+  "key": "b15.text13",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 120,
+  "value": "14th Floor Plan"
+ },
+ {
+  "key": "b15.text14",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 121,
+  "value": "15th Floor Plan"
+ },
+ {
+  "key": "b15.text15",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 122,
+  "value": "16th Floor Plan"
+ },
+ {
+  "key": "b15.text16",
+  "type": "text",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Button text",
+  "sort": 123,
+  "value": "17th Floor Plan"
+ },
+ {
+  "key": "b15.img1",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 124,
+  "value": "{site}/wp-content/uploads/2025/03/1st-to-3rd-basement-floor-plan-scaled.webp"
+ },
+ {
+  "key": "b15.img1-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 125,
+  "value": "Basement Floor Plan"
+ },
+ {
+  "key": "b15.img2",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 126,
+  "value": "{site}/wp-content/uploads/2025/02/GROUND-WITH-PARKING_unlocked-1.webp"
+ },
+ {
+  "key": "b15.img2-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 127,
+  "value": "car parking"
+ },
+ {
+  "key": "b15.img3",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 128,
+  "value": "{site}/wp-content/uploads/2025/02/ground-scaled.webp"
+ },
+ {
+  "key": "b15.img3-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 129,
+  "value": "ground floor"
+ },
+ {
+  "key": "b15.img4",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 130,
+  "value": "{site}/wp-content/uploads/2025/02/1st-f-scaled.webp"
+ },
+ {
+  "key": "b15.img4-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 131,
+  "value": "1st floor"
+ },
+ {
+  "key": "b15.img5",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 132,
+  "value": "{site}/wp-content/uploads/2025/02/2nd-f-scaled.webp"
+ },
+ {
+  "key": "b15.img5-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 133,
+  "value": "2nd floor"
+ },
+ {
+  "key": "b15.img6",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 134,
+  "value": "{site}/wp-content/uploads/2025/02/3rd-f-scaled.webp"
+ },
+ {
+  "key": "b15.img6-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 135,
+  "value": "3rd floor"
+ },
+ {
+  "key": "b15.img7",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 136,
+  "value": "{site}/wp-content/uploads/2025/02/4th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img7-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 137,
+  "value": "4th floor"
+ },
+ {
+  "key": "b15.img8",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 138,
+  "value": "{site}/wp-content/uploads/2025/02/5th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img8-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 139,
+  "value": "5th to 9th floor"
+ },
+ {
+  "key": "b15.img9",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 140,
+  "value": "{site}/wp-content/uploads/2025/02/SKY-TERRACE-OASIS-APARTMENTS-scaled.webp"
+ },
+ {
+  "key": "b15.img9-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 141,
+  "value": "11floor"
+ },
+ {
+  "key": "b15.img10",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 142,
+  "value": "{site}/wp-content/uploads/2025/02/11th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img10-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 143,
+  "value": "12th floor"
+ },
+ {
+  "key": "b15.img11",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 144,
+  "value": "{site}/wp-content/uploads/2025/02/12th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img11-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 145,
+  "value": "13th floor"
+ },
+ {
+  "key": "b15.img12",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 146,
+  "value": "{site}/wp-content/uploads/2025/02/13th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img12-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 147,
+  "value": "14th floor"
+ },
+ {
+  "key": "b15.img13",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 148,
+  "value": "{site}/wp-content/uploads/2025/02/14th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img13-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 149,
+  "value": "15th floor"
+ },
+ {
+  "key": "b15.img14",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 150,
+  "value": "{site}/wp-content/uploads/2025/02/15th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img14-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 151,
+  "value": "16th floor"
+ },
+ {
+  "key": "b15.img15",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 152,
+  "value": "{site}/wp-content/uploads/2025/02/16th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img15-alt",
+  "type": "attr",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image alt text",
+  "sort": 153,
+  "value": "17th floor"
+ },
+ {
+  "key": "b15.img16",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 154,
+  "value": "{site}/wp-content/uploads/2025/02/17th-f-scaled.webp"
+ },
+ {
+  "key": "b15.img17",
+  "type": "image",
+  "group_label": "Block 15: FLOOR PLANS",
+  "label": "Image",
+  "sort": 155,
+  "value": "{site}/wp-content/uploads/2025/02/18th-floor-to-22th-floor-scaled.webp"
+ },
+ {
+  "key": "b16.text1",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Heading",
+  "sort": 156,
+  "value": "APARTMENTS PLANS"
+ },
+ {
+  "key": "b16.text2",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 157,
+  "value": "1 BEDROOM"
+ },
+ {
+  "key": "b16.text3",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 158,
+  "value": "2 BEDROOM"
+ },
+ {
+  "key": "b16.text4",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 159,
+  "value": "3 BEDROOM"
+ },
+ {
+  "key": "b16.text5",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 160,
+  "value": "PENTHOUSE"
+ },
+ {
+  "key": "b16.text6",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Heading",
+  "sort": 161,
+  "value": "Kitchen living room and bedroom all together. Large and come with more amenities usually the more comfortable option for a couple."
+ },
+ {
+  "key": "b16.text7",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 162,
+  "value": "FLOORS 4TH to 14TH"
+ },
+ {
+  "key": "b16.text8",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 163,
+  "value": "1 BEDROOMS"
+ },
+ {
+  "key": "b16.text9",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 164,
+  "value": "APPROXIMATE AREA SQ.F.(GROSS) 670"
+ },
+ {
+  "key": "b16.text10",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 165,
+  "value": "PARKING: YES"
+ },
+ {
+  "key": "b16.text11",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 166,
+  "value": "SCHEDULE A VISIT"
+ },
+ {
+  "key": "b16.img1",
+  "type": "image",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image",
+  "sort": 167,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/apartment-1.webp"
+ },
+ {
+  "key": "b16.img1-alt",
+  "type": "attr",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image alt text",
+  "sort": 168,
+  "value": "1bedroom"
+ },
+ {
+  "key": "b16.text12",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Heading",
+  "sort": 169,
+  "value": "Kitchen living room and bedroom all together. Large and come with more amenities. Usually the more affordable option great small family."
+ },
+ {
+  "key": "b16.text13",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 170,
+  "value": "FLOOR 4TH to 14TH"
+ },
+ {
+  "key": "b16.text14",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 171,
+  "value": "2 BEDROOMS"
+ },
+ {
+  "key": "b16.text15",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 172,
+  "value": "APPROXIMATE AREA SQ.F.(GROSS) 970"
+ },
+ {
+  "key": "b16.text16",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 173,
+  "value": "PARKING: YES"
+ },
+ {
+  "key": "b16.text17",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 174,
+  "value": "SCHEDULE A VISIT"
+ },
+ {
+  "key": "b16.img2",
+  "type": "image",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image",
+  "sort": 175,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/apartment-2.webp"
+ },
+ {
+  "key": "b16.img2-alt",
+  "type": "attr",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image alt text",
+  "sort": 176,
+  "value": "2bedroom"
+ },
+ {
+  "key": "b16.text18",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Heading",
+  "sort": 177,
+  "value": "Kitchen living room and bedroom all together. Large and come with more amenities. Usually the more affordable option great large family."
+ },
+ {
+  "key": "b16.text19",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 178,
+  "value": "FLOOR 4TH to 14TH"
+ },
+ {
+  "key": "b16.text20",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 179,
+  "value": "3 BEDROOMS"
+ },
+ {
+  "key": "b16.text21",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 180,
+  "value": "APPROXIMATE AREA SQ.F.(GROSS) 1370"
+ },
+ {
+  "key": "b16.text22",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 181,
+  "value": "PARKING:YES"
+ },
+ {
+  "key": "b16.text23",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 182,
+  "value": "SCHEDULE A VISIT"
+ },
+ {
+  "key": "b16.img3",
+  "type": "image",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image",
+  "sort": 183,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/apartment-3.webp"
+ },
+ {
+  "key": "b16.img3-alt",
+  "type": "attr",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image alt text",
+  "sort": 184,
+  "value": "3bedroom"
+ },
+ {
+  "key": "b16.text24",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Heading",
+  "sort": 185,
+  "value": "Enjoy the real nature. Large and come with more amenities."
+ },
+ {
+  "key": "b16.text25",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 186,
+  "value": "FLOOR 15TH"
+ },
+ {
+  "key": "b16.text26",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 187,
+  "value": "3 BEDROOMS, 1 TV, 1 MAID ROOM, 1 TERRACE"
+ },
+ {
+  "key": "b16.text27",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 188,
+  "value": "APPROXIMATE AREA SQ.F.(GROSS) 1570;"
+ },
+ {
+  "key": "b16.text28",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "List item",
+  "sort": 189,
+  "value": "PARKING: YES"
+ },
+ {
+  "key": "b16.text29",
+  "type": "text",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Button text",
+  "sort": 190,
+  "value": "SCHEDULE A VISIT"
+ },
+ {
+  "key": "b16.img4",
+  "type": "image",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image",
+  "sort": 191,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/apartment-4.webp"
+ },
+ {
+  "key": "b16.img4-alt",
+  "type": "attr",
+  "group_label": "Block 16: APARTMENTS PLANS",
+  "label": "Image alt text",
+  "sort": 192,
+  "value": "penthouse"
+ },
+ {
+  "key": "b17.text1",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Heading",
+  "sort": 193,
+  "value": "LAHORE SKY GALLERY"
+ },
+ {
+  "key": "b17.text2",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Button text",
+  "sort": 194,
+  "value": "All"
+ },
+ {
+  "key": "b17.text3",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Button text",
+  "sort": 195,
+  "value": "Exterior"
+ },
+ {
+  "key": "b17.text4",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Button text",
+  "sort": 196,
+  "value": "Shops"
+ },
+ {
+  "key": "b17.text5",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Button text",
+  "sort": 197,
+  "value": "Car Parking"
+ },
+ {
+  "key": "b17.text6",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Button text",
+  "sort": 198,
+  "value": "Offices"
+ },
+ {
+  "key": "b17.img1",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 199,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-1.webp"
+ },
+ {
+  "key": "b17.img1-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 200,
+  "value": "LAHORE SKY GALLERY 1"
+ },
+ {
+  "key": "b17.text7",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 201,
+  "value": "+"
+ },
+ {
+  "key": "b17.img2",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 202,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-2.webp"
+ },
+ {
+  "key": "b17.img2-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 203,
+  "value": "LAHORE SKY GALLERY 2"
+ },
+ {
+  "key": "b17.text8",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 204,
+  "value": "+"
+ },
+ {
+  "key": "b17.img3",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 205,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-3.webp"
+ },
+ {
+  "key": "b17.img3-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 206,
+  "value": "LAHORE SKY GALLERY 3"
+ },
+ {
+  "key": "b17.text9",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 207,
+  "value": "+"
+ },
+ {
+  "key": "b17.img4",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 208,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-4.webp"
+ },
+ {
+  "key": "b17.img4-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 209,
+  "value": "LAHORE SKY GALLERY 4"
+ },
+ {
+  "key": "b17.text10",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 210,
+  "value": "+"
+ },
+ {
+  "key": "b17.img5",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 211,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-5.webp"
+ },
+ {
+  "key": "b17.img5-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 212,
+  "value": "LAHORE SKY GALLERY 5"
+ },
+ {
+  "key": "b17.text11",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 213,
+  "value": "+"
+ },
+ {
+  "key": "b17.img6",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 214,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-6.webp"
+ },
+ {
+  "key": "b17.img6-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 215,
+  "value": "LAHORE SKY GALLERY 6"
+ },
+ {
+  "key": "b17.text12",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 216,
+  "value": "+"
+ },
+ {
+  "key": "b17.img7",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 217,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-7.webp"
+ },
+ {
+  "key": "b17.img7-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 218,
+  "value": "LAHORE SKY GALLERY 7"
+ },
+ {
+  "key": "b17.text13",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 219,
+  "value": "+"
+ },
+ {
+  "key": "b17.img8",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 220,
+  "value": "{site}/wp-content/uploads/2024/06/LAHORE-SKY_INTERIOR-1-copy-scaled.webp"
+ },
+ {
+  "key": "b17.img8-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 221,
+  "value": "LAHORE SKY GALLERY 12"
+ },
+ {
+  "key": "b17.text14",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 222,
+  "value": "+"
+ },
+ {
+  "key": "b17.img9",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 223,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-8.webp"
+ },
+ {
+  "key": "b17.img9-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 224,
+  "value": "LAHORE SKY GALLERY 8"
+ },
+ {
+  "key": "b17.text15",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 225,
+  "value": "+"
+ },
+ {
+  "key": "b17.img10",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 226,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-9.webp"
+ },
+ {
+  "key": "b17.img10-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 227,
+  "value": "LAHORE SKY GALLERY 9"
+ },
+ {
+  "key": "b17.text16",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 228,
+  "value": "+"
+ },
+ {
+  "key": "b17.img11",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 229,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-10.webp"
+ },
+ {
+  "key": "b17.img11-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 230,
+  "value": "LAHORE SKY GALLERY 10"
+ },
+ {
+  "key": "b17.text17",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 231,
+  "value": "+"
+ },
+ {
+  "key": "b17.img12",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 232,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/gallery-11.webp"
+ },
+ {
+  "key": "b17.img12-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 233,
+  "value": "LAHORE SKY GALLERY 11"
+ },
+ {
+  "key": "b17.text18",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 234,
+  "value": "+"
+ },
+ {
+  "key": "b17.img13",
+  "type": "image",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image",
+  "sort": 235,
+  "value": "{site}/wp-content/uploads/2024/06/LAHORE-SKY_INTERIOR-28-copy-scaled.webp"
+ },
+ {
+  "key": "b17.img13-alt",
+  "type": "attr",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Image alt text",
+  "sort": 236,
+  "value": "LAHORE SKY GALLERY 12"
+ },
+ {
+  "key": "b17.text19",
+  "type": "text",
+  "group_label": "Block 17: LAHORE SKY GALLERY",
+  "label": "Text",
+  "sort": 237,
+  "value": "+"
+ },
+ {
+  "key": "b18.img1",
+  "type": "image",
+  "group_label": "Block 18",
+  "label": "Image",
+  "sort": 238,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/connectivity.webp"
+ },
+ {
+  "key": "b18.img1-alt",
+  "type": "attr",
+  "group_label": "Block 18",
+  "label": "Image alt text",
+  "sort": 239,
+  "value": "CONNECTIVITY"
+ },
+ {
+  "key": "b19.text1",
+  "type": "text",
+  "group_label": "Block 19: SITE PLANS",
+  "label": "Heading",
+  "sort": 240,
+  "value": "SITE PLANS"
+ },
+ {
+  "key": "b19.img1",
+  "type": "image",
+  "group_label": "Block 19: SITE PLANS",
+  "label": "Image",
+  "sort": 241,
+  "value": "{site}/wp-content/themes/generatepress_child/assets/images/site-plan-map.webp"
+ },
+ {
+  "key": "b19.img1-alt",
+  "type": "attr",
+  "group_label": "Block 19: SITE PLANS",
+  "label": "Image alt text",
+  "sort": 242,
+  "value": "site-plan"
+ },
+ {
+  "key": "b20.text1",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Bold text",
+  "sort": 243,
+  "value": "Nawa Lahore Community Livings"
+ },
+ {
+  "key": "b20.text2",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 244,
+  "value": "Luxury, trendiness, and coziness are the perfect explanations for Nawa\n        Lahore's community living. The combination of high-rise buildings\n        reflects the peak of architectural and technological marvels in Lahore.\n        While revolutionizing the meaning of community living, Lahore Sky\n        promotes community living that guarantees the safety of investment,\n        security, and a high-end lifestyle experience. These are some of the\n        aspects that one can hardly find in the same project. To appeal more to\n        the audience, the cantilever design, which was created with the combined\n        effort of Australian consultants, is one of the main attractions of the\n        project."
+ },
+ {
+  "key": "b20.text3",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 245,
+  "value": "The Iconic Look of Nawa Lahore"
+ },
+ {
+  "key": "b20.text4",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 246,
+  "value": "Lahore Sky has an iconic look, and being voted the best elevation makes\n        its look even more credible. To give you a sense of how stunning the\n        view can be, let's put it this way: imagine standing on the terrace of\n        your 1 bed, 2 bed, or 4 bed apartments, or in one of the high-end\n        luxurious penthouses while staring at the cityscape. What a view, right?\n        Lahore Sky is a masterpiece that intends to cater to all kinds of\n        audiences with varying needs in terms of home space, luxury, comfort,\n        and investment, whether it is residential or commercial property."
+ },
+ {
+  "key": "b20.text5",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 247,
+  "value": "Nawa Lahore and its Perks"
+ },
+ {
+  "key": "b20.text6",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 248,
+  "value": "Lahore Sky is being developed to cater to the residential and commercial\n        needs of investors under one roof. The commercial spaces within the IT\n        Park located between the 6 towers community livings in Lahore are a\n        sight to observe. This business hub actively promotes innovation and\n        equips businesses, companies, or startups with the right tools to\n        thrive. Another exclusive attraction is the direct factory outlets (DFO)\n        within Lahore Sky. Numerous international brands are directly sourced\n        from the main outlet to Pakistan, and they are also at the best prices\n        you can find!"
+ },
+ {
+  "key": "b20.text7",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 249,
+  "value": "Community Environment and Luxury Livings"
+ },
+ {
+  "key": "b20.text8",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 250,
+  "value": "Lahore Sky takes the safety and security of its residents and business\n        owners very seriously. Upon entering, multiple security checks, CCTV,\n        and luggage/belonging scans ensure that no external threat endangers the\n        community within. Even the parking area is under security surveillance\n        24/7, making it a stress-free lifestyle while residing in this community\n        living space."
+ },
+ {
+  "key": "b20.text9",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 251,
+  "value": "What does Nawa Lahore in the Sky Offer?"
+ },
+ {
+  "key": "b20.text10",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 252,
+  "value": "The high-rise project takes immense pride in generating ample power\n        sources to keep all the areas in complete functionality. Imagine never\n        having power cuts or losing power due to a nationwide technical issue.\n        The self-sufficient power generation system (on-site power plant)\n        guarantees that the power is maintained around the clock."
+ },
+ {
+  "key": "b20.text11",
+  "type": "text",
+  "group_label": "Block 20: Nawa Lahore Community Livings",
+  "label": "Text",
+  "sort": 253,
+  "value": "Another advantage of Lahore Sky's location is its accessibility to the\n        whole city and proximity to the key locations for business, travel, and\n        networking. You are minutes away from the airport, the central business\n        district, and the highway."
+ }
+]
