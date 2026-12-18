@@ -109,7 +109,7 @@ class ContentController extends Controller
             'blockSupportCss' => $this->content->supportCss(),
             'blockVariationCss' => $this->content->variationCss(),
             'tagsHtml' => $model instanceof Post
-                ? $model->tags->map(fn ($t) => '<a class="tagslink" href="'.e(wp_url('/tag/'.$t->slug.'/')).'">'.$t->name.'</a>')->implode('') : '',
+                ? $model->tags->map(fn ($t) => '<span class="tagslink">'.$t->name.'</span>')->implode('') : '', // no link: /tag/… answers 410
             'prev' => $nav['prev'],
             'next' => $nav['next'],
             'commentPath' => parse_url($url, PHP_URL_PATH),

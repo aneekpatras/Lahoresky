@@ -1716,7 +1716,9 @@ footer {
   vertical-align: top;
 }
 
-.blogtags a {
+/* tag archives answer 410, so tags are shown as plain labels (span.tagslink) with the same look */
+.blogtags a,
+.blogtags .tagslink {
   margin-right: 10px;
   padding: 5px 15px;
   font-size: 11px !important;
@@ -2415,7 +2417,7 @@ footer {
 
 .mapbg {
   background-color: #3f4448;
-  background-image: url(../images/mapbg.jpg);
+  background-image: url(../images/mapbg.webp); /* mapbg.jpg never existed on live (404); the .webp is the same map */
 }
 
 .map-img img {

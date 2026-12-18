@@ -719,6 +719,15 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 - **Tests:** `GoLiveDataTest` (2): IDs start at 100000 in both spaces; `--only-new` against a small fake WordPress (MariaDB TEMPORARY tables on the test connection) adds the new post with its category link and SEO row, skips a slug clash, re-adds a missing whitelisted option, and leaves every existing post, admin edit, link, option, page, media, menu, slider, page section and user exactly as it was.
 - **End of group:** full suite **119 tests, 9,078 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
+### 7.4c Polish 3: live-site bugs fixed (intended HTML changes) ✅
+What changed compared with the live site (and the approved baseline):
+1. **lahore-sky-project, desktop banner:** the `<img>` pointed at the brochure PDF (`Lahore-Sky-Brochure-26-1.pdf`), a broken image on live. It now shows `2048x-1675.webp`, the same banner as the mobile version (alt "nawaproject" unchanged). Seed file updated; migration `fix_lahore_sky_project_banner_image` changes the stored value only if it is still the PDF (an admin edit wins). The admin image field no longer accepts a PDF anyway.
+2. **Neighbourhood map background:** `style.css` asked for `assets/images/mapbg.jpg`, which never existed (404 on live). It now uses the existing `mapbg.webp`. Every other `url()` in the stylesheet points at an existing file (tested).
+3. **Tag links:** blog posts linked each tag to `/tag/{slug}/`, which answers 410 since Step 6. Tags are now plain labels `<span class="tagslink">Name</span>` with the same look (`.blogtags .tagslink` added to the `.blogtags a` rule). The tag text is unchanged.
+- **Sweep:** 54 URLs changed (lahore-sky-project + 53 posts with tags); every changed line was checked to be one of these fixes. The sweep baseline was then re-saved from this state (`comparison/sweep/`, git-ignored); the previous baseline from commit e895e80 is kept in `comparison/sweep-e895e80/`. After re-saving: 0 differences.
+- **Tests:** `LiveSiteFixesTest` (4): no page uses a PDF as an image and the banner shows twice; the fix never overwrites an admin edit; every stylesheet image exists; tags show as text with no link to the 410 pages (which still answer 410).
+- **End of group:** full suite **123 tests, 9,113 assertions, all pass**. Sweep **54 intended differences, then 0 against the new baseline**.
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:
