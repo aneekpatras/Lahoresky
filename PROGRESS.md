@@ -741,6 +741,11 @@ What changed compared with the live site (and the approved baseline):
 ### 7.6 `php artisan launch:check` ✅
 - 18 PASS/FAIL checks, exit code 1 on any FAIL, no values printed (only check names, the queue driver / log level names and missing key names): `.env` parses (an unparseable `.env` is one FAIL line naming only line number and key; `App\Support\Env\LoadEnvironmentVariables` lets only `launch:check` start without it, every other command and request still stops), APP_ENV, APP_DEBUG, https APP_URL, LOG_LEVEL warning or stricter, Secure session cookie, ADMIN_PATH set and valid, APP_KEY, DB connection, legacy DB not the site's connection, queue not null/sync, mail filled, LEADS_NOTIFY_TO, reCAPTCHA keys, storage writable (probe file), no PHP in uploads, `public/.htaccess`, an admin with 2FA. Test `LaunchCheckTest` (fake values must never appear in the output; a real `artisan` process with a broken env file). DEPLOY.md checklist item.
 
+### 7.7 `php artisan admin:password` ✅
+- Resets a forgotten admin password: asks the admin email (role admin only, case-insensitive), then the new password twice with hidden input, same rule as `admin:create` (12+ chars, mixed case, number, symbol). Interactive only; nothing on the command line, the password is never printed. Three bad attempts = no change. On success: new remember token and that admin's database sessions deleted; 2FA unchanged. Test `ResetAdminPasswordTest`; DEPLOY.md section 8.
+- launch:check: an empty `ADMIN_PATH` is its own FAIL ("not set; the APP_KEY-derived path is not accepted in production"); set-but-invalid/reserved says so. The derived path stays for local use only. Test added to `LaunchCheckTest` (these launch:check/DEPLOY changes landed in 7fddf4c).
+- Full suite 139 tests, 9,372 assertions, pass; sweep 167 URLs, 0 differences.
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:
