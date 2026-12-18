@@ -2,6 +2,7 @@
 
 namespace App\Support\Site;
 
+use App\Support\Html\SafeHtml;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\Option;
@@ -292,13 +293,13 @@ class SiteContent
 
                 return (object) [
                     'url' => $url,
-                    'title' => Texturize::apply($p->post_title),
+                    'title' => SafeHtml::clean(Texturize::apply($p->post_title)),
                     'title_raw' => $p->post_title,
                     'thumbnail' => $thumb ? $this->attachmentImage($thumb, 'attachment-post-thumbnail size-post-thumbnail wp-post-image',
                         $i === 0 ? ['fetchpriority' => 'high'] : []) : '',
                     'thumbnail_small' => $thumb ? $this->attachmentImageSize($thumb, 'thumbnail', 'attachment-thumbnail size-thumbnail wp-post-image') : '',
                     'thumbnail_url' => $thumb ? $this->attachmentUrl($thumb) : '',
-                    'excerpt_html' => Excerpt::render($p, $url),
+                    'excerpt_html' => SafeHtml::clean(Excerpt::render($p, $url)),
                     'date_card' => Carbon::parse($p->post_date)->format('F d,Y'),
                     'date_display' => Carbon::parse($p->post_date)->format((string) $this->option('date_format', 'F j, Y')),
                     'date' => $p->post_date,

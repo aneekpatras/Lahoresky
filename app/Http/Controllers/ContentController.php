@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Html\SafeHtml;
 use App\Models\Post;
 use App\Models\Property;
 use App\Support\Site\SiteContent;
@@ -41,7 +42,7 @@ class ContentController extends Controller
 
             return (object) [
                 'url' => $this->site->permalink($p->wp()),
-                'title' => Texturize::apply($p->title),
+                'title' => SafeHtml::clean(Texturize::apply($p->title)),
                 'post_class' => $this->q->postClass($p, 'osf-property-article column-item cut-artical '),
                 'thumbnail' => $thumb ? $this->site->attachmentImageFor($thumb, 'full',
                     'attachment-maisonco-featured-image-large size-maisonco-featured-image-large wp-post-image',

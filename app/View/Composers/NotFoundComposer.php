@@ -3,6 +3,7 @@
 namespace App\View\Composers;
 
 use App\Models\Post;
+use App\Support\Html\SafeHtml;
 use App\Support\Site\SiteContent;
 use App\Support\Wp\Texturize;
 use Illuminate\View\View;
@@ -29,7 +30,7 @@ class NotFoundComposer
 
         $recent = Post::published()->latestFirst()->limit(5)->get()
             ->map(fn (Post $p) => '<li><a class="wp-block-latest-posts__post-title" href="'.e($this->site->permalink($p->wp())).'">'
-                .Texturize::apply($p->title).'</a></li>')
+                .SafeHtml::clean(Texturize::apply($p->title)).'</a></li>')
             ->implode("\n");
 
         $view->with([
