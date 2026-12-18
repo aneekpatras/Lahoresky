@@ -20,7 +20,6 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
-use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
 /** Step 7 group C: comment moderation and display, leads (read only, CSV), site settings. Rolled back after each test. */
@@ -40,7 +39,6 @@ class AdminGroupCTest extends TestCase
         Filament::setCurrentPanel('admin');
         $admin = User::factory()->create(['password' => Str::random(32)]);
         $admin->role = User::ROLE_ADMIN;
-        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
         $admin->save();
         $this->actingAs($admin);
         $this->post = Post::published()->where('comment_status', 'open')->orderBy('id')->firstOrFail();

@@ -750,6 +750,12 @@ What changed compared with the live site (and the approved baseline):
 - `admin_path()`: `ADMIN_PATH` when valid (5-40 of `a-z0-9-`, not a site/reserved path; `admin` is now allowed), otherwise `lahoresky-admin` (`config('site.admin.default_path')`); the APP_KEY-derived `cms-…` path is gone. `.env`, `.env.example` and `.env.production.example` set `ADMIN_PATH=lahoresky-admin`. launch:check still FAILs on an empty `ADMIN_PATH` and accepts `admin`.
 - Login: `App\Filament\Pages\Auth\Login` adds 5 password attempts per minute per IP+email (case-insensitive email, cleared on success) on top of Filament's 5/min per IP; the 2FA code step is not counted. Tests in `AdminAccessTest`, `LaunchCheckTest`.
 
+### 7.9 Two-factor by emailed code (replaces the authenticator app) ✅
+- `App\Auth\EmailCodeAuthentication` extends Filament 5's `EmailAuthentication`: 6 digits, 10 minutes, single use, stored as a hash in the cache (Filament); one email per minute per admin (login email included); 5 wrong codes = 15-minute lockout that also voids the pending codes; the code email (`App\Notifications\AdminLoginCode`) is sent at once, not queued, so the code never sits in the jobs table. A mail failure is logged without code or address and the login page still shows the code step.
+- Every admin has it (`User::hasEmailAuthentication()` = admin role + valid email): no setup, no column; the existing admin logs in with password + emailed code. The `app_authentication_*` columns stay (unused, hidden) so nothing is lost; drop them later if wanted. Profile shows a note instead of 2FA actions.
+- Recovery when mail fails: `php artisan admin:login-code` (interactive, needs server shell) prints a one-time code for the same field; 10 minutes, single use, hashed, lifts a lockout. Refuses when `CACHE_STORE` is array/null.
+- launch:check: "An admin user with two-factor by email exists" (admin with a valid email, and a shared cache store). Tests `EmailTwoFactorTest` (15); app-2FA setup lines removed from older tests.
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:

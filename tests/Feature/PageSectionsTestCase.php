@@ -12,7 +12,6 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
-use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
 /**
@@ -34,7 +33,6 @@ abstract class PageSectionsTestCase extends TestCase
         Filament::setCurrentPanel('admin');
         $admin = User::factory()->create(['password' => Str::random(32)]);
         $admin->role = User::ROLE_ADMIN;
-        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
         $admin->save();
         $this->actingAs($admin);
     }

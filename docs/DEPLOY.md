@@ -71,9 +71,11 @@ stdout_logfile=/var/www/lahoresky/storage/logs/worker.log
 5. After cut-over: drop the legacy database, remove `LEGACY_DB_*` from `.env`, archive `clean.sql` offline.
 
 ## 8. First admin
-`php artisan admin:create` asks for name, email and password (interactive only, nothing on the command line). On first login the admin sets up the authenticator app (two-factor is required). Admin URL: `APP_URL/ADMIN_PATH`.
+`php artisan admin:create` asks for name, email and password (interactive only, nothing on the command line). Two-factor is required and needs no setup: at every login a 6-digit code is emailed to the admin's own address (valid 10 minutes, single use; 5 wrong codes lock 2FA for 15 minutes; a new code at most once a minute). So mail (section 3) and a shared `CACHE_STORE` (database/redis/file, not array) must work before the first login. Admin URL: `APP_URL/ADMIN_PATH`.
 
-Forgotten password: `php artisan admin:password` asks for the admin's email, then the new password twice (hidden, same rule; interactive only, never printed). It logs out that admin's other sessions; 2FA is unchanged. Lost authenticator: use a recovery code, then set up a new app under Profile.
+Forgotten password: `php artisan admin:password` asks for the admin's email, then the new password twice (hidden, same rule; interactive only, never printed). It logs out that admin's other sessions; 2FA is unchanged.
+
+Code email not arriving (mail down): `php artisan admin:login-code` asks for the admin's email and prints a one-time 6-digit code to type into the same code field (valid 10 minutes, single use; also lifts a wrong-code lockout). It needs shell access to the server. Then fix mail.
 
 ## 9. Caching (after every deploy)
 ```sh
@@ -85,7 +87,7 @@ php artisan queue:restart
 `php artisan optimize:clear` undoes it. Site content is cached by the app and refreshed automatically on every admin save.
 
 ## 10. Pre-launch checklist
-- [ ] `php artisan launch:check` prints only PASS (exit code 0). It checks the production settings, mail, forms keys, writable folders, no PHP in uploads, `public/.htaccess`, an explicit `ADMIN_PATH` and an admin with 2FA, and prints no values.
+- [ ] `php artisan launch:check` prints only PASS (exit code 0). It checks the production settings, mail, forms keys, writable folders, no PHP in uploads, `public/.htaccess`, an explicit `ADMIN_PATH` and an admin with email 2FA (and a shared cache for the codes), and prints no values.
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=warning`, HTTPS forced, `APP_URL` correct (compare `.env` with `.env.production.example`).
 - [ ] All `.env` keys of section 3 filled; contact data, tracking IDs and webhooks show correctly (view source of the home page, test the forms).
 - [ ] `php artisan test` passed on a staging copy; HTML sweep 0 differences against the last approved baseline.

@@ -14,7 +14,6 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
-use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
 /** Step 7.3 batch 1: editable sections of lahore-sky-project, it-park and hotel-appartments. Rolled back after each test. */
@@ -32,7 +31,6 @@ class PageSectionsBatch1Test extends TestCase
         Filament::setCurrentPanel('admin');
         $admin = User::factory()->create(['password' => Str::random(32)]);
         $admin->role = User::ROLE_ADMIN;
-        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
         $admin->save();
         $this->actingAs($admin);
     }

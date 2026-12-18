@@ -25,7 +25,6 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
-use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
 /** Step 7 group B: menus and the media library. Database rolled back; uploads go to a temporary folder. */
@@ -43,7 +42,6 @@ class AdminGroupBTest extends TestCase
         Filament::setCurrentPanel('admin');
         $admin = User::factory()->create(['password' => Str::random(32)]);
         $admin->role = User::ROLE_ADMIN;
-        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
         $admin->save();
         $this->actingAs($admin);
         $this->uploads = storage_path('framework/testing/uploads-'.Str::random(8));

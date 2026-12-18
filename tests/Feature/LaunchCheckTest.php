@@ -8,7 +8,6 @@ use App\Support\Env\EnvFile;
 use App\Support\Env\LoadEnvironmentVariables;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
-use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
 class LaunchCheckTest extends TestCase
@@ -39,11 +38,10 @@ class LaunchCheckTest extends TestCase
             'mail.from.address' => 'from@fake-sender.test',
             'site.leads.notify_to' => ['notify@fake-sales.test'],
             'site.recaptcha.site_key' => 'fake-recaptcha-site-0123', 'site.recaptcha.secret_key' => 'fake-recaptcha-secret-0123',
-            'site.uploads.path' => $this->uploads,
+            'site.uploads.path' => $this->uploads, 'cache.default' => 'database',
         ]);
         $admin = User::factory()->create(['password' => Str::random(32)]);
         $admin->role = User::ROLE_ADMIN;
-        $admin->app_authentication_secret = (new Google2FA)->generateSecretKey();
         $admin->save();
     }
 
@@ -87,7 +85,7 @@ class LaunchCheckTest extends TestCase
     public function test_each_problem_is_reported_as_fail_without_values(): void
     {
         file_put_contents($this->uploads.DIRECTORY_SEPARATOR.'2024'.DIRECTORY_SEPARATOR.'shell.php', '<?php');
-        User::where('role', User::ROLE_ADMIN)->update(['app_authentication_secret' => null]);
+        User::where('role', User::ROLE_ADMIN)->update(['role' => 'none']);
         config([
             'app.env' => 'local', 'app.debug' => true, 'app.url' => 'http://launch.fake-site.test',
             'logging.channels.single.level' => 'debug', 'session.secure' => false, 'site.admin.path' => 'login',
@@ -105,7 +103,7 @@ class LaunchCheckTest extends TestCase
             'SESSION_SECURE_COOKIE is on', 'ADMIN_PATH is set and valid', 'APP_KEY is set',
             'Legacy database is not required by the site', 'Queue connection runs jobs in the background',
             'Mail settings are filled', 'LEADS_NOTIFY_TO is set', 'reCAPTCHA keys are set',
-            'Uploads folder contains no PHP files', 'An admin user with two-factor authentication exists'] as $label) {
+            'Uploads folder contains no PHP files', 'An admin user with two-factor by email exists'] as $label) {
             $this->assertMatchesRegularExpression('/^FAIL  '.preg_quote($label, '/').'/m', $out, $label);
         }
         foreach (['storage/ and bootstrap/cache/ are writable', 'public/.htaccess exists'] as $label) {

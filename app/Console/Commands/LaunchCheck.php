@@ -135,9 +135,13 @@ class LaunchCheck extends Command
                 return [$found === 0, $found ? "$found PHP file(s) found: delete them" : ''];
             },
             'public/.htaccess exists' => fn () => [is_file(public_path('.htaccess')), ''],
-            'An admin user with two-factor authentication exists' => fn () => [User::where('role', User::ROLE_ADMIN)
-                ->whereNotNull('app_authentication_secret')->where('app_authentication_secret', '!=', '')->exists(),
-                ''],
+            // Two-factor codes are emailed to the admin's own address (App\Auth\EmailCodeAuthentication); mail itself is checked above.
+            'An admin user with two-factor by email exists' => function () {
+                $ok = User::where('role', User::ROLE_ADMIN)->get()->contains(fn (User $u) => $u->hasEmailAuthentication());
+                $shared = ! in_array(config('cache.default'), ['array', 'null'], true);
+
+                return [$ok && $shared, $ok ? ($shared ? '' : 'CACHE_STORE must be shared (not array/null) for codes') : 'run php artisan admin:create'];
+            },
         ];
     }
 
