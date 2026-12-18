@@ -13,13 +13,13 @@
     <div class="container ">
         <div class="row ">
             <div class="col-md-12 col-lg-6 col-sm-12  about-us-text">
-                <h4 class="heading-about-us">ABOUT OZ DEVELOPERS (PVT) LTD.</h4>
-                <p> Devoted to development is the core slogan of OZ Developers (Pvt) Ltd. Chronological emergence started in Pakistan’s real estate industry with escalating opportunities for the best investment plans and solutions to experience remunerative acquisitions. Under the leadership of Hamza Majeed, Chairman of OZ Developers (Pvt) Ltd., becoming a hallmark venture by qualifying the established standards in the real estate zone. We assist through the profound ideas proficient of carrying the project towards the magnificent architecture. OZ Developers (Pvt) Ltd. is set for service contributions to local and overseas clients with reliable strategies. Our dedicated team assembled with highly professional skills remains on board for the best outcomes to come. We believe in innovation interference for ideological developments in the arcade of real estate. Rendering quality service to raise the lucrative receiving for the client will continue to the edge of excellence. </p>
+                <h4 class="heading-about-us">{!! $sec->text('b02.text1') !!}</h4>
+                <p> {!! $sec->text('b02.text2') !!} </p>
             </div>
             <div class="col-md-12 col-lg-6 col-sm-12 about-us-iamge">
                 <div class="newbanner">
                     <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/about-us.webp" alt="ABOUT OZ DEVELOPERS (PVT) LTD.">
+                    <img src="{!! $sec->url('b02.img1') !!}" alt="{!! $sec->attr('b02.img1-alt') !!}">
                     </div>
                 </div>
                 </div>
@@ -34,13 +34,13 @@
             <div class="col-md-12 col-lg-6 col-sm-12 about-us-iamge">
             <div class="newbanner">
                     <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/About-Us-Chair-Man-Message-1.webp" alt="CHAIRMAN MESSAGE">
+                    <img src="{!! $sec->url('b03.img1') !!}" alt="{!! $sec->attr('b03.img1-alt') !!}">
                     </div>
                 </div>
             </div>
             <div class="col-md-12 col-lg-6 col-sm-12 about-us-text">
-                <h4 class="heading-about-us">CHAIRMAN MESSAGE</h4>
-                <p>Past attached with a prestigious down-to-work background with multifarious businesses. I came up with the vision to nurture the modern-day <strong>real estate business model</strong> in our developing society. After setting this goal, there was zero tolerance and commitment to plan and lead generating executions for company credibility and customer satisfaction. Our aim is above the barriers and share livelihood opportunities among plenty of families. Thriving struggle with exceptional interpersonal skills and knowledge relevancy of our team is built to build the customer alliance with us. Commercial groups of the country are mostly in the development wave of OZ Developers. We prefer to serve every client with the pure dedication of a paramount strategic map. The company’s surveillance is moving to rectify real estate issues all around Pakistan. Great projects are ahead as a challenge and will prove a gateway towards the prevailing real estate business minds. </p>
+                <h4 class="heading-about-us">{!! $sec->text('b03.text1') !!}</h4>
+                <p>{!! $sec->rich('b03.text2') !!} </p>
             </div>
 
         </div>
@@ -53,21 +53,21 @@
             <div class="col-md-12 col-lg-6 col-sm-12 about-us-iamge">
             <div class="newbanner">
                     <div class="elementor-widget-container">
-                    <img src="{{ $themeUri }}/assets/images/about-us-1.webp" alt="STRATEGY MISSION VISION">
+                    <img src="{!! $sec->url('b04.img1') !!}" alt="{!! $sec->attr('b04.img1-alt') !!}">
                     </div>
                 </div>
             </div>
             <div class="col-md-12 col-lg-6 col-sm-12 about-us-text">
                 <ul class="last-about-us">
-                    <h4 class="heading-about-us">STRATEGY, MISSION, VISION</h4>
+                    <h4 class="heading-about-us">{!! $sec->text('b04.text1') !!}</h4>
                     <li>
-                        Driving with the vision of paramount real estate prospects into/towards the phenomenal projects
+                        {!! $sec->text('b04.text2') !!}
                     </li>
                     <li>
-                        Trust in tireless commitment and dedicated exertion for the customers’ mandate to render lucrative real estate services
+                        {!! $sec->text('b04.text3') !!}
                     </li>
                     <li>
-                        Exploring the sets of strategies to pave the prime <strong>real estate models</strong> into the vital ventures
+                        {!! $sec->rich('b04.text4') !!}
                     </li>
                 </ul>
             </div>
@@ -98,7 +98,7 @@
                     z M46.037,14.218c1.103,1.935,1.877,3.85,2.326,5.75c0.448,1.9,0.674,3.817,0.674,5.75c0,2.267-0.285,4.5-0.851,6.7
                     c-0.567,2.199-1.351,4.334-2.351,6.4s-2.166,4.033-3.5,5.9s-2.734,3.633-4.199,5.299l-0.4-0.4c-0.135-0.133-0.199-0.299-0.199-0.5
                     c0-0.064,0.064-0.232,0.199-0.5c2.9-4,5.109-7.699,6.625-11.1s2.275-6.766,2.275-10.099c0-2.133-0.234-3.95-0.7-5.45
-                    c-0.468-1.5-1.167-3.15-2.101-4.95c-0.267-0.533-0.399-0.865-0.399-1c0-0.333,0.2-0.6,0.601-0.8L46.037,14.218z"></path></g></svg><h1 class="testimonial-title">TESTIMONIALS</h1><p class="testimonial-content">{!! $t->content !!}</p><div class="author-name"><h5>{{ $t->client_name }}</h5><p>{{ $t->designation === '' ? '' : ' - '.$t->designation }}</p></div></div>@endforeach
+                    c-0.468-1.5-1.167-3.15-2.101-4.95c-0.267-0.533-0.399-0.865-0.399-1c0-0.333,0.2-0.6,0.601-0.8L46.037,14.218z"></path></g></svg><h1 class="testimonial-title">{!! $sec->text('b05.text1') !!}</h1><p class="testimonial-content">{!! $t->content !!}</p><div class="author-name"><h5>{{ $t->client_name }}</h5><p>{{ $t->designation === '' ? '' : ' - '.$t->designation }}</p></div></div>@endforeach
 
             </div>
             <!-- Add pagination and navigation elements -->

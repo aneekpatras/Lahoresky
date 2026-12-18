@@ -13,7 +13,7 @@ See `PLAN.md` for the full plan.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
 - **Groups A, B and C (7.2c–e) approved** (owner, 2026-12-18: local placeholder avatar instead of Gravatar; comments stay plain text; Reply link as it is).
-- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batch 2 done** (dfo-mall, food-court, studio-and-1-bedroom-apartments, residential-appartments). Next: Batch 3 (home, about-us, privacy-policy, lahore-sky-live), then stop for the owner's approval.
+- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batches 2 and 3 done** (Batch 3: home, about-us, privacy-policy, lahore-sky-live). **Waiting for the owner's approval.** All page sections planned in 7.3 are now editable (11 pages, 1,001 sections; why-choose-us keeps its block content); hard-coded by decision: thank-you, contact-us, our-location, blogs header, property header.
   - Later: rename the generated block/field labels once, at the end. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
   - Hard-coded by decision: thank-you, contact-us, our-location, the blogs header, the property header.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
@@ -696,6 +696,14 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 - **Bug found and fixed:** since Batch 1 every page view creates a `PageSections` object, and the dev server had cached an empty section list for the batch 2 pages. The seed migration inserts rows directly (no model events), so the cache was not refreshed and the pages printed empty sections until the cache expired. Now `PageSectionSeeds::insertMissing()` flushes the site cache when it inserts rows, and `PageSections` reads the database only when a section is printed. Regression test added.
 - **Tests:** shared `PageSectionsTestCase` (5 checks per batch: seeds match the view and are safe; an untouched save is byte-identical; a text edit shows escaped while unsafe rich text and outside images are refused; a page rendered before its first fill shows the sections after it; re-seeding keeps edits and the edit pages load). `PageSectionsBatch2Test` uses it.
 - **End of batch:** full suite **102 tests, 4,491 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+
+### 7.3e Editable page sections, Batch 3 ✅
+- Converted: home (page `home-page`, served at `/` by `HomeController`) 120 sections, about-us 15, privacy-policy 21, lahore-sky-live 41. Migration `seed_page_sections_batch3`.
+- Stay outside the sections (already from the database or config): home sliders, testimonials and latest posts; the about-us testimonials; the construction sliders and live video option; the privacy email (`.env`).
+- Converter improvement: an icon nested inside bold text (lahore-sky-live, `<strong><i class="fa …"></i> Title:</strong>`) stays fixed markup; only the words are edited. (No effect on batches 1–2: their seeds and views are unchanged.)
+- Admin: "View page" on the home page opens `/`.
+- **Tests:** `PageSectionsBatch3Test` (the 5 shared checks + no contact data in any section, database/config parts stay in the views, icons stay in the view; the home "View page" link).
+- **End of batch:** full suite **109 tests, 4,988 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.

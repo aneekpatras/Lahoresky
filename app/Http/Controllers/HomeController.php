@@ -24,6 +24,7 @@ class HomeController extends Controller
             'homeSliders' => $site->sliders('home'),
             'testimonials' => $site->testimonials(),
             'latestPosts' => $site->latestPosts(3),
+            'sec' => new \App\Support\Site\PageSections('home-page'), // editable page sections (Step 7.3)
         ]);
     }
 }

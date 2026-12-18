@@ -160,6 +160,14 @@ class Converter:
                     return False
         return True
 
+    def has_decor(self, node):
+        """An empty element (icon) anywhere inside, other than <br>."""
+        for c in node.children:
+            if isinstance(c, Node) and c.tag != 'br':
+                if not self.has_text(self.src[c.inner_start:c.inner_end or c.inner_start]) or self.has_decor(c):
+                    return True
+        return False
+
     def has_text(self, s):
         return re.sub(r'&nbsp;|&#160;|\s', '', s) != ''
 
@@ -205,7 +213,7 @@ class Converter:
             elems = [c for c in node.children if isinstance(c, Node)]
             texts = [c for c in node.children if not isinstance(c, Node) and self.has_text(self.src[c[0]:c[1]])]
             # empty elements such as icons (<i class="fas ..."></i>) stay fixed markup: only the words around them are edited
-            if any(c.tag != 'br' and not self.has_text(self.src[c.inner_start:c.inner_end or c.inner_start]) for c in elems):
+            if self.has_decor(node):
                 for c in node.children:
                     if isinstance(c, Node):
                         if self.has_text(self.src[c.inner_start:c.inner_end or c.inner_start]):

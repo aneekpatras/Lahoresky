@@ -1,0 +1,330 @@
+[
+ {
+  "key": "b01.text1",
+  "type": "text",
+  "group_label": "Block 1: LAHORE SKY LIVE",
+  "label": "Heading",
+  "sort": 1,
+  "value": "LAHORE SKY LIVE"
+ },
+ {
+  "key": "b02.text1",
+  "type": "text",
+  "group_label": "Block 2",
+  "label": "Paragraph",
+  "sort": 2,
+  "value": "Welcome to our groundbreaking initiative in the real estate industry of Pakistan! Join us for a live stream of the construction progress of our prestigious high-rise project Lahore SKY on Main Ferozpur Road, Lahore. We are excited to offer our existing and potential clients an unprecedented level of transparency and engagement by providing 24/7 access to the construction site."
+ },
+ {
+  "key": "b02.text2",
+  "type": "text",
+  "group_label": "Block 2",
+  "label": "Paragraph",
+  "sort": 3,
+  "value": "At OZ Developers, we believe in fostering trust and keeping our clients informed every step of the way. With this live stream, you can witness the transformation of our high-rise from its foundation to its final touches. Explore the meticulous craftsmanship, cutting-edge technology, and stunning architectural design that sets our project apart."
+ },
+ {
+  "key": "b03.text1",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Heading",
+  "sort": 4,
+  "value": "CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY"
+ },
+ {
+  "key": "b03.text2",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Heading",
+  "sort": 5,
+  "value": "In-Progress Milestone"
+ },
+ {
+  "key": "b03.text3",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 6,
+  "value": "Groundbreaking Ceremony :"
+ },
+ {
+  "key": "b03.text4",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 7,
+  "value": "The official start of construction is celebrated with a groundbreaking ceremony attended by esteemed project stakeholders and community members."
+ },
+ {
+  "key": "b03.text5",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 8,
+  "value": "Shoring Process:"
+ },
+ {
+  "key": "b03.text6",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 9,
+  "value": "Lahore Sky’s construction marches on! The shoring systems guarantee worker safety and lay a solid foundation, while innovative techniques pave the way for its steady, secure rise. Stay tuned for further progress updates!"
+ },
+ {
+  "key": "b03.text7",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 10,
+  "value": "Foundation Pour:"
+ },
+ {
+  "key": "b03.text8",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 11,
+  "value": "After the initiation of the project, the concrete will be poured for a robust building foundation."
+ },
+ {
+  "key": "b03.text9",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 12,
+  "value": "Excavation Work:"
+ },
+ {
+  "key": "b03.text10",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 13,
+  "value": "Pre-excavation work will ensure the preparation of the construction site for further development."
+ },
+ {
+  "key": "b03.text11",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 14,
+  "value": "Raft and Frame Layout:"
+ },
+ {
+  "key": "b03.text12",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 15,
+  "value": "Once the excavation is done, the raft foundation and structural framework will be worked on guaranteeing the solid integrity of the building."
+ },
+ {
+  "key": "b03.text13",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 16,
+  "value": "Retaining Walls:"
+ },
+ {
+  "key": "b03.text14",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 17,
+  "value": "For the basement levels, retaining walls will be constructed to provide support."
+ },
+ {
+  "key": "b03.text15",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 18,
+  "value": "Basement Slab:"
+ },
+ {
+  "key": "b03.text16",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 19,
+  "value": "The basement will be constructed into 3 levels and the slab installation will be conducted from the lowest level (B1) towards the 2nd level and then the 3rd."
+ },
+ {
+  "key": "b03.text17",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 20,
+  "value": "Foundation Pour:"
+ },
+ {
+  "key": "b03.text18",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 21,
+  "value": "The beginning of vertical construction will be signaled as concrete is poured for the building’s foundation."
+ },
+ {
+  "key": "b03.text19",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 22,
+  "value": "Topping Out / Gray Structure:"
+ },
+ {
+  "key": "b03.text20",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 23,
+  "value": "Soon, the building will ascend to its full height, culminating in a topping-out ceremony where the final piece of the structural puzzle will be locked into place. Each floor will rise sequentially, taking approximately 6-7 weeks each."
+ },
+ {
+  "key": "b03.text21",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 24,
+  "value": "A towering crane:"
+ },
+ {
+  "key": "b03.text22",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 25,
+  "value": "will soon stand guard over the construction site, expediting the process and guaranteeing adherence to the timeline for an on-time project delivery."
+ },
+ {
+  "key": "b03.text23",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Heading",
+  "sort": 26,
+  "value": "Completed Milestone"
+ },
+ {
+  "key": "b03.text24",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 27,
+  "value": "Ground and 1st floors are completed, with construction progress continuing on the higher floors, and The Gray Structure is expected to be completed in 30 – 35 months."
+ },
+ {
+  "key": "b03.text25",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 28,
+  "value": "Exterior Completion:"
+ },
+ {
+  "key": "b03.text26",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 29,
+  "value": "The exterior walls, windows, and roofing will be completed, protecting the building’s interior from the elements."
+ },
+ {
+  "key": "b03.text27",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 30,
+  "value": "Interior Fit-Out Initiation:"
+ },
+ {
+  "key": "b03.text28",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 31,
+  "value": "Interior construction work will begin, including the installation of utilities, partitions, and HVAC systems."
+ },
+ {
+  "key": "b03.text29",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 32,
+  "value": "Final Inspection and Code Compliance:"
+ },
+ {
+  "key": "b03.text30",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 33,
+  "value": "The building will undergo a thorough inspection to ensure it meets all safety and code requirements."
+ },
+ {
+  "key": "b03.text31",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 34,
+  "value": "Occupancy Permit Granted:"
+ },
+ {
+  "key": "b03.text32",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 35,
+  "value": "The local authorities will issue an occupancy permit, allowing tenants to move in."
+ },
+ {
+  "key": "b03.text33",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 36,
+  "value": "Tenant Move-In:"
+ },
+ {
+  "key": "b03.text34",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 37,
+  "value": "Tenants will start occupying the building’s residential or commercial spaces."
+ },
+ {
+  "key": "b03.text35",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 38,
+  "value": "Project Completion and Handover:"
+ },
+ {
+  "key": "b03.text36",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 39,
+  "value": "The construction project will be officially completed, and ownership or management will be handed over to the relevant parties."
+ },
+ {
+  "key": "b03.text37",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Bold text",
+  "sort": 40,
+  "value": "Post-Occupancy Evaluation:"
+ },
+ {
+  "key": "b03.text38",
+  "type": "text",
+  "group_label": "Block 3: CONSTRUCTION UPDATE MILESTONES FOR LAHORE SKY",
+  "label": "Paragraph",
+  "sort": 41,
+  "value": "Continuous monitoring and evaluation of the building’s performance and any necessary adjustments will be made."
+ }
+]

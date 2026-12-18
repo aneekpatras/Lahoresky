@@ -16,7 +16,8 @@ class EditPage extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [Action::make('view')->label('View page')->url(fn () => wp_url('/'.$this->getRecord()->slug.'/'))->openUrlInNewTab()];
+        return [Action::make('view')->label('View page')->url(fn () => (int) $this->getRecord()->wp_id === app(\App\Support\Site\SiteContent::class)->frontPageId()
+            ? url('/').'/' : wp_url('/'.$this->getRecord()->slug.'/'))->openUrlInNewTab()];
     }
 
     protected function mutateFormDataBeforeFill(array $data): array
