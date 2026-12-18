@@ -4,8 +4,8 @@
 
 <section class="mian-itpark">
     <picture>
-        <source media="(max-width:650px)" srcset="{{ url('/wp-content/uploads/2025/02/Food-Court-at-Lahore-Sky.webp') }}">
-        <img src="{{ url('/wp-content/uploads/2025/02/Food-Court-at-Lahore-Sky.webp') }}" alt="food court banner">
+        <source media="(max-width:650px)" srcset="{!! $sec->url('b01.img1') !!}">
+        <img src="{!! $sec->url('b01.img2') !!}" alt="{!! $sec->attr('b01.img2-alt') !!}">
     </picture>
 </section>
 
@@ -42,11 +42,11 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2>   <strong> Lahore Sky Food Court: Invest Today, Profit Tomorrow </strong></h2>
+                <h2>   <strong> {!! $sec->text('b02.text1') !!} </strong></h2>
 					   <br>
 					   <br>
             </div>
-                <p> Lahore Sky Food Court, one of Lahore's biggest food courts in Lahore, offers a unique food experience and the <a href="https://lahoresky.com.pk/">best investment in Lahore</a> on an easy instalment plan with just a 20% down payment; this means investors have a good chance to earn good profits; we will explain further how can you earn huge profits, high appreciation value of the property and earn best investment returns. </p>
+                <p> {!! $sec->rich('b02.text2') !!} </p>
             </div>
 				<div class="d-flex itpark-text dfo-text">
                 <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
@@ -77,13 +77,13 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2><strong> Own a Shop in Lahore Sky Food Court – Secure Your Financial Future </strong></h2>
+                <h2><strong> {!! $sec->text('b02.text3') !!} </strong></h2>
 					   <br>
 					   <br>
             </div>
-            <p> Lahore Sky Food Court is not just a food court. It's a business opportunity to maximize your profit returns. <br>Numerous food shops are located side by side, which means the flow of customers and business opportunities will increase over time. </p>
+            <p> {!! $sec->rich('b02.text4') !!} </p>
         </div>
-		<img src="{{ url('/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-03.webp') }}" alt="03">
+		<img src="{!! $sec->url('b02.img1') !!}" alt="{!! $sec->attr('b02.img1-alt') !!}">
     </div>
 </section>
 <section>
@@ -119,32 +119,32 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2> <strong> Why invest in the Lahore Sky food court Lahore </strong></h2>
+                <h2> <strong> {!! $sec->text('b03.text1') !!} </strong></h2>
 					   <br>
 					   <br>
             </div>
-                <p> Investing in <a href="{{ wp_url('/food-court/') }}">Lahore Sky Food Court</a> offers high rental income and prime location benefits, attracting a significant flow of customers. </p>
+                <p> {!! $sec->text('b03.text2') !!} <a href="{!! $sec->url('b03.link1') !!}">{!! $sec->text('b03.text3') !!}</a> {!! $sec->text('b03.text4') !!} </p>
 				<table border="1">
 					  <tbody>
 						<tr>
-						  <td>Guaranteed ROI</td>
-						  <td>Easy instalment plans</td>
-						  <td>20% Down Payment</td>
+						  <td>{!! $sec->text('b03.text5') !!}</td>
+						  <td>{!! $sec->text('b03.text6') !!}</td>
+						  <td>{!! $sec->text('b03.text7') !!}</td>
 						</tr>
 						<tr>
-						  <td>Passive income</td>
-						  <td>Real estate appreciation value over time</td>
-						  <td>1000+ car parking </td>
+						  <td>{!! $sec->text('b03.text8') !!}</td>
+						  <td>{!! $sec->text('b03.text9') !!}</td>
+						  <td>{!! $sec->text('b03.text10') !!} </td>
 						</tr>
 					  </tbody>
 					</table>
-         <p>      Click the button below for a specialized investment analysis. Our experts will guide you through profitable opportunities and maximize your investment! </p>
-				<strong> <p>CLICK FOR YOUR FREE INVESTMENT ANALYSIS!</p></strong>
-								<strong> <p>Experience the Best Indoor Food Court in Lahore</p></strong>
-				 <p>Invest in Lahore Sky Food Court, a prime real estate opportunity in Lahore's rising food scene. As the largest food court in Lahore, it offers a delicious food experience, attracting food lovers from all over the city; by investing in Lahore Food Court, we offer flexible investment options with just a 20% down payment</p>
-				 <p>Whether you’re looking to enjoy a meal with your family or <a href="https://ozdevelopers.com/">invest in a profitable project</a>, Lahore Sky Food Court offers opportunities no one else offers. Don’t miss this chance to be part of Lahore’s final dining destination.</p>
+         <p>      {!! $sec->text('b03.text11') !!} </p>
+				<strong> <p>{!! $sec->text('b03.text12') !!}</p></strong>
+								<strong> <p>{!! $sec->text('b03.text13') !!}</p></strong>
+				 <p>{!! $sec->text('b03.text14') !!}</p>
+				 <p>{!! $sec->rich('b03.text15') !!}</p>
             </div>
-		<img src="{{ url('/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-02.webp') }}" alt="02">
+		<img src="{!! $sec->url('b03.img1') !!}" alt="{!! $sec->attr('b03.img1-alt') !!}">
     </div>
 	</div>
 </section>
@@ -182,28 +182,28 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2><strong>Why Choose Lahore Sky food court</strong></h2>
+                <h2><strong>{!! $sec->text('b04.text1') !!}</strong></h2>
 					   <br>
 					   <br>
             </div>
                   
-                <p>Lahore Sky is the unique and best investment opportunity because of its excellent location and the opportunities no one offers.</p>
+                <p>{!! $sec->text('b04.text2') !!}</p>
 				<table border="1">
 					  <tbody>
 						<tr class="list-data">
-						  <td>Prime Investment</td>
-						  <td>Direct Factory Outlet</td>
-						  <td>IT Park</td>
+						  <td>{!! $sec->text('b04.text3') !!}</td>
+						  <td>{!! $sec->text('b04.text4') !!}</td>
+						  <td>{!! $sec->text('b04.text5') !!}</td>
 						</tr>
 						<tr>
-						  <td>Situated on the main Ferozepur Road in Lahore, opposite Bilqees Sarwar Hospital. </td>
-						  <td>Lahore Sky's 5 Floor Direct Factory Outlet offers year-round 50% discounts, attracting customers and creating a prime investment opportunity</td>
-						  <td>Lahore Sky's IT Park has had no taxes for 10 years, attracting tech companies, encouraging new ideas, and giving high investment profits.</td>
+						  <td>{!! $sec->text('b04.text6') !!} </td>
+						  <td>{!! $sec->text('b04.text7') !!}</td>
+						  <td>{!! $sec->text('b04.text8') !!}</td>
 						</tr>
 					  </tbody>
 					</table>
             </div>
-		<img src="{{ url('/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-01.webp') }}" alt="01">
+		<img src="{!! $sec->url('b04.img1') !!}" alt="{!! $sec->attr('b04.img1-alt') !!}">
     </div>
 	</div>
 </section>
@@ -246,7 +246,7 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2><strong>Why is Lahore Sky's food court the top real estate investment choice?</strong></h2>
+                <h2><strong>{!! $sec->text('b05.text1') !!}</strong></h2>
 					   <br>
 					   <br>
             </div>
@@ -254,32 +254,7 @@
                 </div>
                <div class="col-md-12">
 				   <p>
-					    Lahore Sky's food court is the <a href="https://ozdevelopers.com/ "> best real estate investment</a> choice due to its prime location,
-						high volume traffic, low operational and
-						maintenance investment model.
-						<strong>Low operational Cost:</strong> In a food court, you
-						don’t need a large variety of food items; you
-						can run your business with just 5 to 6 items.
-						You also don’t need a big investment to start.
-						You don’t need extra dining space because
-						the food court management already provides
-						seating and other facilities.
-						<strong>More visitors boost shop investment at
-						Lahore Sky:</strong> Lahore Sky Food Court features a
-						<a href="https://lahoresky.com.pk/">Direct Factory Outlet</a>, attracting a high
-						customer flow. An upcoming IT Park with 10
-						years of tax-free benefits, residential units,
-						and penthouses will boost traffic.
-						Additionally, parking space for 1,000+ cars
-						ensures hassle-free parking for visitors. These
-						unique facilities, rarely found elsewhere, will
-						create a strong and consistent customer flow,
-						making it a prime investment opportunity<br>
-						<strong>Secure Growth</strong>
-						Franchises and chains have excellent growth potential but are at slight risk when investing in a food court.<br>
-                        <strong>Profit margin </strong>
-					   A steady flow of customers boosts food court business, increasing sales and profit margins.<br>
-					   <strong>If you want to invest in a profitable project, Lahore Sky Food Court offers unique opportunities.</strong>
+					    {!! $sec->rich('b05.text2') !!}
 				   </p>
             </div>
             </div>
@@ -287,7 +262,7 @@
             <div class="w-60">
                 <div class="newbanner">
                     <div class="elementor-widget-container">
-                        <img src="{{ url('/wp-content/uploads/2025/03/Food-Court-01-change-size.webp') }}" alt="Lahore Sky Overview">
+                        <img src="{!! $sec->url('b05.img1') !!}" alt="{!! $sec->attr('b05.img1-alt') !!}">
                     </div>
                 </div>
             </div>
@@ -327,14 +302,14 @@
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2> Food Court Floor Plan</h2>
+                <h2> {!! $sec->text('b06.text1') !!}</h2>
             </div>
             
 				<div class="col-12 col-md-12 col-lg-12 p-3">
 					<div class="swiper amenities-slider">
 						<div class="swiper-wrapper">
-							<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2025/03/foodie-funland-kids-entertainment-and-food-court-under-1-roof-scaled.webp" alt="LS-SKY-1">
-							<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2025/03/food-court-floor-plan-scaled.webp" alt="LS-SKY-1">
+							<img class="swiper-slide" src="{!! $sec->url('b06.img1') !!}" alt="{!! $sec->attr('b06.img1-alt') !!}">
+							<img class="swiper-slide" src="{!! $sec->url('b06.img2') !!}" alt="{!! $sec->attr('b06.img2-alt') !!}">
 						</div>
 						<div class="swiper-button-prev"></div>
 						<div class="swiper-button-next"></div>
@@ -347,20 +322,20 @@
 
 <section class="immediate">
     <div class="container">
-        <h3>AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!</h3>
+        <h3>{!! $sec->rich('b07.text1') !!}</h3>
         <div class=" signing-btn">
             <div class="signing-btn book-btn">
                 <div class="row">
                     <div class="signing-btn">
 
 						<button class="openModal btn-primary text-light">
-                        Book Now
+                        {!! $sec->text('b07.text2') !!}
                     </button>
 
                         <div id="myModalbook" class="modal">
                             <div class="modal-content">
-                                <span class="closebook">&times;</span>
-                                <h2>Book Now</h2>
+                                <span class="closebook">{!! $sec->text('b07.text3') !!}</span>
+                                <h2>{!! $sec->text('b07.text4') !!}</h2>
                                 <form id="footer-form" method="post">
 									<label>
 										<b>Full Name</b>
@@ -443,7 +418,7 @@
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h3 class="m-01 text-light">LAHORE SKY NEIGHBORHOODS</h3>
+            <h3 class="m-01 text-light">{!! $sec->text('b08.text1') !!}</h3>
         </div>
         <div class="row">
             <div class="col-md-4 last-dropdown">
@@ -466,60 +441,56 @@
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Central Park Socitey in right side towards Kasur.
+                        {!! $sec->text('b08.text2') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                            LAHORE SKY
+                            {!! $sec->text('b08.text3') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Biggest Shopping Mall in Lahore.
+                        {!! $sec->text('b08.text4') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              GAJJU MATAH RING ROAD
+                              {!! $sec->text('b08.text5') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        To Onwards Gajju Matah Ring Road
+                        {!! $sec->text('b08.text6') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              METRO BUS STATION
+                              {!! $sec->text('b08.text7') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Lahore Sky – Seamless City Connectivity at Your
-                         Doorstep! With the Metro Bus Station right in
-                         front of Lahore Sky, Enjoy hassle-free travel,
-						 seamless access to the city, and a prime location
-						 that keeps you connected.
+                         {!! $sec->text('b08.text8') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              MOTORWAY INTERCHAGE 
+                              {!! $sec->text('b08.text9') !!} 
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Motorway interchange Towards Kasur.
+                        {!! $sec->text('b08.text10') !!}
                     </div>
                 </div>
             </div>
             <div class="col-md-8 neighborbg">
-                <img class="" src="{{ url('/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp') }}" alt="NEIGHBORHOODS">
+                <img class="" src="{!! $sec->url('b08.img1') !!}" alt="{!! $sec->attr('b08.img1-alt') !!}">
             </div>
         </div>
     </div>

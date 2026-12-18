@@ -31,6 +31,9 @@ class PageSectionSeeds
                 $n++;
             }
         }
+        if ($n > 0) {
+            SiteCache::flush(); // rows inserted without the model: drop cached (possibly empty) section lists
+        }
 
         return $n;
     }

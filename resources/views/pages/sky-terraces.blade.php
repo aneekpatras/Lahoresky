@@ -48,10 +48,7 @@
 					   <br>
             </div>
 		   <p>
-			   Sky Terrace is a space that allows you to escape from your work environment and enjoy the scenic view of the city, a place where you can sit, relax, and enjoy while looking at the stars. An atmosphere that allows you to think deeper, allowing your thoughts to grow.
-			   <br>
-			    <br>
-There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Developers has taken this concept to the next level, offering sky terraces that redefine urban living.
+			   {!! $sec->rich('b02.text1') !!}
 
 		   </p>
 	   </div>
@@ -71,10 +68,10 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
 <div class="col-12 col-md-12 col-lg-12 p-3">
     <div class="swiper amenities-slider">
         <div class="swiper-wrapper">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/LS-SKY.webp" alt="LS-SKY-1">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/LS-SKY-2.webp" alt="LS-SKY-2">
-			<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/LS-SKY-3.webp" alt="LS-SKY-3">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/LS-SKY-4.webp" alt="LS-SKY-4">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img1') !!}" alt="{!! $sec->attr('b02.img1-alt') !!}">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img2') !!}" alt="{!! $sec->attr('b02.img2-alt') !!}">
+			<img class="swiper-slide" src="{!! $sec->url('b02.img3') !!}" alt="{!! $sec->attr('b02.img3-alt') !!}">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img4') !!}" alt="{!! $sec->attr('b02.img4-alt') !!}">
         </div>
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
@@ -116,18 +113,18 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
 					   <br>
             </div>
 		   <p>
-			    Sky terraces have become essential to modern living spaces, offering luxury, comfort, and freedom. At Lahore Sky by OZ Developers, these terraces are designed for different types of residences, including one-bedroom apartments and studio apartments. Each terrace is uniquely designed to raise your living experience.
+			    {!! $sec->text('b02.text2') !!}
 		   </p>
 			  
 <div class="col-12 col-md-12 col-lg-12 p-3">
     <div class="swiper amenities-slider">
         <div class="swiper-wrapper">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_4-Photo.webp" alt="LS-SKY-1.1">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_5-Photo.webp" alt="LS-SKY-1.2">
-			<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_6-Photo.webp" alt="LS-SKY-1.3">
-            <img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_7-Photo.webp" alt="LS-SKY-1.4">
-			<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_8-Photo.webp" alt="LS-SKY-1.5">
-			<img class="swiper-slide" src="{{ url('/wp-content/uploads') }}/2024/12/1_9-Photo.webp" alt="LS-SKY-1.6">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img5') !!}" alt="{!! $sec->attr('b02.img5-alt') !!}">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img6') !!}" alt="{!! $sec->attr('b02.img6-alt') !!}">
+			<img class="swiper-slide" src="{!! $sec->url('b02.img7') !!}" alt="{!! $sec->attr('b02.img7-alt') !!}">
+            <img class="swiper-slide" src="{!! $sec->url('b02.img8') !!}" alt="{!! $sec->attr('b02.img8-alt') !!}">
+			<img class="swiper-slide" src="{!! $sec->url('b02.img9') !!}" alt="{!! $sec->attr('b02.img9-alt') !!}">
+			<img class="swiper-slide" src="{!! $sec->url('b02.img10') !!}" alt="{!! $sec->attr('b02.img10-alt') !!}">
         </div>
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
@@ -165,16 +162,16 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>   <strong>
-                        Prime Location
+                        {!! $sec->text('b02.text3') !!}
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		   <p>
-			    Sky Terrace Oasis Apartments doesn’t disappoint when finding a place to live. Located on the main Ferozepur Road opposite Balqees Hospital, the development offers easy access to hospitals, schools, and healthcare centers. Whether commuting to work or heading out for a weekend, everything you need is only a short drive away.
+			    {!! $sec->text('b02.text4') !!}
 		   </p>
 			  <p class="invest-contact-us">
-				 <a href="{{ wp_url('/property/') }}"> Invest in a future of comfort, luxury, and security with Sky Terrace Oasis<br> Apartments where city living meets smart investing.</a>
+				 <a href="{!! $sec->url('b02.link1') !!}"> {!! $sec->rich('b02.text5') !!}</a>
 			  </p>
 			  <div class="d-flex itpark-text dfo-text">
                 <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
@@ -206,39 +203,39 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>    <strong>
-                       Amenities That Raise Your Lifestyle
+                       {!! $sec->text('b02.text6') !!}
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		   <p>
-			   Sky Terrace Oasis Apartments is going beyond simply offering an area to stay—it offers a lifestyle. Residents can enjoy a wide range of facilities designed to upgrade their quality of life. Below are some of the premium features.
+			   {!! $sec->text('b02.text7') !!}
 		   </p>
 			<ul class="list-top-roof">
 				<li>
-				<strong>Rooftop Terrace: </strong> An 8ft rooftop terrace gives a  view of the city skyline, where you can drink tea or hangout with family
+				{!! $sec->rich('b02.text8') !!}
 				</li>
 				<li>
-				<strong>Swimming Pool: </strong> An expensive swimming pool provides a refreshing break from busy city life.
+				{!! $sec->rich('b02.text9') !!}
 				</li>
 				<li>
-				<strong>Outdoor sitting area: </strong> Beautifully landscaped gardens offer serene surroundings for citizens to enjoy nature.
+				{!! $sec->rich('b02.text10') !!}
 				</li>
 				<li>
-				<strong>Secure Parking: </strong> 3 basement car parking areas guarantee that residents and guests have a secure and handy location to park their vehicles.
+				{!! $sec->rich('b02.text11') !!}
 				</li>
 			  </ul>
 			 <p>
-				 <strong>Open-to-Sky Feature: </strong> Lahore’s sky has an open-to-sky layout, permitting you to experience clean air and rainfall while staying indoors.
+				 {!! $sec->rich('b02.text12') !!}
 			  </p>
 			  <p>
-				 <strong>Emergency Staircase: </strong> Equipped with a devoted emergency staircase to make certain protection in critical situations.indoors.
+				 {!! $sec->rich('b02.text13') !!}
 			  </p>
 			  <p>
-				 <strong>Spacious 10ft Corridor: </strong> Sky Terraces features a wide 10ft corridor, imparting sufficient space and sparkling air to move.
+				 {!! $sec->rich('b02.text14') !!}
 			  </p>
 			  <p class="invest-contact-us">
-				 <a href="{{ wp_url('/contact-us/') }}">Secure your spot at Sky Terraces Oasis </a>
+				 <a href="{!! $sec->url('b02.link2') !!}">{!! $sec->text('b02.text15') !!} </a>
 			  </p>
 			  <div class="d-flex itpark-text dfo-text">
                 <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
@@ -270,13 +267,13 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>    <strong>
-                      A Smart Investment Opportunity 
+                      {!! $sec->text('b02.text16') !!} 
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		   <p>
-			   Sky Terrace Oasis Apartments offers an excellent opportunity for investors trying to invest in Lahore’s developing real estate marketplace. Lahore Sky by OZ Developers offers 1-bedroom and studio apartments on easy installment plans, making it an attractive option for first-time and seasoned investors. With modern-day design, top-class services, and a top place, these residences promise fabulous apartment profits and long-term value appreciation.
+			   {!! $sec->text('b02.text17') !!}
 		   </p>
 			  <div class="d-flex itpark-text dfo-text">
                 <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
@@ -308,26 +305,26 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>   <strong>
-                       Why Invest in Sky Terrace Oasis Apartments?
+                       {!! $sec->text('b02.text18') !!}
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		<ul class="list-top-roof">
 				<li>
-				<strong>Easy Installment Plans – </strong> Flexible, easy installment plans make it easier to buy luxury apartments.
+				{!! $sec->rich('b02.text19') !!}
 				</li>
 				<li>
-				<strong>High Rental Demand –</strong> Growing demand for premium residential apartments ensures high rental profits. 
+				{!! $sec->rich('b02.text20') !!} 
 				</li>
 				<li>
-				<strong>Prime Location –</strong> Situated on Ferozepur Road, offering comfort and accessibility.
+				{!! $sec->rich('b02.text21') !!}
 				</li>
 				<li>
-				<strong>Modern Amenities –</strong> Rooftop terraces, swimming pools, and more enhance the residing revel in.
+				{!! $sec->rich('b02.text22') !!}
 				</li>
 			    <li>
-				<strong>Strong Value Appreciation –</strong> A noticeable development that promises a lengthy-term capital boom.
+				{!! $sec->rich('b02.text23') !!}
 				</li>
 			  </ul>
 			  <div class="d-flex itpark-text dfo-text">
@@ -360,22 +357,22 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>   <strong>
-                      Why Choose Sky Terrace Oasis Apartments?
+                      {!! $sec->text('b02.text24') !!}
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		   <p>
-			   Sky Terrace Oasis Apartments is more important than only residential living—it’s a desired way of life. Here are some reasons why this development stands proud:
+			   {!! $sec->text('b02.text25') !!}
 		   </p>
 			  <p>
-				 <strong>1. Luxurious Design:</strong> From the wide corridors to premium finishes, every aspect of the project is planned with luxury in mind.
+				 {!! $sec->rich('b02.text26') !!}
 			  </p>
 			  <p>
-				 <strong>2. Modern Amenities:</strong> The development offers a range of amenities that meet current household desires.
+				 {!! $sec->rich('b02.text27') !!}
 			  </p>
 			  <p>
-				 <strong>3. Prime Location:</strong> The critical area guarantees that residents have clean access to all the conveniences of city life.
+				 {!! $sec->rich('b02.text28') !!}
 			  </p>
 			   <div class="d-flex itpark-text dfo-text">
                 <svg width="30" height="40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Layer_1" x="0px" y="0px" viewBox="0 0 18 8" style="enable-background:new 0 0 18 8;" xml:space="preserve">
@@ -407,16 +404,16 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     </g>
                 </svg>
                 <h2>   <strong>
-                     Sky Terraces: Redefining Luxury Living in Lahore
+                     {!! $sec->text('b02.text29') !!}
                     </strong></h2>
 					   <br>
 					   <br>
             </div>
 		   <p>
-			   Sky Terrace Oasis Apartments is witness to the growth of Lahore’s real estate market. With its affordable design, modern amenities, and location in the city's main area, this development offers a unique residence experience. Whether you want a brand new home or an investment opportunity, Sky Terrace Oasis Apartments is worth considering.
+			   {!! $sec->text('b02.text30') !!}
 		   </p>
 			  <p>
-				  If you want to raise your lifestyle and revel in the best that Lahore offers, Sky Terrace Oasis Apartments is the place to be. Don’t miss the chance to be part of this attractive new development.
+				  {!! $sec->text('b02.text31') !!}
 			  </p>
 	   </div>
      </div>
@@ -455,10 +452,10 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                         <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                     </g>
                 </svg>
-                <h2> Sky Terraces Floor Plan</h2>
+                <h2> {!! $sec->text('b03.text1') !!}</h2>
             </div>
             <div class="floor-plan">
-                <img src="{{ url('/wp-content/uploads/2025/02/SKY-TERRACE-OASIS-APARTMENTS-scaled.webp') }}" alt="sky plan">
+                <img src="{!! $sec->url('b03.img1') !!}" alt="{!! $sec->attr('b03.img1-alt') !!}">
             </div>
         </div>
 </section>
@@ -466,20 +463,20 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
 	<!--  book-now	 -->
 <section class="immediate">
     <div class="container">
-        <h3>AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!</h3>
+        <h3>{!! $sec->rich('b04.text1') !!}</h3>
         <div class=" signing-btn">
             <div class="signing-btn book-btn">
                 <div class="row">
                     <div class="signing-btn">
 
 						<button class="openModal btn-primary text-light">
-                        Book Now
+                        {!! $sec->text('b04.text2') !!}
                     </button>
 
                         <div id="myModalbook" class="modal">
                             <div class="modal-content">
-                                <span class="closebook">&times;</span>
-                                <h2>Book Now</h2>
+                                <span class="closebook">{!! $sec->text('b04.text3') !!}</span>
+                                <h2>{!! $sec->text('b04.text4') !!}</h2>
                                 <form id="footer-form" method="post">
 									<label>
 										<b>Full Name</b>
@@ -562,31 +559,31 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h2>GALLERY OF SKY TERRACES</h2>
+            <h2>{!! $sec->text('b05.text1') !!}</h2>
         </div>
         <div class="gallery-images">
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/1_5-Photo.webp') }}" alt="GALLERY OF IT-PARK 1">
+                        <img class="" src="{!! $sec->url('b05.img1') !!}" alt="{!! $sec->attr('b05.img1-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text2') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/1_9-Photo.webp') }}" alt="GALLERY OF IT-PARK 2">
+                        <img class="" src="{!! $sec->url('b05.img2') !!}" alt="{!! $sec->attr('b05.img2-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text3') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/2024-11-06-091240.png') }}" alt="GALLERY OF IT-PARK 3">
+                        <img class="" src="{!! $sec->url('b05.img3') !!}" alt="{!! $sec->attr('b05.img3-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text4') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -594,25 +591,25 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
             <div class="row">
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/2024-12-10-035203.png') }}" alt="GALLERY OF IT-PARK 4">
+                        <img class="" src="{!! $sec->url('b05.img4') !!}" alt="{!! $sec->attr('b05.img4-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text5') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/2024-12-10-035220.png') }}" alt="GALLERY OF IT-PARK 5">
+                        <img class="" src="{!! $sec->url('b05.img5') !!}" alt="{!! $sec->attr('b05.img5-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text6') !!}</div>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 imagezoom">
                     <div class="item animated wow fadeIn ">
-                        <img class="" src="{{ url('/wp-content/uploads/2025/02/banner-3-1.webp') }}" alt="GALLERY OF IT-PARK 6">
+                        <img class="" src="{!! $sec->url('b05.img6') !!}" alt="{!! $sec->attr('b05.img6-alt') !!}">
                         <div class="overlay fade-overlay">
-                            <div class="text">+</div>
+                            <div class="text">{!! $sec->text('b05.text7') !!}</div>
                         </div>
                     </div>
                 </div>
@@ -653,7 +650,7 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                     <rect x="10" y="5" class="st0" width="3" height="3"></rect>
                 </g>
             </svg>
-            <h3 class="m-01 text-light">LAHORE SKY NEIGHBORHOODS</h3>
+            <h3 class="m-01 text-light">{!! $sec->text('b06.text1') !!}</h3>
         </div>
         <div class="row">
             <div class="col-md-4 last-dropdown">
@@ -676,60 +673,56 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Central Park Socitey in right side towards Kasur.
+                        {!! $sec->text('b06.text2') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                            LAHORE SKY
+                            {!! $sec->text('b06.text3') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        Biggest Shopping Mall in Lahore.
+                        {!! $sec->text('b06.text4') !!}
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              GAJJU MATAH RING ROAD
+                              {!! $sec->text('b06.text5') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                        To Onwards Gajju Matah Ring Road
+                        {!! $sec->text('b06.text6') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              METRO BUS STATION
+                              {!! $sec->text('b06.text7') !!}
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Lahore Sky – Seamless City Connectivity at Your
-                         Doorstep! With the Metro Bus Station right in
-                         front of Lahore Sky, Enjoy hassle-free travel,
-						 seamless access to the city, and a prime location
-						 that keeps you connected.
+                         {!! $sec->text('b06.text8') !!}
                     </div>
                 </div>
 				<div class="accordion-item">
                     <h2 class="mtb-1">
                         <button class="accordion-button">
-                              MOTORWAY INTERCHAGE 
+                              {!! $sec->text('b06.text9') !!} 
                             <i class="fas fa-caret-right icon"></i>
                         </button>
                     </h2>
                     <div class="accordion-body">
-                         Motorway interchange Towards Kasur.
+                         {!! $sec->text('b06.text10') !!}
                     </div>
                 </div>
             </div>
             <div class="col-md-8 neighborbg">
-                <img class="" src="{{ url('/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp') }}" alt="NEIGHBORHOODS">
+                <img class="" src="{!! $sec->url('b06.img1') !!}" alt="{!! $sec->attr('b06.img1-alt') !!}">
             </div>
         </div>
     </div>
@@ -740,7 +733,7 @@ There is not much trend in Lahore for sky terraces, so Lahore Sky by OZ Develope
     <div class="row">
         <div class="col-md-12 contact-us-main">
             <div class="bg-image">
-                <h2>Request a visit</h2>
+                <h2>{!! $sec->text('b07.text1') !!}</h2>
                 <form id="footer-form" method="post">
 							<input type="text" name="name" id="inputName" placeholder="Full name" aria-required="true" />
 							<span class="invalid-feedback" style="display:none; color:red;">The field is required</span>

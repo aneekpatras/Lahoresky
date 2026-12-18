@@ -21,23 +21,28 @@ class PageSections
 
     public const RICH_ATTRS = ['class', 'style', 'href', 'target', 'rel', 'title', 'aria-level'];
 
-    /** @var array<string, string> */
-    private array $values;
+    /** @var array<string, string>|null loaded on first use (most page views print no section) */
+    private ?array $values;
 
     public function __construct(public readonly string $slug, ?array $values = null)
     {
-        $this->values = $values ?? SiteCache::remember('sections:'.$slug,
-            fn () => PageSection::where('page_slug', $slug)->pluck('value', 'key')->all());
+        $this->values = $values;
+    }
+
+    private function values(): array
+    {
+        return $this->values ??= SiteCache::remember('sections:'.$this->slug,
+            fn () => PageSection::where('page_slug', $this->slug)->pluck('value', 'key')->all());
     }
 
     public function has(string $key): bool
     {
-        return array_key_exists($key, $this->values);
+        return array_key_exists($key, $this->values());
     }
 
     public function raw(string $key): string
     {
-        return (string) ($this->values[$key] ?? '');
+        return (string) ($this->values()[$key] ?? '');
     }
 
     public function text(string $key): string

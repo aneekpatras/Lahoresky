@@ -13,8 +13,8 @@ See `PLAN.md` for the full plan.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
 - **Groups A, B and C (7.2c–e) approved** (owner, 2026-12-18: local placeholder avatar instead of Gravatar; comments stay plain text; Reply link as it is).
-- **Page sections (7.3c), Batch 1 done:** infrastructure + lahore-sky-project, it-park, hotel-appartments (why-choose-us stays block content). **Waiting for the owner's approval** before Batch 2.
-  - Next batches: dfo-mall, food-court, studio-and-1-bedroom-apartments, residential-appartments; then home + about-us; then lahore-sky-live, privacy-policy. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
+- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batch 2 done** (dfo-mall, food-court, studio-and-1-bedroom-apartments, residential-appartments). Next: Batch 3 (home, about-us, privacy-policy, lahore-sky-live), then stop for the owner's approval.
+  - Later: rename the generated block/field labels once, at the end. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
   - Hard-coded by decision: thank-you, contact-us, our-location, the blogs header, the property header.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
   1. ~~Sliders~~ ✅
@@ -690,6 +690,12 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 - **Test note:** `phpunit.xml` sets `memory_limit=512M`. The full suite keeps many Livewire test components in one process; one edit request of the largest page peaks at about 77 MB.
 - **Tests:** `PageSectionsBatch1Test` (5): every key in the 3 views is seeded with the matching type and the seeds are safe (rich allow-list, no contact data, safe addresses); an untouched save of each page leaves rows and HTML byte-identical; edits show and are escaped (text, alt, video); 16 unsafe values are refused while safe rich text, a local link and a media image are accepted; re-seeding never overwrites, and the admin list/edit pages load. `AdminGroupCTest` also checks the local avatar (no Gravatar).
 - **End of batch:** full suite **97 tests, 3,685 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+
+### 7.3d Editable page sections, Batch 2 ✅
+- Converted with `tools/sections/convert.py`: dfo-mall 93 sections, food-court 62, studio-and-1-bedroom-apartments 92 (view `sky-terraces`), residential-appartments 82. Migration `seed_page_sections_batch2`.
+- **Bug found and fixed:** since Batch 1 every page view creates a `PageSections` object, and the dev server had cached an empty section list for the batch 2 pages. The seed migration inserts rows directly (no model events), so the cache was not refreshed and the pages printed empty sections until the cache expired. Now `PageSectionSeeds::insertMissing()` flushes the site cache when it inserts rows, and `PageSections` reads the database only when a section is printed. Regression test added.
+- **Tests:** shared `PageSectionsTestCase` (5 checks per batch: seeds match the view and are safe; an untouched save is byte-identical; a text edit shows escaped while unsafe rich text and outside images are refused; a page rendered before its first fill shows the sections after it; re-seeding keeps edits and the edit pages load). `PageSectionsBatch2Test` uses it.
+- **End of batch:** full suite **102 tests, 4,491 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.

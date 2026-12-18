@@ -174,8 +174,10 @@ class PageSectionsBatch1Test extends TestCase
         $this->assertSame(0, PageSectionSeeds::insertMissing(array_values(self::PAGES)));
         $this->assertSame('Edited', $s->fresh()->value);
 
-        $this->assertSame(['hotel-appartments', 'it-park', 'lahore-sky-project'],
-            PageResource::getEloquentQuery()->orderBy('slug')->pluck('slug')->all());
+        $listed = PageResource::getEloquentQuery()->pluck('slug')->all();
+        $this->assertEmpty(array_diff(array_values(self::PAGES), $listed));
+        $this->assertNotContains('thank-you', $listed);
+        $this->assertNotContains('contact-us', $listed);
         $this->get(url(admin_path().'/pages'))->assertOk()->assertSee('Lahore Sky');
         $this->get(url(admin_path().'/pages/'.Page::where('slug', 'it-park')->value('id').'/edit'))->assertOk()
             ->assertSee('What Does the IT Park in Lahore Offers You?');

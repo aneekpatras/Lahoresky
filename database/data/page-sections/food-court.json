@@ -1,0 +1,498 @@
+[
+ {
+  "key": "b01.img1",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image (small screens)",
+  "sort": 1,
+  "value": "{site}/wp-content/uploads/2025/02/Food-Court-at-Lahore-Sky.webp"
+ },
+ {
+  "key": "b01.img2",
+  "type": "image",
+  "group_label": "Block 1",
+  "label": "Image",
+  "sort": 2,
+  "value": "{site}/wp-content/uploads/2025/02/Food-Court-at-Lahore-Sky.webp"
+ },
+ {
+  "key": "b01.img2-alt",
+  "type": "attr",
+  "group_label": "Block 1",
+  "label": "Image alt text",
+  "sort": 3,
+  "value": "food court banner"
+ },
+ {
+  "key": "b02.text1",
+  "type": "text",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Bold text",
+  "sort": 4,
+  "value": "Lahore Sky Food Court: Invest Today, Profit Tomorrow"
+ },
+ {
+  "key": "b02.text2",
+  "type": "rich",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Paragraph (formatted)",
+  "sort": 5,
+  "value": "Lahore Sky Food Court, one of Lahore's biggest food courts in Lahore, offers a unique food experience and the <a href=\"https://lahoresky.com.pk/\">best investment in Lahore</a> on an easy instalment plan with just a 20% down payment; this means investors have a good chance to earn good profits; we will explain further how can you earn huge profits, high appreciation value of the property and earn best investment returns."
+ },
+ {
+  "key": "b02.text3",
+  "type": "text",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Bold text",
+  "sort": 6,
+  "value": "Own a Shop in Lahore Sky Food Court – Secure Your Financial Future"
+ },
+ {
+  "key": "b02.text4",
+  "type": "rich",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Paragraph (formatted)",
+  "sort": 7,
+  "value": "Lahore Sky Food Court is not just a food court. It's a business opportunity to maximize your profit returns. <br>Numerous food shops are located side by side, which means the flow of customers and business opportunities will increase over time."
+ },
+ {
+  "key": "b02.img1",
+  "type": "image",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Image",
+  "sort": 8,
+  "value": "{site}/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-03.webp"
+ },
+ {
+  "key": "b02.img1-alt",
+  "type": "attr",
+  "group_label": "Block 2: Own a Shop in Lahore Sky Food Court – Secure Your Financial Future",
+  "label": "Image alt text",
+  "sort": 9,
+  "value": "03"
+ },
+ {
+  "key": "b03.text1",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Bold text",
+  "sort": 10,
+  "value": "Why invest in the Lahore Sky food court Lahore"
+ },
+ {
+  "key": "b03.text2",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 11,
+  "value": "Investing in"
+ },
+ {
+  "key": "b03.link1",
+  "type": "url",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Link address",
+  "sort": 12,
+  "value": "{site}/food-court/"
+ },
+ {
+  "key": "b03.text3",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Link text",
+  "sort": 13,
+  "value": "Lahore Sky Food Court"
+ },
+ {
+  "key": "b03.text4",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 14,
+  "value": "offers high rental income and prime location benefits, attracting a significant flow of customers."
+ },
+ {
+  "key": "b03.text5",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 15,
+  "value": "Guaranteed ROI"
+ },
+ {
+  "key": "b03.text6",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 16,
+  "value": "Easy instalment plans"
+ },
+ {
+  "key": "b03.text7",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 17,
+  "value": "20% Down Payment"
+ },
+ {
+  "key": "b03.text8",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 18,
+  "value": "Passive income"
+ },
+ {
+  "key": "b03.text9",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 19,
+  "value": "Real estate appreciation value over time"
+ },
+ {
+  "key": "b03.text10",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Table cell",
+  "sort": 20,
+  "value": "1000+ car parking"
+ },
+ {
+  "key": "b03.text11",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 21,
+  "value": "Click the button below for a specialized investment analysis. Our experts will guide you through profitable opportunities and maximize your investment!"
+ },
+ {
+  "key": "b03.text12",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 22,
+  "value": "CLICK FOR YOUR FREE INVESTMENT ANALYSIS!"
+ },
+ {
+  "key": "b03.text13",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 23,
+  "value": "Experience the Best Indoor Food Court in Lahore"
+ },
+ {
+  "key": "b03.text14",
+  "type": "text",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph",
+  "sort": 24,
+  "value": "Invest in Lahore Sky Food Court, a prime real estate opportunity in Lahore's rising food scene. As the largest food court in Lahore, it offers a delicious food experience, attracting food lovers from all over the city; by investing in Lahore Food Court, we offer flexible investment options with just a 20% down payment"
+ },
+ {
+  "key": "b03.text15",
+  "type": "rich",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Paragraph (formatted)",
+  "sort": 25,
+  "value": "Whether you’re looking to enjoy a meal with your family or <a href=\"https://ozdevelopers.com/\">invest in a profitable project</a>, Lahore Sky Food Court offers opportunities no one else offers. Don’t miss this chance to be part of Lahore’s final dining destination."
+ },
+ {
+  "key": "b03.img1",
+  "type": "image",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Image",
+  "sort": 26,
+  "value": "{site}/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-02.webp"
+ },
+ {
+  "key": "b03.img1-alt",
+  "type": "attr",
+  "group_label": "Block 3: Why invest in the Lahore Sky food court Lahore",
+  "label": "Image alt text",
+  "sort": 27,
+  "value": "02"
+ },
+ {
+  "key": "b04.text1",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Bold text",
+  "sort": 28,
+  "value": "Why Choose Lahore Sky food court"
+ },
+ {
+  "key": "b04.text2",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Paragraph",
+  "sort": 29,
+  "value": "Lahore Sky is the unique and best investment opportunity because of its excellent location and the opportunities no one offers."
+ },
+ {
+  "key": "b04.text3",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 30,
+  "value": "Prime Investment"
+ },
+ {
+  "key": "b04.text4",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 31,
+  "value": "Direct Factory Outlet"
+ },
+ {
+  "key": "b04.text5",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 32,
+  "value": "IT Park"
+ },
+ {
+  "key": "b04.text6",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 33,
+  "value": "Situated on the main Ferozepur Road in Lahore, opposite Bilqees Sarwar Hospital."
+ },
+ {
+  "key": "b04.text7",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 34,
+  "value": "Lahore Sky's 5 Floor Direct Factory Outlet offers year-round 50% discounts, attracting customers and creating a prime investment opportunity"
+ },
+ {
+  "key": "b04.text8",
+  "type": "text",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Table cell",
+  "sort": 35,
+  "value": "Lahore Sky's IT Park has had no taxes for 10 years, attracting tech companies, encouraging new ideas, and giving high investment profits."
+ },
+ {
+  "key": "b04.img1",
+  "type": "image",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Image",
+  "sort": 36,
+  "value": "{site}/wp-content/uploads/2025/03/Food-Court-at-Lahore-Sky-01.webp"
+ },
+ {
+  "key": "b04.img1-alt",
+  "type": "attr",
+  "group_label": "Block 4: Why Choose Lahore Sky food court",
+  "label": "Image alt text",
+  "sort": 37,
+  "value": "01"
+ },
+ {
+  "key": "b05.text1",
+  "type": "text",
+  "group_label": "Block 5: Why is Lahore Sky's food court the top real estate investment choice?",
+  "label": "Bold text",
+  "sort": 38,
+  "value": "Why is Lahore Sky's food court the top real estate investment choice?"
+ },
+ {
+  "key": "b05.text2",
+  "type": "rich",
+  "group_label": "Block 5: Why is Lahore Sky's food court the top real estate investment choice?",
+  "label": "Paragraph (formatted)",
+  "sort": 39,
+  "value": "Lahore Sky's food court is the <a href=\"https://ozdevelopers.com/ \"> best real estate investment</a> choice due to its prime location,\n\t\t\t\t\t\thigh volume traffic, low operational and\n\t\t\t\t\t\tmaintenance investment model.\n\t\t\t\t\t\t<strong>Low operational Cost:</strong> In a food court, you\n\t\t\t\t\t\tdon’t need a large variety of food items; you\n\t\t\t\t\t\tcan run your business with just 5 to 6 items.\n\t\t\t\t\t\tYou also don’t need a big investment to start.\n\t\t\t\t\t\tYou don’t need extra dining space because\n\t\t\t\t\t\tthe food court management already provides\n\t\t\t\t\t\tseating and other facilities.\n\t\t\t\t\t\t<strong>More visitors boost shop investment at\n\t\t\t\t\t\tLahore Sky:</strong> Lahore Sky Food Court features a\n\t\t\t\t\t\t<a href=\"https://lahoresky.com.pk/\">Direct Factory Outlet</a>, attracting a high\n\t\t\t\t\t\tcustomer flow. An upcoming IT Park with 10\n\t\t\t\t\t\tyears of tax-free benefits, residential units,\n\t\t\t\t\t\tand penthouses will boost traffic.\n\t\t\t\t\t\tAdditionally, parking space for 1,000+ cars\n\t\t\t\t\t\tensures hassle-free parking for visitors. These\n\t\t\t\t\t\tunique facilities, rarely found elsewhere, will\n\t\t\t\t\t\tcreate a strong and consistent customer flow,\n\t\t\t\t\t\tmaking it a prime investment opportunity<br>\n\t\t\t\t\t\t<strong>Secure Growth</strong>\n\t\t\t\t\t\tFranchises and chains have excellent growth potential but are at slight risk when investing in a food court.<br>\n                        <strong>Profit margin </strong>\n\t\t\t\t\t   A steady flow of customers boosts food court business, increasing sales and profit margins.<br>\n\t\t\t\t\t   <strong>If you want to invest in a profitable project, Lahore Sky Food Court offers unique opportunities.</strong>"
+ },
+ {
+  "key": "b05.img1",
+  "type": "image",
+  "group_label": "Block 5: Why is Lahore Sky's food court the top real estate investment choice?",
+  "label": "Image",
+  "sort": 40,
+  "value": "{site}/wp-content/uploads/2025/03/Food-Court-01-change-size.webp"
+ },
+ {
+  "key": "b05.img1-alt",
+  "type": "attr",
+  "group_label": "Block 5: Why is Lahore Sky's food court the top real estate investment choice?",
+  "label": "Image alt text",
+  "sort": 41,
+  "value": "Lahore Sky Overview"
+ },
+ {
+  "key": "b06.text1",
+  "type": "text",
+  "group_label": "Block 6: Food Court Floor Plan",
+  "label": "Heading",
+  "sort": 42,
+  "value": "Food Court Floor Plan"
+ },
+ {
+  "key": "b06.img1",
+  "type": "image",
+  "group_label": "Block 6: Food Court Floor Plan",
+  "label": "Image",
+  "sort": 43,
+  "value": "{site}/wp-content/uploads/2025/03/foodie-funland-kids-entertainment-and-food-court-under-1-roof-scaled.webp"
+ },
+ {
+  "key": "b06.img1-alt",
+  "type": "attr",
+  "group_label": "Block 6: Food Court Floor Plan",
+  "label": "Image alt text",
+  "sort": 44,
+  "value": "LS-SKY-1"
+ },
+ {
+  "key": "b06.img2",
+  "type": "image",
+  "group_label": "Block 6: Food Court Floor Plan",
+  "label": "Image",
+  "sort": 45,
+  "value": "{site}/wp-content/uploads/2025/03/food-court-floor-plan-scaled.webp"
+ },
+ {
+  "key": "b06.img2-alt",
+  "type": "attr",
+  "group_label": "Block 6: Food Court Floor Plan",
+  "label": "Image alt text",
+  "sort": 46,
+  "value": "LS-SKY-1"
+ },
+ {
+  "key": "b07.text1",
+  "type": "rich",
+  "group_label": "Block 7: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
+  "label": "Heading (formatted)",
+  "sort": 47,
+  "value": "AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!"
+ },
+ {
+  "key": "b07.text2",
+  "type": "text",
+  "group_label": "Block 7: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
+  "label": "Button text",
+  "sort": 48,
+  "value": "Book Now"
+ },
+ {
+  "key": "b07.text3",
+  "type": "text",
+  "group_label": "Block 7: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
+  "label": "Text",
+  "sort": 49,
+  "value": "&times;"
+ },
+ {
+  "key": "b07.text4",
+  "type": "text",
+  "group_label": "Block 7: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
+  "label": "Heading",
+  "sort": 50,
+  "value": "Book Now"
+ },
+ {
+  "key": "b08.text1",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Heading",
+  "sort": 51,
+  "value": "LAHORE SKY NEIGHBORHOODS"
+ },
+ {
+  "key": "b08.text2",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Text",
+  "sort": 52,
+  "value": "Central Park Socitey in right side towards Kasur."
+ },
+ {
+  "key": "b08.text3",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Button text",
+  "sort": 53,
+  "value": "LAHORE SKY"
+ },
+ {
+  "key": "b08.text4",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Text",
+  "sort": 54,
+  "value": "Biggest Shopping Mall in Lahore."
+ },
+ {
+  "key": "b08.text5",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Button text",
+  "sort": 55,
+  "value": "GAJJU MATAH RING ROAD"
+ },
+ {
+  "key": "b08.text6",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Text",
+  "sort": 56,
+  "value": "To Onwards Gajju Matah Ring Road"
+ },
+ {
+  "key": "b08.text7",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Button text",
+  "sort": 57,
+  "value": "METRO BUS STATION"
+ },
+ {
+  "key": "b08.text8",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Text",
+  "sort": 58,
+  "value": "Lahore Sky – Seamless City Connectivity at Your\n                         Doorstep! With the Metro Bus Station right in\n                         front of Lahore Sky, Enjoy hassle-free travel,\n\t\t\t\t\t\t seamless access to the city, and a prime location\n\t\t\t\t\t\t that keeps you connected."
+ },
+ {
+  "key": "b08.text9",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Button text",
+  "sort": 59,
+  "value": "MOTORWAY INTERCHAGE"
+ },
+ {
+  "key": "b08.text10",
+  "type": "text",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Text",
+  "sort": 60,
+  "value": "Motorway interchange Towards Kasur."
+ },
+ {
+  "key": "b08.img1",
+  "type": "image",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Image",
+  "sort": 61,
+  "value": "{site}/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp"
+ },
+ {
+  "key": "b08.img1-alt",
+  "type": "attr",
+  "group_label": "Block 8: LAHORE SKY NEIGHBORHOODS",
+  "label": "Image alt text",
+  "sort": 62,
+  "value": "NEIGHBORHOODS"
+ }
+]
