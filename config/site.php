@@ -63,4 +63,9 @@ return [
     'share' => [
         'facebook_app_id' => env('FACEBOOK_SHARE_APP_ID', ''),
     ],
+
+    // Reverse proxies / load balancer / CDN in front of the app, whose X-Forwarded-* headers are believed
+    // (client IP for rate limits and logs, HTTPS detection). Comma-separated IPs or CIDR ranges, or "*" for
+    // "whatever connects to PHP" (only when PHP is reachable through the proxy alone). Empty: trust none.
+    'trusted_proxies' => env('TRUSTED_PROXIES', ''),
 ];

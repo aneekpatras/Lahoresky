@@ -30,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Foundation\Http\Events\RequestHandled::class,
             fn ($event) => $event->request->route()?->flushController());
 
+        \App\Support\TrustedProxies::apply(config('site.trusted_proxies'));
         View::composer(['layouts.app', 'partials.*', 'pages.*'], LayoutComposer::class);
         // the exception handler renders "errors::404"; errors/410 includes "errors.404"
         View::composer(['errors::404', 'errors.404'],\App\View\Composers\NotFoundComposer::class);

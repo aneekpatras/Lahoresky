@@ -25,6 +25,7 @@ Then the data (section 7), the uploads (section 6) and the first admin (section 
 - **App:** `APP_NAME`, `APP_ENV=production`, `APP_KEY`, `APP_DEBUG=false`, `APP_URL` (https, no trailing slash), `ADMIN_PATH` (a hard-to-guess admin path), `LOG_CHANNEL`, `LOG_LEVEL`.
 - **Database:** `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. Only while the final import runs: `LEGACY_DB_HOST`, `LEGACY_DB_PORT`, `LEGACY_DB_DATABASE`, `LEGACY_DB_USERNAME`, `LEGACY_DB_PASSWORD` (a `SELECT`-only user).
 - **Runtime:** `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_ENCRYPT=true`, `SESSION_DOMAIN`, `CACHE_STORE`, `QUEUE_CONNECTION=database` (or `redis` with `REDIS_*`).
+- **Security:** `SESSION_SECURE_COOKIE` (leave unset: Secure in production; never set it empty), `TRUSTED_PROXIES` (empty unless a load balancer/CDN sits in front: its IPs/CIDR, comma-separated; `*` only if PHP is reachable through the proxy alone).
 - **Mail:** `MAIL_MAILER`, `MAIL_SCHEME`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`.
 - **Site contact data:** `SITE_PHONE_PRIMARY`, `SITE_PHONE_SECONDARY`, `SITE_EMAIL`, `SITE_PRIVACY_EMAIL`, `SITE_WHATSAPP`, `FORMS_DEFAULT_DIAL_CODE`.
 - **Tracking:** `GTM_ID`, `GTM_NOSCRIPT_ID`, `GOOGLE_TAG_ID`, `META_PIXEL_ID`, `GOOGLE_ADS_CONVERSION`, `TAWK_PROPERTY_ID`, `FACEBOOK_SHARE_APP_ID`.
@@ -50,10 +51,16 @@ stdout_logfile=/var/www/lahoresky/storage/logs/worker.log
 ## 5. Scheduler and permissions
 - Cron (no scheduled tasks today; kept for future ones such as pruning): `* * * * * www-data cd /var/www/lahoresky && php artisan schedule:run >> /dev/null 2>&1`
 - Writable by the PHP user: `storage/` and `bootstrap/cache/` (`chown -R www-data: storage bootstrap/cache && chmod -R ug+rwX storage bootstrap/cache`), and `public/wp-content/uploads/` (admin uploads go there, as `YYYY/MM/` like WordPress).
-- Nothing else in `public/` needs to be writable. PHP must not execute inside `public/wp-content/uploads/` (deny `*.php` there in the web server config).
+- Nothing else in `public/` needs to be writable.
+
+## 5a. Web server hardening
+- **No PHP in uploads, no folder listings.** Nginx: include `docs/server/nginx-uploads.conf` in the `server` block, above the `\.php$` location. Apache 2.4: the committed `public/.htaccess` (`Options -Indexes`) and `public/wp-content/uploads/.htaccess` (scripts denied) do it; the vhost needs `AllowOverride All` (at least `FileInfo Options AuthConfig`) and `mod_rewrite`.
+- Apache: `public/.htaccess` has no trailing-slash redirect on purpose (the app adds the slash, as WordPress did).
+- Security headers come from the app (`X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, HSTS on HTTPS). No CSP yet (inline and third-party scripts). Do not add the same headers again in the web server.
+- Check after deploy: `curl -I https://<site>/wp-content/uploads/` answers 403/404 (no listing), a `.php` URL under uploads answers 403.
 
 ## 6. Uploads
-`public/wp-content/uploads/` is not in git. First copy it from the WordPress backup (same paths), then before cut-over copy only new files from live: `rsync -a --ignore-existing <live>/wp-content/uploads/ public/wp-content/uploads/`. Check that every media file exists: the admin's Media list shows a missing preview otherwise. Back up this folder with the database.
+`public/wp-content/uploads/` is not in git (except its `.htaccess` files and Elementor CSS). First copy it from the WordPress backup (same paths), then before cut-over copy only new files from live: `rsync -a --ignore-existing --exclude='.htaccess' --exclude='*.php' <live>/wp-content/uploads/ public/wp-content/uploads/` (use the same excludes for the first copy: WordPress's old `.htaccess` files must not replace the committed ones). Check that every media file exists: the admin's Media list shows a missing preview otherwise. Back up this folder with the database.
 
 ## 7. Data go-live plan (details: `docs/DATA_MIGRATION.md` section 6)
 1. Content freeze on live WordPress; export the database and `wp-content/uploads`.

@@ -12,8 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // order: old WordPress URLs first (one 301 even without the slash), then the trailing-slash 301
-        $middleware->prepend([\App\Http\Middleware\LegacyRedirects::class, \App\Http\Middleware\AddTrailingSlash::class]);
+        // order: security headers outermost (so redirects get them too), then old WordPress URLs (one 301 even
+        // without the slash), then the trailing-slash 301
+        $middleware->prepend([\App\Http\Middleware\SecurityHeaders::class, \App\Http\Middleware\LegacyRedirects::class, \App\Http\Middleware\AddTrailingSlash::class]);
         // The comment form is plain HTML from WordPress (no token field; adding one would change every page's HTML).
         // CommentController checks the Origin/Referer host instead. The lead forms send the XSRF-TOKEN cookie as a header.
         $middleware->validateCsrfTokens(except: ['wp-comments-post.php']);

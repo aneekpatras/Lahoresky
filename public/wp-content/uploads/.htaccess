@@ -1,0 +1,6 @@
+# Uploads (Apache 2.4): nothing in here runs as a script, and folders are never listed.
+# Needs "AllowOverride Options AuthConfig" (or All) for this folder. Nginx: docs/server/nginx-uploads.conf
+Options -Indexes -ExecCGI
+<FilesMatch "\.(?i:php\d*|phtml|phar|pht|phps|cgi|pl|py|sh|exe|asp|aspx|jsp|shtml|suspected)$">
+    Require all denied
+</FilesMatch>
