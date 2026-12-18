@@ -8,7 +8,7 @@ See `PLAN.md` for the full plan.
   1. The editable page sections plan (7.3) is **approved**.
   2. thank-you, contact-us, our-location, the blogs header and the property header **stay hard-coded**.
   3. Order: **first the remaining admin resources** (list below), **then the page sections**.
-- **Data risks before go-live** (details in `docs/DATA_MIGRATION.md` section 6):
+- **Data risks before go-live** (details in `docs/DATA_MIGRATION.md` section 6) — **all three handled in 7.4b** (ID range 100000, `--only-new`, `clean_dump.py`):
   1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
@@ -710,6 +710,14 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 - Only `label` and `group_label` change (seed files + migration `relabel_page_sections` via `PageSectionSeeds::syncLabels()`). Checked: all 1,001 rows keep key, type, value and order; sweep 0 differences.
 - Tests: the shared page section checks now also compare the labels with the seed files and refuse generic names (`PageSectionsBatch1SharedTest` runs them for batch 1).
 - **End of group:** full suite **117 tests, 9,050 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+
+### 7.4b Polish 2: go-live data risks ✅
+- **(a) ID range:** `WpIds` gives admin-created items IDs from **100000** (post and term spaces). Today's highest WordPress ID is far below; live WordPress cannot reach it before cut-over.
+- **(b) `php artisan legacy:import --only-new`:** inserts only rows whose `wp_id` / option key / SEO path is missing; never updates or deletes. Links only for the posts/properties it adds; existing categories keep their parent; a slug already used here is skipped with a warning. Users, page sections, comments and leads are never touched (as before).
+- **(c) `tools/data/clean_dump.py`:** streams the full dump, keeps the 7 tables, filters `wp_options` with the allow-list of the 132 kept names, blanks email addresses in kept values, writes the fixed header/footer. **Rebuilds today's `clean.sql` byte for byte** (SHA-256 identical). Found while rebuilding: the other 6 tables were copied unchanged; 2 kept options had an email value blanked.
+- Risks 1–3 in "Resume here" are now covered; `docs/DATA_MIGRATION.md` section 6 updated.
+- **Tests:** `GoLiveDataTest` (2): IDs start at 100000 in both spaces; `--only-new` against a small fake WordPress (MariaDB TEMPORARY tables on the test connection) adds the new post with its category link and SEO row, skips a slug clash, re-adds a missing whitelisted option, and leaves every existing post, admin edit, link, option, page, media, menu, slider, page section and user exactly as it was.
+- **End of group:** full suite **119 tests, 9,078 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.

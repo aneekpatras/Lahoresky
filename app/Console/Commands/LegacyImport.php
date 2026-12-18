@@ -28,9 +28,9 @@ use Illuminate\Support\Facades\DB;
  */
 class LegacyImport extends Command
 {
-    protected $signature = 'legacy:import';
+    protected $signature = 'legacy:import {--only-new : Only add WordPress rows that are not here yet; never update or delete anything}';
 
-    protected $description = 'Import the WordPress content from the legacy connection (idempotent)';
+    protected $description = 'Import the WordPress content from the legacy connection (idempotent; --only-new keeps every existing row and admin edit)';
 
     /** wp_options the site reads. Everything else (plugin settings, keys, webhooks, admin email) is left behind. */
     private const OPTIONS = ['blogname', 'blogdescription', 'date_format', 'time_format', 'page_on_front', 'page_for_posts',
@@ -51,9 +51,16 @@ class LegacyImport extends Command
 
     private array $counts = [];
 
+    /** --only-new: insert missing rows only (by wp_id / option key / SEO path). Existing rows, links and edits stay. */
+    private bool $onlyNew = false;
+
+    /** @var array<string, list<int>> label => wp_ids inserted in this run (--only-new) */
+    private array $created = [];
+
     public function handle(): int
     {
         $this->wp = DB::connection('legacy');
+        $this->onlyNew = (bool) $this->option('only-new');
         $this->loadMeta();
 
         DB::transaction(function () {
@@ -72,7 +79,7 @@ class LegacyImport extends Command
         foreach ($this->counts as $what => $n) {
             $this->line(str_pad($what, 22).$n);
         }
-        $this->info('Import finished.');
+        $this->info($this->onlyNew ? 'Import finished (only new rows added; nothing updated or deleted).' : 'Import finished.');
 
         return self::SUCCESS;
     }
@@ -127,6 +134,9 @@ class LegacyImport extends Command
     /** Upsert on wp_id, then delete rows whose wp_id is gone from WordPress. */
     private function sync(string $model, string $label, iterable $rows): Collection
     {
+        if ($this->onlyNew) {
+            return $this->addMissing($model, $label, $rows);
+        }
         $seen = [];
         foreach ($rows as $attrs) {
             $wpId = $attrs['wp_id'];
@@ -135,6 +145,30 @@ class LegacyImport extends Command
         }
         $model::whereNotIn('wp_id', $seen ?: [0])->delete();
         $this->counts[$label] = count($seen);
+
+        return $model::whereIn('wp_id', $seen ?: [0])->pluck('id', 'wp_id');
+    }
+
+    /** --only-new: create rows whose wp_id is not here yet; a row whose slug is already taken is skipped and reported. */
+    private function addMissing(string $model, string $label, iterable $rows): Collection
+    {
+        $existing = $model::pluck('wp_id')->flip();
+        $seen = $new = [];
+        foreach ($rows as $attrs) {
+            $seen[] = $attrs['wp_id'];
+            if ($existing->has($attrs['wp_id'])) {
+                continue;
+            }
+            if (isset($attrs['slug']) && in_array($model, [Page::class, Post::class, Property::class, Category::class, Tag::class, Menu::class], true)
+                && $model::where('slug', $attrs['slug'])->exists()) {
+                $this->warn("skipped $label {$attrs['wp_id']}: the slug \"{$attrs['slug']}\" is already used here");
+                continue;
+            }
+            $model::create($attrs);
+            $new[] = $attrs['wp_id'];
+        }
+        $this->created[$label] = $new;
+        $this->counts[$label.' added'] = count($new);
 
         return $model::whereIn('wp_id', $seen ?: [0])->pluck('id', 'wp_id');
     }
@@ -170,6 +204,19 @@ class LegacyImport extends Command
     private function importOptions(): void
     {
         $rows = $this->wp->table('options')->whereIn('option_name', self::OPTIONS)->pluck('option_value', 'option_name');
+        if ($this->onlyNew) {
+            $have = Option::pluck('key')->flip();
+            $added = 0;
+            foreach ($rows as $key => $value) {
+                if (! $have->has($key)) {
+                    Option::create(['key' => $key, 'value' => $this->guard($this->unserialize($value), "option $key")]);
+                    $added++;
+                }
+            }
+            $this->counts['options added'] = $added;
+
+            return;
+        }
         foreach ($rows as $key => $value) {
             Option::updateOrCreate(['key' => $key], ['value' => $this->guard($this->unserialize($value), "option $key")]);
         }
@@ -220,6 +267,9 @@ class LegacyImport extends Command
             ]));
             if ($taxonomy === 'category') {
                 foreach ($terms as $t) {
+                    if ($this->onlyNew && ! in_array((int) $t->term_id, $this->created['categories'] ?? [], true)) {
+                        continue; // existing categories keep their parent (admin edits)
+                    }
                     Category::where('wp_id', $t->term_id)->update(['parent_id' => $t->parent ? ($ids[$t->parent] ?? null) : null]);
                 }
             }
@@ -281,8 +331,14 @@ class LegacyImport extends Command
     {
         $owners = ['post' => Post::pluck('id', 'wp_id'), 'property' => Property::pluck('id', 'wp_id')];
         $terms = ['category' => Category::pluck('id', 'wp_id'), 'post_tag' => Tag::pluck('id', 'wp_id')];
-        DB::table('categorizables')->delete();
-        DB::table('taggables')->delete();
+        if ($this->onlyNew) {
+            // links only for the posts/properties added in this run; existing links (and admin changes) stay
+            $owners = ['post' => $owners['post']->only($this->created['posts'] ?? []),
+                'property' => $owners['property']->only($this->created['properties'] ?? [])];
+        } else {
+            DB::table('categorizables')->delete();
+            DB::table('taggables')->delete();
+        }
         $rels = $this->wp->table('term_relationships as r')->join('term_taxonomy as tt', 'tt.term_taxonomy_id', '=', 'r.term_taxonomy_id')
             ->join('posts as p', 'p.ID', '=', 'r.object_id')->whereIn('tt.taxonomy', ['category', 'post_tag'])
             ->whereIn('p.post_type', ['post', 'property'])->get(['r.object_id', 'p.post_type', 'tt.taxonomy', 'tt.term_id']);
@@ -387,6 +443,16 @@ class LegacyImport extends Command
                 }
                 $rows[$path] ??= ['seoable_type' => $type, 'seoable_id' => $m->id, 'aioseo' => $aioseo ?: null];
             }
+        }
+        if ($this->onlyNew) {
+            $have = Seo::pluck('path')->flip();
+            $rows = array_filter($rows, fn ($path) => ! $have->has($path), ARRAY_FILTER_USE_KEY);
+            foreach ($rows as $path => $attrs) {
+                Seo::create(['path' => $path] + $attrs);
+            }
+            $this->counts['seo added'] = count($rows);
+
+            return;
         }
         foreach ($rows as $path => $attrs) {
             Seo::updateOrCreate(['path' => $path], $attrs);

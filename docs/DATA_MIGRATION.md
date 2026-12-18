@@ -104,7 +104,7 @@ It also **deletes** rows whose `wp_id` is not in WordPress, which includes anyth
    - filter `wp_options`;
    - drop the trigger and the log tables.
 
-   That filtering was done by hand in Step 1. Before the freeze, write it as a script (e.g. `tools/data/clean_dump.py`) and check that it reproduces today's `clean.sql` from today's dump.
+   Script: `python -I tools/data/clean_dump.py database.sql clean.sql` (rules in its header; option names are an allow-list, email addresses in kept values are blanked). Proven: it rebuilds today's `clean.sql` from today's dump **byte for byte** (SHA-256 `e998266d…a29`).
 4. Drop and recreate `lahoresky_legacy`, then load the new `clean.sql`.
 5. Run `php artisan legacy:import`. Then run the tests and the HTML sweep against a fresh live capture.
 6. **Uploads:** copy new files only (`rsync -a --ignore-existing` or equivalent) from live `wp-content/uploads/` to `public/wp-content/uploads/`. Check that every `media.file` and its sizes exist on disk.
@@ -112,10 +112,11 @@ It also **deletes** rows whose `wp_id` is not in WordPress, which includes anyth
 8. **Leads:** nothing to import; live leads keep going to email and the CRM until DNS switches.
 9. Switch DNS, then start editing in the new admin. Drop `lahoresky_legacy` (section 5).
 
-**If admin edits must happen before cut-over:** add an `--only-new` mode to `legacy:import` (to be built):
-- it inserts only WordPress rows whose `wp_id` is not yet in Laravel, or whose `post_modified` is after the freeze date;
-- it never updates or deletes an existing row;
-- it never touches options, menus or pivots of existing items;
-- it lists conflicts (changed on both sides) for a manual decision.
+**If admin edits must happen before cut-over:** use `php artisan legacy:import --only-new` (built, tested):
+- it inserts only WordPress rows whose `wp_id` (option key, SEO path) is not yet in Laravel;
+- it never updates or deletes an existing row, so admin edits, admin-created items, users and page sections stay;
+- category/tag links are added only for the posts and properties it adds; existing categories keep their parent;
+- a new WordPress row whose slug is already used here is skipped and reported (decide by hand).
+- Not covered: posts changed on live after the backup (they keep the Laravel version). Re-type those changes in the admin, or run a plain import before editing starts.
 
-It also needs an **ID range for the new admin**: new Laravel items take max `wp_id` + 1, which can collide with IDs that live WordPress hands out after the backup. Before admin creation starts, set a high start (for example 100000) in `App\Support\Site\WpIds`.
+**ID range:** items created in the new admin get WordPress-style IDs from **100000** (`WpIds::ADMIN_START`), far above the IDs live WordPress hands out (a few thousand), so a later `--only-new` cannot collide.
