@@ -2,6 +2,32 @@
 
 See `PLAN.md` for the full plan.
 
+## ▶ Resume here (after Step 7 part 1, commit e47d0a0, and docs/DATA_MIGRATION.md, commit a2b5551)
+- Step 7 part 1 is approved and committed: Filament admin, security, posts, properties, cache refresh.
+- **Owner decisions (2026-12-16):**
+  1. The editable page sections plan (7.3) is **approved**.
+  2. thank-you, contact-us, our-location, the blogs header and the property header **stay hard-coded**.
+  3. Order: **first the remaining admin resources** (list below), **then the page sections**.
+- **Data risks before go-live** (details in `docs/DATA_MIGRATION.md` section 6):
+  1. **A re-import overwrites admin content.** `legacy:import` updates every row by `wp_id`, rebuilds the category/tag links, rewrites options, menus, sliders and testimonials, and deletes rows not in WordPress (including anything created in the new admin). Plan: content freeze, then one final import before cut-over. If admin edits must happen earlier, build an `--only-new` mode first.
+  2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
+  3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
+- Next resources, in order. After each one: tests, sweep compare (0 new differences), PROGRESS.md update.
+  1. Sliders (home/construction, desktop + mobile image, link)
+  2. Testimonials
+  3. Categories (parent, slug, description; counts stay computed)
+  4. Menus and menu items (order, parent, custom/page/category links)
+  5. Media library (uploads to `/wp-content/uploads/YYYY/MM/` with WordPress size names)
+  6. Comments moderation (approve/spam/delete; show approved comments on posts) + comment-save test
+  7. Leads (read-only list, filters, CSV export)
+  8. Site settings (whitelisted options only)
+- How to verify:
+  - build the baseline from the last approved commit in a separate `git worktree` with its own `composer install`;
+  - run `python -I tools/snapshot/sweep.py baseline|compare <base>`;
+  - start servers with `PHP_CLI_SERVER_WORKERS=4 QUEUE_CONNECTION=null`;
+  - remove the worktree afterwards (it holds a copy of `.env`).
+- Owner actions still open: `SITE_PRIVACY_EMAIL` and `ADMIN_PATH` in `.env`, then `php artisan admin:create`.
+
 ## Steps 1–2 ✅
 - `lahoresky-rea/src/clean.sql`: 7 WordPress tables only; `wp_options_log`, triggers, secrets, contact data and webhooks excluded.
 - `PLAN.md`: schema, routes, controllers, Blade structure.
