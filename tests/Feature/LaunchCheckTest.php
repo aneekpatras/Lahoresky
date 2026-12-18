@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use App\Support\Env\EnvFile;
+use App\Support\Env\LoadEnvironmentVariables;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use PragmaRX\Google2FA\Google2FA;
@@ -148,6 +149,60 @@ class LaunchCheckTest extends TestCase
 
         file_put_contents($file, "APP_NAME=\"Fine\"\nBROKEN_KEY=\"\"null value-secret-0123\nGOOD_KEY=ok\n");
         $this->assertSame('line 2: BROKEN_KEY', EnvFile::problem($file));
+    }
+
+    /** The .env tolerance is for `php artisan launch:check` only; everything else stays strict. */
+    public function test_env_tolerance_is_limited_to_artisan_launch_check(): void
+    {
+        $this->assertTrue(LoadEnvironmentVariables::tolerant('cli', ['artisan', 'launch:check']));
+        $this->assertTrue(LoadEnvironmentVariables::tolerant('cli', ['/srv/app/artisan', 'launch:check', '-v']));
+
+        foreach ([
+            ['cli-server', ['artisan', 'launch:check']],   // `artisan serve` / php -S
+            ['fpm-fcgi', ['artisan', 'launch:check']],
+            ['apache2handler', []],
+            ['cli', ['artisan', 'about']],
+            ['cli', ['artisan', 'queue:work']],
+            ['cli', ['artisan', 'migrate', 'launch:check']],
+            ['cli', ['artisan', '--env=x', 'launch:check']],  // options first: strict (the safe side)
+            ['cli', ['artisan', 'launch:check:other']],
+            ['cli', ['other-script.php', 'launch:check']],
+            ['cli', ['vendor/bin/phpunit', 'launch:check']],
+            ['cli', []],
+        ] as [$sapi, $argv]) {
+            $this->assertFalse(LoadEnvironmentVariables::tolerant($sapi, $argv), $sapi.' '.implode(' ', $argv));
+        }
+    }
+
+    /** A real web request (php -S, through public/index.php) with an unparseable env file still stops loudly. */
+    public function test_a_web_request_with_an_unparseable_env_still_fails(): void
+    {
+        $env = base_path('.env.launchtest');
+        file_put_contents($env, "APP_NAME=\"Fine\"\nBROKEN_KEY=\"\"null value-secret-0123\n");
+        $sock = stream_socket_server('tcp://127.0.0.1:0');
+        $port = (int) substr(strrchr(stream_socket_get_name($sock, false), ':'), 1);
+        fclose($sock);
+        $server = new \Symfony\Component\Process\Process([PHP_BINARY, '-S', "127.0.0.1:$port", base_path('public/index.php')],
+            public_path(), ['APP_ENV' => 'launchtest', 'DB_HOST' => '127.0.0.1', 'DB_PORT' => '1'], null, 60);
+        try {
+            $server->start();
+            $body = false;
+            for ($i = 0; $i < 50 && $body === false; $i++) {
+                usleep(100_000);
+                $body = @file_get_contents("http://127.0.0.1:$port/", false, stream_context_create(['http' => ['ignore_errors' => true, 'timeout' => 30]]));
+            }
+            $this->assertNotFalse($body, 'server answered');
+            $status = (int) explode(' ', $http_response_header[0] ?? 'HTTP/1.1 0')[1];
+            usleep(200_000);
+            $log = $server->getOutput().$server->getErrorOutput().$body;
+
+            $this->assertStringContainsString('The environment file is invalid', $log, 'Laravel\'s own error, not tolerated');
+            $this->assertStringNotContainsString('<html', strtolower($body), 'no page rendered');
+            $this->assertNotSame(302, $status);
+        } finally {
+            $server->stop(1);
+            @unlink($env);
+        }
     }
 
     /** A real `php artisan` process with an unparseable env file: launch:check reports it, other commands still stop. */

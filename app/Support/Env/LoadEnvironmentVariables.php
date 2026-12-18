@@ -12,13 +12,18 @@ use Illuminate\Foundation\Bootstrap\LoadEnvironmentVariables as Base;
  */
 class LoadEnvironmentVariables extends Base
 {
-    public static ?array $argv = null; // tests only; otherwise $_SERVER['argv']
-
-    public static function tolerant(): bool
+    /**
+     * Only `php artisan launch:check` (command name first, as artisan's own first argument). Web requests (any non-CLI
+     * SAPI, including `artisan serve`'s cli-server), queue workers, every other command and any other PHP script stay strict.
+     */
+    public static function tolerant(?string $sapi = null, ?array $argv = null): bool
     {
-        $argv = self::$argv ?? ($_SERVER['argv'] ?? []);
+        $sapi ??= PHP_SAPI;
+        $argv ??= $_SERVER['argv'] ?? [];
 
-        return PHP_SAPI === 'cli' && ($argv[1] ?? null) === 'launch:check';
+        return $sapi === 'cli'
+            && basename((string) ($argv[0] ?? '')) === 'artisan'
+            && ($argv[1] ?? null) === 'launch:check';
     }
 
     protected function writeErrorAndDie(InvalidFileException $e)
