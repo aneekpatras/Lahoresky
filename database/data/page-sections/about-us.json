@@ -2,7 +2,7 @@
  {
   "key": "b02.text1",
   "type": "text",
-  "group_label": "Block 2: ABOUT OZ DEVELOPERS (PVT) LTD.",
+  "group_label": "1. Hero: About OZ Developers (pvt) Ltd.",
   "label": "Heading",
   "sort": 1,
   "value": "ABOUT OZ DEVELOPERS (PVT) LTD."
@@ -10,47 +10,47 @@
  {
   "key": "b02.text2",
   "type": "text",
-  "group_label": "Block 2: ABOUT OZ DEVELOPERS (PVT) LTD.",
-  "label": "Paragraph",
+  "group_label": "1. Hero: About OZ Developers (pvt) Ltd.",
+  "label": "Paragraph 1",
   "sort": 2,
   "value": "Devoted to development is the core slogan of OZ Developers (Pvt) Ltd. Chronological emergence started in Pakistan’s real estate industry with escalating opportunities for the best investment plans and solutions to experience remunerative acquisitions. Under the leadership of Hamza Majeed, Chairman of OZ Developers (Pvt) Ltd., becoming a hallmark venture by qualifying the established standards in the real estate zone. We assist through the profound ideas proficient of carrying the project towards the magnificent architecture. OZ Developers (Pvt) Ltd. is set for service contributions to local and overseas clients with reliable strategies. Our dedicated team assembled with highly professional skills remains on board for the best outcomes to come. We believe in innovation interference for ideological developments in the arcade of real estate. Rendering quality service to raise the lucrative receiving for the client will continue to the edge of excellence."
  },
  {
   "key": "b02.img1",
   "type": "image",
-  "group_label": "Block 2: ABOUT OZ DEVELOPERS (PVT) LTD.",
-  "label": "Image",
+  "group_label": "1. Hero: About OZ Developers (pvt) Ltd.",
+  "label": "Image 1",
   "sort": 3,
   "value": "{site}/wp-content/themes/generatepress_child/assets/images/about-us.webp"
  },
  {
   "key": "b02.img1-alt",
   "type": "attr",
-  "group_label": "Block 2: ABOUT OZ DEVELOPERS (PVT) LTD.",
-  "label": "Image alt text",
+  "group_label": "1. Hero: About OZ Developers (pvt) Ltd.",
+  "label": "Image 1 – alt text",
   "sort": 4,
   "value": "ABOUT OZ DEVELOPERS (PVT) LTD."
  },
  {
   "key": "b03.img1",
   "type": "image",
-  "group_label": "Block 3: CHAIRMAN MESSAGE",
-  "label": "Image",
+  "group_label": "2. Chairman Message",
+  "label": "Image 1",
   "sort": 5,
   "value": "{site}/wp-content/themes/generatepress_child/assets/images/About-Us-Chair-Man-Message-1.webp"
  },
  {
   "key": "b03.img1-alt",
   "type": "attr",
-  "group_label": "Block 3: CHAIRMAN MESSAGE",
-  "label": "Image alt text",
+  "group_label": "2. Chairman Message",
+  "label": "Image 1 – alt text",
   "sort": 6,
   "value": "CHAIRMAN MESSAGE"
  },
  {
   "key": "b03.text1",
   "type": "text",
-  "group_label": "Block 3: CHAIRMAN MESSAGE",
+  "group_label": "2. Chairman Message",
   "label": "Heading",
   "sort": 7,
   "value": "CHAIRMAN MESSAGE"
@@ -58,31 +58,31 @@
  {
   "key": "b03.text2",
   "type": "rich",
-  "group_label": "Block 3: CHAIRMAN MESSAGE",
-  "label": "Paragraph (formatted)",
+  "group_label": "2. Chairman Message",
+  "label": "Paragraph 1",
   "sort": 8,
   "value": "Past attached with a prestigious down-to-work background with multifarious businesses. I came up with the vision to nurture the modern-day <strong>real estate business model</strong> in our developing society. After setting this goal, there was zero tolerance and commitment to plan and lead generating executions for company credibility and customer satisfaction. Our aim is above the barriers and share livelihood opportunities among plenty of families. Thriving struggle with exceptional interpersonal skills and knowledge relevancy of our team is built to build the customer alliance with us. Commercial groups of the country are mostly in the development wave of OZ Developers. We prefer to serve every client with the pure dedication of a paramount strategic map. The company’s surveillance is moving to rectify real estate issues all around Pakistan. Great projects are ahead as a challenge and will prove a gateway towards the prevailing real estate business minds."
  },
  {
   "key": "b04.img1",
   "type": "image",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
-  "label": "Image",
+  "group_label": "3. Strategy, Mission, Vision",
+  "label": "Image 1",
   "sort": 9,
   "value": "{site}/wp-content/themes/generatepress_child/assets/images/about-us-1.webp"
  },
  {
   "key": "b04.img1-alt",
   "type": "attr",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
-  "label": "Image alt text",
+  "group_label": "3. Strategy, Mission, Vision",
+  "label": "Image 1 – alt text",
   "sort": 10,
   "value": "STRATEGY MISSION VISION"
  },
  {
   "key": "b04.text1",
   "type": "text",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
+  "group_label": "3. Strategy, Mission, Vision",
   "label": "Heading",
   "sort": 11,
   "value": "STRATEGY, MISSION, VISION"
@@ -90,31 +90,31 @@
  {
   "key": "b04.text2",
   "type": "text",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
-  "label": "List item",
+  "group_label": "3. Strategy, Mission, Vision",
+  "label": "List: point 1",
   "sort": 12,
   "value": "Driving with the vision of paramount real estate prospects into/towards the phenomenal projects"
  },
  {
   "key": "b04.text3",
   "type": "text",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
-  "label": "List item",
+  "group_label": "3. Strategy, Mission, Vision",
+  "label": "List: point 2",
   "sort": 13,
   "value": "Trust in tireless commitment and dedicated exertion for the customers’ mandate to render lucrative real estate services"
  },
  {
   "key": "b04.text4",
   "type": "rich",
-  "group_label": "Block 4: STRATEGY, MISSION, VISION",
-  "label": "List item (formatted)",
+  "group_label": "3. Strategy, Mission, Vision",
+  "label": "List: point 3",
   "sort": 14,
   "value": "Exploring the sets of strategies to pave the prime <strong>real estate models</strong> into the vital ventures"
  },
  {
   "key": "b05.text1",
   "type": "text",
-  "group_label": "Block 5: TESTIMONIALS",
+  "group_label": "4. Testimonials",
   "label": "Heading",
   "sort": 15,
   "value": "TESTIMONIALS"

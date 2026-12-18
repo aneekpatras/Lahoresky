@@ -37,4 +37,19 @@ class PageSectionSeeds
 
         return $n;
     }
+
+    /** Copies the admin labels (block and field names) from the seed files; values and keys are never touched. */
+    public static function syncLabels(array $slugs): int
+    {
+        $n = 0;
+        foreach ($slugs as $slug) {
+            foreach (self::rows($slug) as $row) {
+                $n += DB::table('page_sections')->where('page_slug', $slug)->where('key', $row['key'])
+                    ->where(fn ($q) => $q->where('label', '!=', $row['label'])->orWhere('group_label', '!=', $row['group_label']))
+                    ->update(['label' => $row['label'], 'group_label' => $row['group_label']]);
+            }
+        }
+
+        return $n;
+    }
 }

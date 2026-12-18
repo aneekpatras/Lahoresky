@@ -2,31 +2,31 @@
  {
   "key": "b01.img1",
   "type": "image",
-  "group_label": "Block 1",
-  "label": "Image (small screens)",
+  "group_label": "1. Banner",
+  "label": "Banner image (small screens)",
   "sort": 1,
   "value": "{site}/wp-content/uploads/2025/03/LS-DFO-mall-1.webp"
  },
  {
   "key": "b01.img2",
   "type": "image",
-  "group_label": "Block 1",
-  "label": "Image",
+  "group_label": "1. Banner",
+  "label": "Banner image",
   "sort": 2,
   "value": "{site}/wp-content/uploads/2025/03/LS-DFO-mall-1.webp"
  },
  {
   "key": "b01.img2-alt",
   "type": "attr",
-  "group_label": "Block 1",
-  "label": "Image alt text",
+  "group_label": "1. Banner",
+  "label": "Banner image – alt text",
   "sort": 3,
   "value": "food court banner"
  },
  {
   "key": "b02.text1",
   "type": "text",
-  "group_label": "Block 2: Lahore’s Iconic DFO Mall: Where Quality Meets Savings",
+  "group_label": "2. Lahore’s Iconic DFO Mall: Where Quality Meets…",
   "label": "Heading",
   "sort": 4,
   "value": "Lahore’s Iconic DFO Mall: Where Quality Meets Savings"
@@ -34,39 +34,39 @@
  {
   "key": "b02.text2",
   "type": "text",
-  "group_label": "Block 2: Lahore’s Iconic DFO Mall: Where Quality Meets Savings",
-  "label": "Paragraph",
+  "group_label": "2. Lahore’s Iconic DFO Mall: Where Quality Meets…",
+  "label": "Paragraph 1",
   "sort": 5,
   "value": "Modern customers are more knowledgeable and need quality items for their money. Today’s customers buy genuine products from well-known manufacturers at discounted prices. With easy understanding, consumers now need products at decreased cost; they expect lower prices and seek retail options that offer them exactly that."
  },
  {
   "key": "b02.text3",
   "type": "text",
-  "group_label": "Block 2: Lahore’s Iconic DFO Mall: Where Quality Meets Savings",
-  "label": "Paragraph",
+  "group_label": "2. Lahore’s Iconic DFO Mall: Where Quality Meets…",
+  "label": "Paragraph 2",
   "sort": 6,
   "value": "Understanding this demand, OZ Developers, known for their commitment and innovation, has delivered an exciting new retail idea:"
  },
  {
   "key": "b02.text4",
   "type": "rich",
-  "group_label": "Block 2: Lahore’s Iconic DFO Mall: Where Quality Meets Savings",
-  "label": "Paragraph (formatted)",
+  "group_label": "2. Lahore’s Iconic DFO Mall: Where Quality Meets…",
+  "label": "Paragraph 3",
   "sort": 7,
   "value": "The <a href=\"https://lahoresky.com.pk/\">DFO (Direct Factory Outlet)</a> at Lahore Sky Project, this unique destination offers to revolutionize the retail landscape by allowing consumers to buy directly from factory outlets where they can get 50% OFF all year and stay away from producers immediately, cutting out the intermediary and providing excellent reductions on superb products."
  },
  {
   "key": "b02.text5",
   "type": "text",
-  "group_label": "Block 2: Lahore’s Iconic DFO Mall: Where Quality Meets Savings",
-  "label": "Paragraph",
+  "group_label": "2. Lahore’s Iconic DFO Mall: Where Quality Meets…",
+  "label": "Paragraph 4",
   "sort": 8,
   "value": "The OZ Developers bring collective comfort, variety, savings, and buying experience. Lahore welcomes a new DFO destination. Get ready to experience shopping like never before."
  },
  {
   "key": "b03.text1",
   "type": "text",
-  "group_label": "Block 3: Why invest in DFO Mall?",
+  "group_label": "3. Why invest in DFO Mall?",
   "label": "Heading",
   "sort": 9,
   "value": "Why invest in DFO Mall?"
@@ -74,87 +74,87 @@
  {
   "key": "b03.text2",
   "type": "rich",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Paragraph 1",
   "sort": 10,
   "value": "<strong>High ROI potential:</strong> Factory outlets attract a stable\nstream of customers looking for premium\nproducts at discounted rates."
  },
  {
   "key": "b03.text3",
   "type": "rich",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Paragraph 2",
   "sort": 11,
   "value": "<strong>Opportunities for marketing and branding:</strong>\nCampaign, digital marketing and customer gain\nvisibility through engagement activities."
  },
  {
   "key": "b03.text4",
   "type": "rich",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Paragraph 3",
   "sort": 12,
   "value": "<strong>Secure investment:</strong> Backed by OZ developers,\nensuring high ROI and long-lasting success."
  },
  {
   "key": "b03.text5",
   "type": "rich",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Paragraph 4",
   "sort": 13,
   "value": "<strong>Scalable Investment:</strong> With 5 floorings of retail\narea, the DFO Mall gives flexibility for growth and\ndiversification, providing future increase."
  },
  {
   "key": "b03.text6",
   "type": "rich",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Paragraph 5",
   "sort": 14,
   "value": "<strong>Strong Consumer Trust:</strong> By offering genuine\nproducts directly from manufacturers, the DFO\nMall builds trust and reliability between\ncustomers; it will ensure repeat business."
  },
  {
   "key": "b03.img1",
   "type": "image",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Image",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Image 1",
   "sort": 15,
   "value": "{site}/wp-content/uploads/2025/03/LS-DFO-image-02.webp"
  },
  {
   "key": "b03.img1-alt",
   "type": "attr",
-  "group_label": "Block 3: Why invest in DFO Mall?",
-  "label": "Image alt text",
+  "group_label": "3. Why invest in DFO Mall?",
+  "label": "Image 1 – alt text",
   "sort": 16,
   "value": "Lahore Sky Overview"
  },
  {
   "key": "b04.text1",
   "type": "text",
-  "group_label": "Block 4: Need help? Call!",
-  "label": "Link text",
+  "group_label": "4. Need help? Call!",
+  "label": "Link 1 text",
   "sort": 17,
   "value": "Need help? Call!"
  },
  {
   "key": "b05.img1",
   "type": "image",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "Image",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "Image 1",
   "sort": 18,
   "value": "{site}/wp-content/uploads/2025/03/LS-DFO-image-01-.webp"
  },
  {
   "key": "b05.img1-alt",
   "type": "attr",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "Image alt text",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "Image 1 – alt text",
   "sort": 19,
   "value": "Why Choose US"
  },
  {
   "key": "b05.text1",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
+  "group_label": "5. Why invest in DFO Mall?",
   "label": "Heading",
   "sort": 20,
   "value": "Why invest in DFO Mall?"
@@ -162,103 +162,103 @@
  {
   "key": "b05.text2",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 1",
   "sort": 21,
   "value": "Unbeatable Discounts"
  },
  {
   "key": "b05.text3",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 2",
   "sort": 22,
   "value": "Customers can save 50% off every day of the year in (DFO)"
  },
  {
   "key": "b05.text4",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 3",
   "sort": 23,
   "value": "Wide Selection of High-Quality Products"
  },
  {
   "key": "b05.text5",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 4",
   "sort": 24,
   "value": "All products sold are sourced from Brands"
  },
  {
   "key": "b05.text6",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 5",
   "sort": 25,
   "value": "The Lahore sky is situated on 20 kanals. It features the largest DFO with five \nFloors and offers easy access to a premium shopping experience."
  },
  {
   "key": "b05.text7",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 6",
   "sort": 26,
   "value": "Dedicated 3 basement car parking can accommodate 1000+ Vehicles"
  },
  {
   "key": "b05.text8",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "List item",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "List: point 7",
   "sort": 27,
   "value": "Lahore Sky's food court offers a different selection of delicious cuisines with a fabulous rooftop view."
  },
  {
   "key": "b05.text9",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "Button text",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "Button 1 text",
   "sort": 28,
   "value": "PAYMENT PLAN"
  },
  {
   "key": "b05.text10",
   "type": "text",
-  "group_label": "Block 5: Why invest in DFO Mall?",
-  "label": "Button text",
+  "group_label": "5. Why invest in DFO Mall?",
+  "label": "Button 2 text",
   "sort": 29,
   "value": "SCHEDULE A VISIT"
  },
  {
   "key": "b06.link1",
   "type": "url",
-  "group_label": "Block 6: A New Era of Shopping Awaits You",
-  "label": "Link address",
+  "group_label": "6. A New Era of Shopping Awaits You",
+  "label": "Link 1 address",
   "sort": 30,
   "value": "https://ozdevelopers.com/"
  },
  {
   "key": "b06.text1",
   "type": "text",
-  "group_label": "Block 6: A New Era of Shopping Awaits You",
-  "label": "Link text",
+  "group_label": "6. A New Era of Shopping Awaits You",
+  "label": "Link 1 text",
   "sort": 31,
   "value": "A New Era of Shopping Awaits You"
  },
  {
   "key": "b06.text2",
   "type": "text",
-  "group_label": "Block 6: A New Era of Shopping Awaits You",
-  "label": "Paragraph",
+  "group_label": "6. A New Era of Shopping Awaits You",
+  "label": "Paragraph 1",
   "sort": 32,
   "value": "Whether you’re a buyer looking for unbeatable deals or an investor looking for the perfect profitable space, Lahore’s DFO Mall—is your final destination."
  },
  {
   "key": "b07.text1",
   "type": "text",
-  "group_label": "Block 7: Lahore Sky DFO: Retail but, Not As You Know It",
+  "group_label": "7. Lahore Sky DFO: Retail but, Not As You Know It",
   "label": "Heading",
   "sort": 33,
   "value": "Lahore Sky DFO: Retail but, Not As You Know It"
@@ -266,39 +266,39 @@
  {
   "key": "b07.text2",
   "type": "text",
-  "group_label": "Block 7: Lahore Sky DFO: Retail but, Not As You Know It",
-  "label": "Paragraph",
+  "group_label": "7. Lahore Sky DFO: Retail but, Not As You Know It",
+  "label": "Paragraph 1",
   "sort": 34,
   "value": "Established by OZ developer in Lahore Sky DFO, it has rapidly built its business to become Lahore’s premier high-end, affordable retail destination. From the beginning, Lahore Sky DFO set a new benchmark in retail performance in the venture with its innovative direct-to-consumer model."
  },
  {
   "key": "b07.text3",
   "type": "text",
-  "group_label": "Block 7: Lahore Sky DFO: Retail but, Not As You Know It",
-  "label": "Paragraph",
+  "group_label": "7. Lahore Sky DFO: Retail but, Not As You Know It",
+  "label": "Paragraph 2",
   "sort": 35,
   "value": "Driven by our vision to transform the shopping experience, we aim to allow consumers to shop for direct factory Outlets with up to 50% Discount."
  },
  {
   "key": "b07.text4",
   "type": "text",
-  "group_label": "Block 7: Lahore Sky DFO: Retail but, Not As You Know It",
-  "label": "Paragraph",
+  "group_label": "7. Lahore Sky DFO: Retail but, Not As You Know It",
+  "label": "Paragraph 3",
   "sort": 36,
   "value": "Lahore Sky DFO is dedicated to offering high-quality products at unbeatable prices, redefining retail for today’s consumers."
  },
  {
   "key": "b07.text5",
   "type": "text",
-  "group_label": "Block 7: Lahore Sky DFO: Retail but, Not As You Know It",
-  "label": "Paragraph",
+  "group_label": "7. Lahore Sky DFO: Retail but, Not As You Know It",
+  "label": "Paragraph 4",
   "sort": 37,
   "value": "Focused on a mission to transform the shopping experience, Lahore Sky DFO offers variety and savings; the mall’s expansive layout spread across, Lahore Sky DFO, creates a seamless and enjoyable shopping experience for everyone"
  },
  {
   "key": "b08.text1",
   "type": "text",
-  "group_label": "Block 8: Why Choose the Direct Factory Outlet?",
+  "group_label": "8. Why Choose the Direct Factory Outlet?",
   "label": "Heading",
   "sort": 38,
   "value": "Why Choose the Direct Factory Outlet?"
@@ -306,39 +306,39 @@
  {
   "key": "b08.text2",
   "type": "rich",
-  "group_label": "Block 8: Why Choose the Direct Factory Outlet?",
-  "label": "Paragraph (formatted)",
+  "group_label": "8. Why Choose the Direct Factory Outlet?",
+  "label": "Paragraph 1",
   "sort": 39,
   "value": "•\t<strong>Affordable Luxury:</strong> By buying without delay from producers, customers can access top-class brands and fantastic goods without the high price tags usually related to conventional retail shops.<br>\n•\t<strong>Authenticity Guaranteed:</strong> Products at the opening are sourced directly from the factories, ensuring authenticity and superior quality. There are no issues with fake or low-quality items.<br>\n•\t<strong>Perfect for Bulk Purchases:</strong> Whether looking for domestic essentials or outfitting an entire workplace, the Direct Factory Outlet offers exceptional deals for Bulk purchases.<br>\n•\t<strong>Retail Experience:</strong> At the Direct factory outlet, you will experience retail, buying a single product at the same discount without hesitation."
  },
  {
   "key": "b08.text3",
   "type": "text",
-  "group_label": "Block 8: Why Choose the Direct Factory Outlet?",
-  "label": "Paragraph",
+  "group_label": "8. Why Choose the Direct Factory Outlet?",
+  "label": "Paragraph 2",
   "sort": 40,
   "value": "Want to connect with our team directly and see if Lahore Sky DFO is the right choice for your investment opportunities?"
  },
  {
   "key": "b09.text1",
   "type": "text",
-  "group_label": "Block 9: Enquire now",
-  "label": "Link text",
+  "group_label": "9. Enquire now",
+  "label": "Link 1 text",
   "sort": 41,
   "value": "Enquire now"
  },
  {
   "key": "b09.text2",
   "type": "text",
-  "group_label": "Block 9: Enquire now",
-  "label": "Paragraph",
+  "group_label": "9. Enquire now",
+  "label": "Paragraph 1",
   "sort": 42,
   "value": "Lahore Sky DFO is more than a shopping destination—it’s a revolution in retail. With up to 50% discount, genuine products, and a modern shopping experience, it’s the best choice for shoppers and investors. Don’t miss this opportunity to rethink how you shop and invest!"
  },
  {
   "key": "b10.text1",
   "type": "text",
-  "group_label": "Block 10: DFO Mall Floor Plan",
+  "group_label": "10. DFO Mall Floor Plan",
   "label": "Heading",
   "sort": 43,
   "value": "DFO Mall Floor Plan"
@@ -346,87 +346,87 @@
  {
   "key": "b10.img1",
   "type": "image",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 1",
   "sort": 44,
   "value": "{site}/wp-content/uploads/2025/03/dfo-mall-ground-floor-plan-scaled.webp"
  },
  {
   "key": "b10.img1-alt",
   "type": "attr",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image alt text",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 1 – alt text",
   "sort": 45,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.img2",
   "type": "image",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 2",
   "sort": 46,
   "value": "{site}/wp-content/uploads/2025/03/dfo-mall-1st-floor-plan-scaled.webp"
  },
  {
   "key": "b10.img2-alt",
   "type": "attr",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image alt text",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 2 – alt text",
   "sort": 47,
   "value": "LS-SKY-2"
  },
  {
   "key": "b10.img3",
   "type": "image",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 3",
   "sort": 48,
   "value": "{site}/wp-content/uploads/2025/03/dfo-mall-2nd-floor-plan-scaled.webp"
  },
  {
   "key": "b10.img3-alt",
   "type": "attr",
-  "group_label": "Block 10: DFO Mall Floor Plan",
-  "label": "Image alt text",
+  "group_label": "10. DFO Mall Floor Plan",
+  "label": "Image 3 – alt text",
   "sort": 49,
   "value": "LS-SKY-3"
  },
  {
   "key": "b11.text1",
   "type": "rich",
-  "group_label": "Block 11: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Heading (formatted)",
+  "group_label": "11. Available for Immediate Occupancy!",
+  "label": "Heading",
   "sort": 50,
   "value": "AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!"
  },
  {
   "key": "b11.text2",
   "type": "text",
-  "group_label": "Block 11: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Button text",
+  "group_label": "11. Available for Immediate Occupancy!",
+  "label": "Button 1 text",
   "sort": 51,
   "value": "Book Now"
  },
  {
   "key": "b11.text3",
   "type": "text",
-  "group_label": "Block 11: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Text",
+  "group_label": "11. Available for Immediate Occupancy!",
+  "label": "Symbol \"×\" (decoration)",
   "sort": 52,
   "value": "&times;"
  },
  {
   "key": "b11.text4",
   "type": "text",
-  "group_label": "Block 11: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Heading",
+  "group_label": "11. Available for Immediate Occupancy!",
+  "label": "Subheading 1",
   "sort": 53,
   "value": "Book Now"
  },
  {
   "key": "b12.text1",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
+  "group_label": "12. Gallery of DFO Mall",
   "label": "Heading",
   "sort": 54,
   "value": "GALLERY OF DFO Mall"
@@ -434,223 +434,223 @@
  {
   "key": "b12.img1",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 1",
   "sort": 55,
   "value": "{site}/wp-content/uploads/2025/02/1-scaled.webp"
  },
  {
   "key": "b12.img1-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 1 – alt text",
   "sort": 56,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text2",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 57,
   "value": "+"
  },
  {
   "key": "b12.img2",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 2",
   "sort": 58,
   "value": "{site}/wp-content/uploads/2025/02/2-scaled.webp"
  },
  {
   "key": "b12.img2-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 2 – alt text",
   "sort": 59,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text3",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 60,
   "value": "+"
  },
  {
   "key": "b12.img3",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 3",
   "sort": 61,
   "value": "{site}/wp-content/uploads/2025/02/3-scaled.webp"
  },
  {
   "key": "b12.img3-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 3 – alt text",
   "sort": 62,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text4",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 63,
   "value": "+"
  },
  {
   "key": "b12.img4",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 4",
   "sort": 64,
   "value": "{site}/wp-content/uploads/2025/02/4-scaled.webp"
  },
  {
   "key": "b12.img4-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 4 – alt text",
   "sort": 65,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text5",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 66,
   "value": "+"
  },
  {
   "key": "b12.img5",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 5",
   "sort": 67,
   "value": "{site}/wp-content/uploads/2025/02/5-scaled.webp"
  },
  {
   "key": "b12.img5-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 5 – alt text",
   "sort": 68,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text6",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 69,
   "value": "+"
  },
  {
   "key": "b12.img6",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 6",
   "sort": 70,
   "value": "{site}/wp-content/uploads/2025/02/6-scaled.webp"
  },
  {
   "key": "b12.img6-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 6 – alt text",
   "sort": 71,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text7",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 72,
   "value": "+"
  },
  {
   "key": "b12.img7",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 7",
   "sort": 73,
   "value": "{site}/wp-content/uploads/2025/02/7-scaled.webp"
  },
  {
   "key": "b12.img7-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 7 – alt text",
   "sort": 74,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text8",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 75,
   "value": "+"
  },
  {
   "key": "b12.img8",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 8",
   "sort": 76,
   "value": "{site}/wp-content/uploads/2025/02/8-scaled.webp"
  },
  {
   "key": "b12.img8-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 8 – alt text",
   "sort": 77,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text9",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 78,
   "value": "+"
  },
  {
   "key": "b12.img9",
   "type": "image",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 9",
   "sort": 79,
   "value": "{site}/wp-content/uploads/2025/02/9.webp"
  },
  {
   "key": "b12.img9-alt",
   "type": "attr",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Image alt text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Image 9 – alt text",
   "sort": 80,
   "value": "LS-SKY-1"
  },
  {
   "key": "b12.text10",
   "type": "text",
-  "group_label": "Block 12: GALLERY OF DFO Mall",
-  "label": "Text",
+  "group_label": "12. Gallery of DFO Mall",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 81,
   "value": "+"
  },
  {
   "key": "b13.text1",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
+  "group_label": "13. Lahore Sky Neighborhoods",
   "label": "Heading",
   "sort": 82,
   "value": "LAHORE SKY NEIGHBORHOODS"
@@ -658,88 +658,88 @@
  {
   "key": "b13.text2",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Item 1 text",
   "sort": 83,
   "value": "Central Park Socitey in right side towards Kasur."
  },
  {
   "key": "b13.text3",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Button 1 text",
   "sort": 84,
   "value": "LAHORE SKY"
  },
  {
   "key": "b13.text4",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Item 2 text",
   "sort": 85,
   "value": "Biggest Shopping Mall in Lahore."
  },
  {
   "key": "b13.text5",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Button 2 text",
   "sort": 86,
   "value": "GAJJU MATAH RING ROAD"
  },
  {
   "key": "b13.text6",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Item 3 text",
   "sort": 87,
   "value": "To Onwards Gajju Matah Ring Road"
  },
  {
   "key": "b13.text7",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Button 3 text",
   "sort": 88,
   "value": "METRO BUS STATION"
  },
  {
   "key": "b13.text8",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Item 4 text",
   "sort": 89,
   "value": "Lahore Sky – Seamless City Connectivity at Your\n                         Doorstep! With the Metro Bus Station right in\n                         front of Lahore Sky, Enjoy hassle-free travel,\n\t\t\t\t\t\t seamless access to the city, and a prime location\n\t\t\t\t\t\t that keeps you connected."
  },
  {
   "key": "b13.text9",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Button 4 text",
   "sort": 90,
   "value": "MOTORWAY INTERCHAGE"
  },
  {
   "key": "b13.text10",
   "type": "text",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Item 5 text",
   "sort": 91,
   "value": "Motorway interchange Towards Kasur."
  },
  {
   "key": "b13.img1",
   "type": "image",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Image",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Image 1",
   "sort": 92,
   "value": "{site}/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp"
  },
  {
   "key": "b13.img1-alt",
   "type": "attr",
-  "group_label": "Block 13: LAHORE SKY NEIGHBORHOODS",
-  "label": "Image alt text",
+  "group_label": "13. Lahore Sky Neighborhoods",
+  "label": "Image 1 – alt text",
   "sort": 93,
   "value": "NEIGHBORHOODS"
  }

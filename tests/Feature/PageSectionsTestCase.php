@@ -91,6 +91,18 @@ abstract class PageSectionsTestCase extends TestCase
         }
     }
 
+    public function test_admin_labels_are_the_clear_names_from_the_seed_files(): void
+    {
+        foreach (array_keys(static::PAGES) as $slug) {
+            $seeds = collect(PageSectionSeeds::rows($slug))->keyBy('key');
+            foreach (PageSection::where('page_slug', $slug)->get() as $s) {
+                $this->assertSame([$seeds[$s->key]['group_label'], $seeds[$s->key]['label']], [$s->group_label, $s->label], "$slug {$s->key}");
+                $this->assertMatchesRegularExpression('~^\d+\. \S~', $s->group_label, "$slug {$s->key}");
+                $this->assertDoesNotMatchRegularExpression('~^(Block \d|Text$|Image$|Image alt text$)~', $s->label, "$slug {$s->key}: generic label");
+            }
+        }
+    }
+
     public function test_saving_each_page_unchanged_keeps_rows_and_html_byte_identical(): void
     {
         $slugs = array_keys(static::PAGES);

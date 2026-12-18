@@ -13,7 +13,7 @@ See `PLAN.md` for the full plan.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
 - **Groups A, B and C (7.2c–e) approved** (owner, 2026-12-18: local placeholder avatar instead of Gravatar; comments stay plain text; Reply link as it is).
-- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batches 2 and 3 done** (Batch 3: home, about-us, privacy-policy, lahore-sky-live). **Waiting for the owner's approval.** All page sections planned in 7.3 are now editable (11 pages, 1,001 sections; why-choose-us keeps its block content); hard-coded by decision: thank-you, contact-us, our-location, blogs header, property header.
+- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batches 2 and 3 approved.** Final polish (owner, 2026-12-19), one commit per group: 1. clear admin labels ✅; 2. go-live data risks (IDs from 100000, `legacy:import --only-new`, `tools/data/clean_dump.py`); 3. live-site bugs (brochure PDF as `<img>`, missing `mapbg.jpg`, tag links to 410 pages); 4. `docs/DEPLOY.md`. Then stop for approval. All page sections planned in 7.3 are now editable (11 pages, 1,001 sections; why-choose-us keeps its block content); hard-coded by decision: thank-you, contact-us, our-location, blogs header, property header.
   - Later: rename the generated block/field labels once, at the end. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
   - Hard-coded by decision: thank-you, contact-us, our-location, the blogs header, the property header.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
@@ -704,6 +704,12 @@ Run with `php artisan test`. They use the imported `lahoresky` database read-onl
 - Admin: "View page" on the home page opens `/`.
 - **Tests:** `PageSectionsBatch3Test` (the 5 shared checks + no contact data in any section, database/config parts stay in the views, icons stay in the view; the home "View page" link).
 - **End of batch:** full suite **109 tests, 4,988 assertions, all pass**. Sweep **167 URLs, 0 differences**.
+
+### 7.4a Polish 1: clear admin labels ✅
+- `tools/sections/relabel.py` names every section from where it sits in the converted view: blocks are numbered in page order and named by their heading ("3. Benefits of IT-Park"), or by role ("1. Banner", "Gallery"); fields read "Hero heading", "Subheading 2", "List 2: point 3", "Item 2 title" / "Item 2 text" (repeated cards), "Button 1 text", "Link 1 address", "Image 3 (mobile) – alt text", "YouTube video (embed address)", "Symbol "+" (decoration)".
+- Only `label` and `group_label` change (seed files + migration `relabel_page_sections` via `PageSectionSeeds::syncLabels()`). Checked: all 1,001 rows keep key, type, value and order; sweep 0 differences.
+- Tests: the shared page section checks now also compare the labels with the seed files and refuse generic names (`PageSectionsBatch1SharedTest` runs them for batch 1).
+- **End of group:** full suite **117 tests, 9,050 assertions, all pass**. Sweep **167 URLs, 0 differences**.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.

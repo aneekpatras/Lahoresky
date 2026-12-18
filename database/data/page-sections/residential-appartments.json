@@ -2,31 +2,31 @@
  {
   "key": "b01.img1",
   "type": "image",
-  "group_label": "Block 1",
-  "label": "Image (small screens)",
+  "group_label": "1. Banner",
+  "label": "Banner image (small screens)",
   "sort": 1,
   "value": "{site}/wp-content/uploads/2025/03/residential-apartments.webp"
  },
  {
   "key": "b01.img2",
   "type": "image",
-  "group_label": "Block 1",
-  "label": "Image",
+  "group_label": "1. Banner",
+  "label": "Banner image",
   "sort": 2,
   "value": "{site}/wp-content/uploads/2025/03/residential-apartments.webp"
  },
  {
   "key": "b01.img2-alt",
   "type": "attr",
-  "group_label": "Block 1",
-  "label": "Image alt text",
+  "group_label": "1. Banner",
+  "label": "Banner image – alt text",
   "sort": 3,
   "value": "food court banner"
  },
  {
   "key": "b02.text1",
   "type": "text",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
   "label": "Heading",
   "sort": 4,
   "value": "Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky"
@@ -34,63 +34,63 @@
  {
   "key": "b02.text2",
   "type": "rich",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
+  "label": "Paragraph 1",
   "sort": 5,
   "value": "Living in Lahore without a roof can be challenging, but having a <a href=\"https://lahoresky.com.pk/\">residential apartment</a> can be a blessing."
  },
  {
   "key": "b02.text3",
   "type": "text",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
+  "label": "Paragraph 2",
   "sort": 6,
   "value": "In a busy city like Lahore, residential apartments can be the perfect solution, where everyone can get their own space in easy installments. These apartments ensure easy access to hospitals, schools, and offices."
  },
  {
   "key": "b02.text4",
   "type": "text",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
+  "label": "Paragraph 3",
   "sort": 7,
   "value": "Lahore Sky has innovated and understands these needs, offering modern residential apartments in easy installments so everyone can have their roof."
  },
  {
   "key": "b02.text5",
   "type": "text",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
+  "label": "Paragraph 4",
   "sort": 8,
   "value": "These apartments provide the ideal blend of luxury with spacious structures, modern designs, fully equipped kitchens, stylish bathrooms, and comfortable living areas."
  },
  {
   "key": "b02.text6",
   "type": "rich",
-  "group_label": "Block 2: Residential Apartments – Luxury Living on Easy Instalments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "2. Residential Apartments – Luxury Living on Easy…",
+  "label": "Paragraph 5",
   "sort": 9,
   "value": "Strategically located on Ferozepur Road, Lahore Sky is the Project of <a href=\"https://ozdevelopers.com/\">OZ Developers</a> Bahria Town."
  },
  {
   "key": "b03.img1",
   "type": "image",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Image",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Image 1",
   "sort": 10,
   "value": "{site}/wp-content/uploads/2025/03/Residential-Apartments-image-01-1.webp"
  },
  {
   "key": "b03.img1-alt",
   "type": "attr",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Image alt text",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Image 1 – alt text",
   "sort": 11,
   "value": "Why Choose US"
  },
  {
   "key": "b03.text1",
   "type": "text",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
+  "group_label": "3. Types of Apartments at Lahore Sky",
   "label": "Heading",
   "sort": 12,
   "value": "Types of Apartments at Lahore Sky"
@@ -98,47 +98,47 @@
  {
   "key": "b03.text2",
   "type": "text",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Paragraph 1",
   "sort": 13,
   "value": "We offer different types of apartments to fit your needs and budget:"
  },
  {
   "key": "b03.text3",
   "type": "rich",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Paragraph 2",
   "sort": 14,
   "value": "<strong>Studio Apartments:</strong> ideal for singles or young couples, these residences offer everything you need in a smaller, easier-to-manage space."
  },
  {
   "key": "b03.text4",
   "type": "rich",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Paragraph 3",
   "sort": 15,
   "value": "<strong>1-Bedroom Apartments:</strong>\nIdeal for couples that want extra area, with a separate bedroom and kitchen."
  },
  {
   "key": "b03.text5",
   "type": "rich",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Paragraph 4",
   "sort": 16,
   "value": "<strong>2-Bedroom Apartments:</strong> Great for small families or those needing greater room to stretch out."
  },
  {
   "key": "b03.text6",
   "type": "rich",
-  "group_label": "Block 3: Types of Apartments at Lahore Sky",
-  "label": "Paragraph (formatted)",
+  "group_label": "3. Types of Apartments at Lahore Sky",
+  "label": "Paragraph 5",
   "sort": 17,
   "value": "<strong>Pent houses:</strong> Ideal for those who want extra luxury, these spaces offer additional conference rooms perfect for meetings and gatherings."
  },
  {
   "key": "b04.text1",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
   "label": "Heading",
   "sort": 18,
   "value": "Why choose Lahore Sky Residential Apartments?"
@@ -146,71 +146,71 @@
  {
   "key": "b04.link1",
   "type": "url",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Link address",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Link 1 address",
   "sort": 19,
   "value": "{site}/residential-appartments/"
  },
  {
   "key": "b04.text2",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Paragraph",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Paragraph 1",
   "sort": 20,
   "value": "Lahore Sky apartments are more than just a way of living spaces. They are an investment in a better lifestyle."
  },
  {
   "key": "b04.text3",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Paragraph",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Paragraph 2",
   "sort": 21,
   "value": "Imagine waking up in a home with a modern structure, wide rooms, and modern fittings that raise your lifestyle."
  },
  {
   "key": "b04.text4",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Paragraph",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Paragraph 3",
   "sort": 22,
   "value": "These apartments are built to provide maximum convenience, with features like fully equipped kitchens, stylish bathrooms, and comfortable living areas"
  },
  {
   "key": "b04.text5",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Paragraph",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Paragraph 4",
   "sort": 23,
   "value": "The prime location on Ferozepur Road adds massive value. Whether you're heading to work or dropping kids off at school, you’ll realize how easy life becomes when everything is just a few minutes away."
  },
  {
   "key": "b04.text6",
   "type": "text",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Paragraph",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Paragraph 5",
   "sort": 24,
   "value": "With flexible installment options, Lahore Sky makes apartments accessible to a larger audience, ensuring everyone can fulfill their dream of owning a flat in Lahore."
  },
  {
   "key": "b04.img1",
   "type": "image",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Image",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Image 1",
   "sort": 25,
   "value": "{site}/wp-content/uploads/2025/03/residential-Apartments-image-04.webp"
  },
  {
   "key": "b04.img1-alt",
   "type": "attr",
-  "group_label": "Block 4: Why choose Lahore Sky Residential Apartments?",
-  "label": "Image alt text",
+  "group_label": "4. Why choose Lahore Sky Residential Apartments?",
+  "label": "Image 1 – alt text",
   "sort": 26,
   "value": "Lahore Sky Overview"
  },
  {
   "key": "b05.text1",
   "type": "text",
-  "group_label": "Block 5: Experience the Benefits of Apartment Living",
+  "group_label": "5. Experience the Benefits of Apartment Living",
   "label": "Heading",
   "sort": 27,
   "value": "Experience the Benefits of Apartment Living"
@@ -218,71 +218,71 @@
  {
   "key": "b05.text2",
   "type": "text",
-  "group_label": "Block 5: Experience the Benefits of Apartment Living",
-  "label": "Paragraph",
+  "group_label": "5. Experience the Benefits of Apartment Living",
+  "label": "Paragraph 1",
   "sort": 28,
   "value": "Residential apartments offer many benefits, making them ideal in a city like Lahore. They are affordable, provide security, and offer access to all facilities and services."
  },
  {
   "key": "b05.text3",
   "type": "text",
-  "group_label": "Block 5: Experience the Benefits of Apartment Living",
-  "label": "Paragraph",
+  "group_label": "5. Experience the Benefits of Apartment Living",
+  "label": "Paragraph 2",
   "sort": 29,
   "value": "These residences are not just about bricks and concrete—they’re about creating a safe house where you can live, work, and grow."
  },
  {
   "key": "b05.text4",
   "type": "text",
-  "group_label": "Block 5: Experience the Benefits of Apartment Living",
-  "label": "Paragraph",
+  "group_label": "5. Experience the Benefits of Apartment Living",
+  "label": "Paragraph 3",
   "sort": 30,
   "value": "Lahore Sky apartments deliver on all areas, whether the convenient location or the promise of a better lifestyle."
  },
  {
   "key": "b06.text1",
   "type": "rich",
-  "group_label": "Block 6: Your Dream Home Awaits at Lahore Sky",
-  "label": "Heading (formatted)",
+  "group_label": "6. Your Dream Home Awaits at Lahore Sky",
+  "label": "Heading",
   "sort": 31,
   "value": "Your Dream Home Awaits at <a href=\"https://lahoresky.com.pk/\">Lahore Sky</a>"
  },
  {
   "key": "b06.text2",
   "type": "text",
-  "group_label": "Block 6: Your Dream Home Awaits at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "6. Your Dream Home Awaits at Lahore Sky",
+  "label": "Paragraph 1",
   "sort": 32,
   "value": "owning a home is an important milestone, and Lahore Sky ensures an ideal journey. ."
  },
  {
   "key": "b06.text3",
   "type": "text",
-  "group_label": "Block 6: Your Dream Home Awaits at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "6. Your Dream Home Awaits at Lahore Sky",
+  "label": "Paragraph 2",
   "sort": 33,
   "value": "With its modern architecture, strategic location, and flexible payment plans, this project offers a rare opportunity to invest in a better future."
  },
  {
   "key": "b06.text4",
   "type": "text",
-  "group_label": "Block 6: Your Dream Home Awaits at Lahore Sky",
-  "label": "Paragraph",
+  "group_label": "6. Your Dream Home Awaits at Lahore Sky",
+  "label": "Paragraph 3",
   "sort": 34,
   "value": "Experience the perfect mixture of luxury and value in a community that elevates your living standards."
  },
  {
   "key": "b07.text1",
   "type": "rich",
-  "group_label": "Block 7: Take the first step towards a brighter tomorrow by exploring Lahore Sky's unique",
-  "label": "Link text (formatted)",
+  "group_label": "7. Take the first step towards a brighter…",
+  "label": "Link 1 text",
   "sort": 35,
   "value": "Take the first step towards a brighter<br> tomorrow by exploring Lahore Sky's unique<br> lifestyle."
  },
  {
   "key": "b08.text1",
   "type": "text",
-  "group_label": "Block 8: Residential Appartments Floor Plan",
+  "group_label": "8. Residential Appartments Floor Plan",
   "label": "Heading",
   "sort": 36,
   "value": "Residential Appartments Floor Plan"
@@ -290,55 +290,55 @@
  {
   "key": "b08.img1",
   "type": "image",
-  "group_label": "Block 8: Residential Appartments Floor Plan",
-  "label": "Image",
+  "group_label": "8. Residential Appartments Floor Plan",
+  "label": "Image 1",
   "sort": 37,
   "value": "{site}/wp-content/uploads/2025/03/residential-apartments-floor-plan-scaled.webp"
  },
  {
   "key": "b08.img1-alt",
   "type": "attr",
-  "group_label": "Block 8: Residential Appartments Floor Plan",
-  "label": "Image alt text",
+  "group_label": "8. Residential Appartments Floor Plan",
+  "label": "Image 1 – alt text",
   "sort": 38,
   "value": "LS-SKY-1"
  },
  {
   "key": "b09.text1",
   "type": "rich",
-  "group_label": "Block 9: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Heading (formatted)",
+  "group_label": "9. Available for Immediate Occupancy!",
+  "label": "Heading",
   "sort": 39,
   "value": "AVAILABLE FOR<br>IMMEDIATE OCCUPANCY!"
  },
  {
   "key": "b09.text2",
   "type": "text",
-  "group_label": "Block 9: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Button text",
+  "group_label": "9. Available for Immediate Occupancy!",
+  "label": "Button 1 text",
   "sort": 40,
   "value": "Book Now"
  },
  {
   "key": "b09.text3",
   "type": "text",
-  "group_label": "Block 9: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Text",
+  "group_label": "9. Available for Immediate Occupancy!",
+  "label": "Symbol \"×\" (decoration)",
   "sort": 41,
   "value": "&times;"
  },
  {
   "key": "b09.text4",
   "type": "text",
-  "group_label": "Block 9: AVAILABLE FOR IMMEDIATE OCCUPANCY!",
-  "label": "Heading",
+  "group_label": "9. Available for Immediate Occupancy!",
+  "label": "Subheading 1",
   "sort": 42,
   "value": "Book Now"
  },
  {
   "key": "b10.text1",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
+  "group_label": "10. GALLERY OF Residential",
   "label": "Heading",
   "sort": 43,
   "value": "GALLERY OF Residential"
@@ -346,223 +346,223 @@
  {
   "key": "b10.img1",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 1",
   "sort": 44,
   "value": "{site}/wp-content/uploads/2025/03/terrace-scaled.webp"
  },
  {
   "key": "b10.img1-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 1 – alt text",
   "sort": 45,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text2",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 46,
   "value": "+"
  },
  {
   "key": "b10.img2",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 2",
   "sort": 47,
   "value": "{site}/wp-content/uploads/2025/03/LAHORE-SKY_INTERIOR-2-scaled.webp"
  },
  {
   "key": "b10.img2-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 2 – alt text",
   "sort": 48,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text3",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 49,
   "value": "+"
  },
  {
   "key": "b10.img3",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 3",
   "sort": 50,
   "value": "{site}/wp-content/uploads/2025/03/bedroom-1-scaled.webp"
  },
  {
   "key": "b10.img3-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 3 – alt text",
   "sort": 51,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text4",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 52,
   "value": "+"
  },
  {
   "key": "b10.img4",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 4",
   "sort": 53,
   "value": "{site}/wp-content/uploads/2025/03/LAHORE-SKY_INTERIOR-25-scaled.webp"
  },
  {
   "key": "b10.img4-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 4 – alt text",
   "sort": 54,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text5",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 55,
   "value": "+"
  },
  {
   "key": "b10.img5",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 5",
   "sort": 56,
   "value": "{site}/wp-content/uploads/2025/03/bathroom-scaled.webp"
  },
  {
   "key": "b10.img5-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 5 – alt text",
   "sort": 57,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text6",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 58,
   "value": "+"
  },
  {
   "key": "b10.img6",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 6",
   "sort": 59,
   "value": "{site}/wp-content/uploads/2025/03/LAHORE-SKY_INTERIOR-17--scaled.webp"
  },
  {
   "key": "b10.img6-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 6 – alt text",
   "sort": 60,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text7",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 61,
   "value": "+"
  },
  {
   "key": "b10.img7",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 7",
   "sort": 62,
   "value": "{site}/wp-content/uploads/2025/03/LAHORE-SKY_INTERIOR-16-1-scaled.webp"
  },
  {
   "key": "b10.img7-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 7 – alt text",
   "sort": 63,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text8",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 64,
   "value": "+"
  },
  {
   "key": "b10.img8",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 8",
   "sort": 65,
   "value": "{site}/wp-content/uploads/2025/03/LAHORE-SKY_INTERIOR-3--scaled.webp"
  },
  {
   "key": "b10.img8-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 8 – alt text",
   "sort": 66,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text9",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 67,
   "value": "+"
  },
  {
   "key": "b10.img9",
   "type": "image",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 9",
   "sort": 68,
   "value": "{site}/wp-content/uploads/2025/03/lahore-sky-building-1.webp"
  },
  {
   "key": "b10.img9-alt",
   "type": "attr",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Image alt text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Image 9 – alt text",
   "sort": 69,
   "value": "LS-SKY-1"
  },
  {
   "key": "b10.text10",
   "type": "text",
-  "group_label": "Block 10: GALLERY OF Residential",
-  "label": "Text",
+  "group_label": "10. GALLERY OF Residential",
+  "label": "Symbol \"+\" (decoration)",
   "sort": 70,
   "value": "+"
  },
  {
   "key": "b11.text1",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
+  "group_label": "11. Lahore Sky Neighborhoods",
   "label": "Heading",
   "sort": 71,
   "value": "LAHORE SKY NEIGHBORHOODS"
@@ -570,88 +570,88 @@
  {
   "key": "b11.text2",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Item 1 text",
   "sort": 72,
   "value": "Central Park Socitey in right side towards Kasur."
  },
  {
   "key": "b11.text3",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Button 1 text",
   "sort": 73,
   "value": "LAHORE SKY"
  },
  {
   "key": "b11.text4",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Item 2 text",
   "sort": 74,
   "value": "Biggest Shopping Mall in Lahore."
  },
  {
   "key": "b11.text5",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Button 2 text",
   "sort": 75,
   "value": "GAJJU MATAH RING ROAD"
  },
  {
   "key": "b11.text6",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Item 3 text",
   "sort": 76,
   "value": "To Onwards Gajju Matah Ring Road"
  },
  {
   "key": "b11.text7",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Button 3 text",
   "sort": 77,
   "value": "METRO BUS STATION"
  },
  {
   "key": "b11.text8",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Item 4 text",
   "sort": 78,
   "value": "Lahore Sky – Seamless City Connectivity at Your\n                         Doorstep! With the Metro Bus Station right in\n                         front of Lahore Sky, Enjoy hassle-free travel,\n\t\t\t\t\t\t seamless access to the city, and a prime location\n\t\t\t\t\t\t that keeps you connected."
  },
  {
   "key": "b11.text9",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Button text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Button 4 text",
   "sort": 79,
   "value": "MOTORWAY INTERCHAGE"
  },
  {
   "key": "b11.text10",
   "type": "text",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Item 5 text",
   "sort": 80,
   "value": "Motorway interchange Towards Kasur."
  },
  {
   "key": "b11.img1",
   "type": "image",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Image",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Image 1",
   "sort": 81,
   "value": "{site}/wp-content/uploads/2025/02/LAHORE-SKY-NEIGHBORHOODS-copy.webp"
  },
  {
   "key": "b11.img1-alt",
   "type": "attr",
-  "group_label": "Block 11: LAHORE SKY NEIGHBORHOODS",
-  "label": "Image alt text",
+  "group_label": "11. Lahore Sky Neighborhoods",
+  "label": "Image 1 – alt text",
   "sort": 82,
   "value": "NEIGHBORHOODS"
  }
