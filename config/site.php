@@ -43,10 +43,12 @@ return [
     ],
 
 
-    // Admin panel (Filament). The URL path must not be guessable: never "admin". Empty or reserved -> a path derived
-    // from APP_KEY is used instead (see admin_path(); `php artisan admin:create` prints the URL).
+    // Admin panel (Filament) URL path. Empty, invalid or reserved -> "lahoresky-admin" (see admin_path();
+    // `php artisan admin:create` prints the URL). Production must set ADMIN_PATH (launch:check fails otherwise).
+    // Logins are rate limited per IP and per IP+email; two-factor codes are emailed (AdminPanelProvider).
     'admin' => [
         'path' => env('ADMIN_PATH', ''),
+        'default_path' => 'lahoresky-admin',
     ],
 
     // Media library uploads: same place and URL scheme as WordPress (/wp-content/uploads/YYYY/MM/). Images only,

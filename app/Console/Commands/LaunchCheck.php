@@ -61,14 +61,14 @@ class LaunchCheck extends Command
                 return [$levels !== [] && $loud === [], $loud ? 'now: '.implode(', ', array_unique($loud)) : ''];
             },
             'SESSION_SECURE_COOKIE is on' => fn () => [config('session.secure') === true, ''],
-            // The APP_KEY-derived fallback of admin_path() is for local use only: production needs an explicit value.
+            // The default path of admin_path() is for local use only: production needs an explicit value.
             'ADMIN_PATH is set and valid' => function () use ($filled) {
                 $set = strtolower(trim((string) config('site.admin.path'), '/'));
                 if (! $filled($set)) {
-                    return [false, 'not set; the APP_KEY-derived path is not accepted in production'];
+                    return [false, 'not set; the default path is not accepted in production'];
                 }
 
-                return [admin_path() === $set, admin_path() === $set ? '' : 'invalid or reserved: 8-40 of a-z, 0-9, -'];
+                return [admin_path() === $set, admin_path() === $set ? '' : 'invalid or reserved: 5-40 of a-z, 0-9, -'];
             },
             'APP_KEY is set' => fn () => [$filled(config('app.key')), ''],
             'Database connection works' => function () {

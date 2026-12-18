@@ -3,10 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Filament\Auth\Pages\Login;
+use App\Filament\Pages\Auth\Login;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use PragmaRX\Google2FA\Google2FA;
@@ -21,6 +22,12 @@ class AdminAccessTest extends TestCase
     {
         parent::setUp();
         Filament::setCurrentPanel('admin');
+        $this->clearIpLimiter();
+    }
+
+    /** Filament's own per-IP login limiter (component + method + IP). */
+    private function clearIpLimiter(): void
+    {
         RateLimiter::clear('livewire-rate-limiter:'.sha1(Login::class.'|authenticate|127.0.0.1'));
     }
 
@@ -41,9 +48,20 @@ class AdminAccessTest extends TestCase
         return '/'.admin_path().$path;
     }
 
-    public function test_the_panel_is_not_at_a_default_address(): void
+    public function test_the_panel_path_comes_from_admin_path_with_lahoresky_admin_as_default(): void
     {
-        $this->assertDoesNotMatchRegularExpression('/^(admin|wp-admin|login|dashboard)$/', admin_path());
+        foreach (['' => 'lahoresky-admin', 'lahoresky-admin' => 'lahoresky-admin', 'admin' => 'admin',
+            'my-panel-9' => 'my-panel-9', '/Back-Office/' => 'back-office', 'wp-admin' => 'lahoresky-admin',
+            'login' => 'lahoresky-admin', 'abc' => 'lahoresky-admin', 'bad path!' => 'lahoresky-admin'] as $set => $expected) {
+            config(['site.admin.path' => $set]);
+            $this->assertSame($expected, admin_path(), "ADMIN_PATH='$set'");
+        }
+        $this->assertTrue(Route::has('filament.admin.auth.login'));
+    }
+
+    public function test_the_panel_is_not_at_wordpress_addresses(): void
+    {
+        $this->assertNotSame('admin', admin_path(), 'this installation uses its own path');
         $this->get('/admin/')->assertNotFound();
         $this->followingRedirects()->get('/admin')->assertNotFound();
         $this->get('/wp-admin/')->assertNotFound();
@@ -120,5 +138,45 @@ class AdminAccessTest extends TestCase
             ->call('authenticate')
             ->assertNotified('Too many login attempts'); // refused before the password is checked
         $this->assertGuest();
+    }
+
+    /** Per IP + email: 5 password attempts a minute, counted even when Filament's per-IP limiter is reset. */
+    public function test_login_attempts_are_limited_per_ip_and_email(): void
+    {
+        $password = Str::random(32);
+        $target = $this->user(User::ROLE_ADMIN, twoFactor: true, password: $password);
+        $other = $this->user(User::ROLE_ADMIN, twoFactor: true, password: $password);
+
+        for ($i = 0; $i < Login::MAX_ATTEMPTS; $i++) {
+            $this->clearIpLimiter();
+            Livewire::test(Login::class)->fillForm(['email' => $target->email, 'password' => Str::random(20)])
+                ->call('authenticate')->assertHasFormErrors(['email']);
+        }
+        $this->assertTrue(RateLimiter::tooManyAttempts(Login::throttleKey($target->email, '127.0.0.1'), Login::MAX_ATTEMPTS));
+
+        // Even the right password is refused now, without being checked; the email's case does not matter.
+        $this->clearIpLimiter();
+        Livewire::test(Login::class)->fillForm(['email' => strtoupper($target->email), 'password' => $password])
+            ->call('authenticate')
+            ->assertNotified('Too many login attempts')
+            ->assertSet('userUndertakingMultiFactorAuthentication', null);
+        $this->assertGuest();
+
+        // Another email from the same IP is not blocked by this limit.
+        $this->clearIpLimiter();
+        Livewire::test(Login::class)->fillForm(['email' => $other->email, 'password' => $password])
+            ->call('authenticate')->assertHasNoFormErrors()
+            ->assertNotSet('userUndertakingMultiFactorAuthentication', null);
+
+        // A different IP has its own counter.
+        $this->assertNotSame(Login::throttleKey($target->email, '127.0.0.1'), Login::throttleKey($target->email, '10.0.0.2'));
+        $this->assertFalse(RateLimiter::tooManyAttempts(Login::throttleKey($target->email, '10.0.0.2'), Login::MAX_ATTEMPTS));
+
+        // After the decay the address can log in again.
+        $this->travel(Login::DECAY_SECONDS + 1)->seconds();
+        $this->clearIpLimiter();
+        Livewire::test(Login::class)->fillForm(['email' => $target->email, 'password' => $password])
+            ->call('authenticate')->assertHasNoFormErrors()
+            ->assertNotSet('userUndertakingMultiFactorAuthentication', null);
     }
 }

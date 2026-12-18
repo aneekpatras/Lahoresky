@@ -119,7 +119,7 @@ class GoLiveHardeningTest extends TestCase
         $prod = $parse('.env.production.example');
 
         foreach (['APP_ENV' => 'production', 'APP_DEBUG' => 'false', 'LOG_LEVEL' => 'warning', 'SESSION_SECURE_COOKIE' => 'true',
-            'SESSION_ENCRYPT' => 'true', 'APP_KEY' => '', 'ADMIN_PATH' => '', 'TRUSTED_PROXIES' => ''] as $key => $value) {
+            'SESSION_ENCRYPT' => 'true', 'APP_KEY' => '', 'ADMIN_PATH' => 'lahoresky-admin', 'TRUSTED_PROXIES' => ''] as $key => $value) {
             $this->assertSame($value, $prod->get($key), $key);
         }
         $this->assertSame([], array_values(array_diff($parse('.env.example')->keys()->all(), $prod->keys()->all())),

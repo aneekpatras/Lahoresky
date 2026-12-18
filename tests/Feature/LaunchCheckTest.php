@@ -90,7 +90,7 @@ class LaunchCheckTest extends TestCase
         User::where('role', User::ROLE_ADMIN)->update(['app_authentication_secret' => null]);
         config([
             'app.env' => 'local', 'app.debug' => true, 'app.url' => 'http://launch.fake-site.test',
-            'logging.channels.single.level' => 'debug', 'session.secure' => false, 'site.admin.path' => 'admin',
+            'logging.channels.single.level' => 'debug', 'session.secure' => false, 'site.admin.path' => 'login',
             'queue.default' => 'sync', 'mail.mailers.smtp.password' => '', 'site.leads.notify_to' => [],
             'site.recaptcha.secret_key' => '', 'database.default' => 'legacy',
         ]);
@@ -119,25 +119,33 @@ class LaunchCheckTest extends TestCase
         $this->assertNoSecrets($out);
     }
 
-    /** An empty ADMIN_PATH fails even though the panel itself would work on the APP_KEY-derived path. */
-    public function test_empty_admin_path_fails_and_the_derived_path_is_not_accepted(): void
+    /** An empty ADMIN_PATH fails even though the panel itself would work on the default path. "admin" is accepted. */
+    public function test_empty_admin_path_fails_and_the_default_path_is_not_accepted(): void
     {
         foreach (['', '   ', '/'] as $empty) {
             config(['site.admin.path' => $empty]);
-            $this->assertMatchesRegularExpression('/^cms-[0-9a-f]{10}$/', admin_path(), 'fallback still exists for local use');
+            $this->assertSame('lahoresky-admin', admin_path(), 'default still exists for local use');
 
             [$code, $out] = $this->run_();
 
             $this->assertSame(1, $code, $out);
-            $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(not set; the APP_KEY-derived path is not accepted in production\)\r?$/m', $out);
+            $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(not set; the default path is not accepted in production\)\r?$/m', $out);
             $this->assertStringContainsString('1 of 18 checks failed.', $out);
-            $this->assertStringNotContainsString(admin_path(), $out);
             $this->assertNoSecrets($out);
         }
 
-        config(['site.admin.path' => 'login']);
-        [, $out] = $this->run_();
-        $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(invalid or reserved/m', $out);
+        foreach (['login', 'wp-admin', 'abc'] as $bad) {
+            config(['site.admin.path' => $bad]);
+            [, $out] = $this->run_();
+            $this->assertMatchesRegularExpression('/^FAIL  ADMIN_PATH is set and valid  \(invalid or reserved/m', $out, $bad);
+        }
+
+        foreach (['admin', 'lahoresky-admin'] as $ok) {
+            config(['site.admin.path' => $ok]);
+            [$code, $out] = $this->run_();
+            $this->assertSame(0, $code, $out);
+            $this->assertMatchesRegularExpression('/^PASS  ADMIN_PATH is set and valid\r?$/m', $out, $ok);
+        }
     }
 
     public function test_env_file_problems_name_only_the_line_and_key(): void

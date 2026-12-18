@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -26,8 +27,8 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path(admin_path())              // from ADMIN_PATH; never "admin" (see admin_path())
-            ->login()                         // Filament login: 5 attempts per minute per IP, then locked out
+            ->path(admin_path())              // from ADMIN_PATH, default "lahoresky-admin" (see admin_path())
+            ->login(Login::class)             // 5 attempts per minute per IP (Filament) and per IP+email (ours)
             ->profile(isSimple: false)        // where an admin manages their 2FA app and recovery codes
             // Two-factor authentication (TOTP app) is required: an admin without it must set it up right after login.
             ->multiFactorAuthentication([

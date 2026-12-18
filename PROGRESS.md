@@ -30,7 +30,7 @@ See `PLAN.md` for the full plan.
   - run `python -I tools/snapshot/sweep.py baseline|compare <base>`;
   - start servers with `PHP_CLI_SERVER_WORKERS=4 QUEUE_CONNECTION=null`;
   - remove the worktree afterwards (it holds a copy of `.env`).
-- Owner actions still open: `SITE_PRIVACY_EMAIL` and `ADMIN_PATH` in `.env`, then `php artisan admin:create`.
+- Owner actions still open: `SITE_PRIVACY_EMAIL` in `.env`; `MAIL_PASSWORD` (Gmail app password) in `.env`.
 
 ## Steps 1–2 ✅
 - `lahoresky-rea/src/clean.sql`: 7 WordPress tables only; `wp_options_log`, triggers, secrets, contact data and webhooks excluded.
@@ -745,6 +745,10 @@ What changed compared with the live site (and the approved baseline):
 - Resets a forgotten admin password: asks the admin email (role admin only, case-insensitive), then the new password twice with hidden input, same rule as `admin:create` (12+ chars, mixed case, number, symbol). Interactive only; nothing on the command line, the password is never printed. Three bad attempts = no change. On success: new remember token and that admin's database sessions deleted; 2FA unchanged. Test `ResetAdminPasswordTest`; DEPLOY.md section 8.
 - launch:check: an empty `ADMIN_PATH` is its own FAIL ("not set; the APP_KEY-derived path is not accepted in production"); set-but-invalid/reserved says so. The derived path stays for local use only. Test added to `LaunchCheckTest` (these launch:check/DEPLOY changes landed in 7fddf4c).
 - Full suite 139 tests, 9,372 assertions, pass; sweep 167 URLs, 0 differences.
+
+### 7.8 Admin path `lahoresky-admin`, login limit per IP+email ✅
+- `admin_path()`: `ADMIN_PATH` when valid (5-40 of `a-z0-9-`, not a site/reserved path; `admin` is now allowed), otherwise `lahoresky-admin` (`config('site.admin.default_path')`); the APP_KEY-derived `cms-…` path is gone. `.env`, `.env.example` and `.env.production.example` set `ADMIN_PATH=lahoresky-admin`. launch:check still FAILs on an empty `ADMIN_PATH` and accepts `admin`.
+- Login: `App\Filament\Pages\Auth\Login` adds 5 password attempts per minute per IP+email (case-insensitive email, cleared on success) on top of Filament's 5/min per IP; the 2FA code step is not counted. Tests in `AdminAccessTest`, `LaunchCheckTest`.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
