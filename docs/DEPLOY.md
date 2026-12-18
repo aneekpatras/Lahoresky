@@ -14,7 +14,7 @@ No secrets in this file: every value comes from the server's `.env`. Commands as
 git clone <repository> /var/www/lahoresky && cd /var/www/lahoresky
 composer install --no-dev --optimize-autoloader
 npm ci && npm run vendor:copy            # copies libphonenumber-js to public/vendor/
-cp .env.example .env                     # then fill it (section 3)
+cp .env.production.example .env          # production defaults; then fill it (section 3)
 php artisan key:generate
 php artisan migrate --force              # creates the tables and fills the page sections
 php artisan filament:assets              # admin panel CSS/JS (git-ignored)
@@ -22,6 +22,7 @@ php artisan filament:assets              # admin panel CSS/JS (git-ignored)
 Then the data (section 7), the uploads (section 6) and the first admin (section 8).
 
 ## 3. `.env` keys to fill (names only)
+Start from `.env.production.example` (committed; key names and safe defaults only: `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true`, `SESSION_ENCRYPT=true`). Fill every empty value.
 - **App:** `APP_NAME`, `APP_ENV=production`, `APP_KEY`, `APP_DEBUG=false`, `APP_URL` (https, no trailing slash), `ADMIN_PATH` (a hard-to-guess admin path), `LOG_CHANNEL`, `LOG_LEVEL`.
 - **Database:** `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. Only while the final import runs: `LEGACY_DB_HOST`, `LEGACY_DB_PORT`, `LEGACY_DB_DATABASE`, `LEGACY_DB_USERNAME`, `LEGACY_DB_PASSWORD` (a `SELECT`-only user).
 - **Runtime:** `SESSION_DRIVER`, `SESSION_LIFETIME`, `SESSION_ENCRYPT=true`, `SESSION_DOMAIN`, `CACHE_STORE`, `QUEUE_CONNECTION=database` (or `redis` with `REDIS_*`).
@@ -82,10 +83,11 @@ php artisan queue:restart
 `php artisan optimize:clear` undoes it. Site content is cached by the app and refreshed automatically on every admin save.
 
 ## 10. Pre-launch checklist
-- [ ] `APP_ENV=production`, `APP_DEBUG=false`, HTTPS forced, `APP_URL` correct.
+- [ ] `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=warning`, HTTPS forced, `APP_URL` correct (compare `.env` with `.env.production.example`).
 - [ ] All `.env` keys of section 3 filled; contact data, tracking IDs and webhooks show correctly (view source of the home page, test the forms).
 - [ ] `php artisan test` passed on a staging copy; HTML sweep 0 differences against the last approved baseline.
 - [ ] A test lead from each form arrives by email and in the CRM; the queue worker is running.
+- [ ] A test comment (wait a few seconds before sending; the form refuses instant posts and filled honeypots) shows in admin → Comments as pending.
 - [ ] Admin created, 2FA working, admin path not guessable; `/wp-admin` and `/wp-login.php` answer 404.
 - [ ] Uploads complete; `/sitemap.xml` and `/robots.txt` correct; old URLs redirect (301) as planned.
 - [ ] Database and uploads backups scheduled; one restore tried.

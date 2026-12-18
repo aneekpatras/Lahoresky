@@ -167,7 +167,9 @@ class LeadFormsTest extends TestCase
     {
         $post = Post::published()->where('comment_status', 'open')->firstOrFail();
 
-        return $this->withHeader('Origin', $origin ?? rtrim(config('app.url'), '/'))->post('/wp-comments-post.php', $data + [
+        $shown = [\App\Support\Site\CommentGuard::sessionKey($post->wp_id) => now()->subMinute()->getTimestamp()];
+
+        return $this->withSession($shown)->withHeader('Origin', $origin ?? rtrim(config('app.url'), '/'))->post('/wp-comments-post.php', $data + [
             'comment_post_ID' => $post->wp_id, 'comment_parent' => 0, 'author' => 'Reader',
             'email' => 'reader@example.test', 'url' => '', 'comment' => 'Nice article '.uniqid(),
         ]);

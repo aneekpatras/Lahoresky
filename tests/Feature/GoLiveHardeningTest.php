@@ -3,13 +3,21 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\SecurityHeaders;
+use App\Models\Comment;
+use App\Models\Post;
+use App\Support\Site\CommentGuard;
+use App\Support\Site\SiteContent;
 use App\Support\TrustedProxies;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Support\Facades\RateLimiter;
 use Tests\TestCase;
 
 /** Pre-launch audit fixes (PROGRESS.md 7.5). */
 class GoLiveHardeningTest extends TestCase
 {
+    use DatabaseTransactions;
+
     /** Apache: the app adds the trailing slash, so .htaccess must never strip it (that loops). */
     public function test_htaccess_does_not_strip_trailing_slashes(): void
     {
@@ -101,6 +109,63 @@ class GoLiveHardeningTest extends TestCase
         $this->assertStringContainsString('location ^~ /wp-content/uploads/ {', $nginx);
         $this->assertStringContainsString("    location ~* \\.(php\\d*|phtml|phar|", $nginx);
         $this->assertMatchesRegularExpression('/suspected\)\$ \{\s*return 403;/', $nginx);
+    }
+
+    public function test_production_env_template_has_safe_defaults_and_no_values_for_secrets(): void
+    {
+        $parse = fn (string $file) => collect(file(base_path($file), FILE_IGNORE_NEW_LINES))
+            ->filter(fn ($l) => preg_match('/^[A-Z][A-Z0-9_]*=/', $l))
+            ->mapWithKeys(fn ($l) => [strstr($l, '=', true) => substr(strstr($l, '='), 1)]);
+        $prod = $parse('.env.production.example');
+
+        foreach (['APP_ENV' => 'production', 'APP_DEBUG' => 'false', 'LOG_LEVEL' => 'warning', 'SESSION_SECURE_COOKIE' => 'true',
+            'SESSION_ENCRYPT' => 'true', 'APP_KEY' => '', 'ADMIN_PATH' => '', 'TRUSTED_PROXIES' => ''] as $key => $value) {
+            $this->assertSame($value, $prod->get($key), $key);
+        }
+        $this->assertSame([], array_values(array_diff($parse('.env.example')->keys()->all(), $prod->keys()->all())),
+            'every key of .env.example is in the production template');
+        foreach ($prod as $key => $value) {
+            if (preg_match('/PASSWORD|SECRET|_KEY$|TOKEN|_ID$|WEBHOOK|EMAIL|PHONE|WHATSAPP|NOTIFY|USERNAME|CONVERSION|^APP_URL$|^MAIL_HOST$/', $key)) {
+                $this->assertSame('', $value, "$key must be empty in the template");
+            }
+        }
+        $this->assertStringContainsString('.env.production.example', file_get_contents(base_path('docs/DEPLOY.md')));
+    }
+
+    public function test_comment_form_has_an_off_screen_honeypot_and_a_minimum_time(): void
+    {
+        $post = Post::published()->where('comment_status', 'open')->firstOrFail();
+        $url = app(SiteContent::class)->permalink($post->wp());
+        $fields = ['comment_post_ID' => $post->wp_id, 'comment_parent' => 0, 'author' => 'Reader',
+            'email' => 'reader@example.test', 'url' => '', 'comment' => 'Guard test '.uniqid(), CommentGuard::HONEYPOT => ''];
+        $count = fn () => Comment::where('commentable_id', $post->id)->where('author_name', 'Reader')->count();
+        $send = function (array $extra = []) use ($fields) {
+            RateLimiter::clear('comment-flood:127.0.0.1');
+
+            return $this->withHeader('Origin', rtrim(config('app.url'), '/'))->post('/wp-comments-post.php', $extra + $fields);
+        };
+
+        // the form carries the honeypot once, inside the form, and showing it records the time in the session
+        $html = $this->get($url)->assertOk()->getContent();
+        $this->assertSame(1, substr_count($html, CommentGuard::HONEYPOT_HTML));
+        $this->assertMatchesRegularExpression('~<form [^>]*id="commentform".*'.preg_quote(CommentGuard::HONEYPOT_HTML, '~').'\s*</p></form>~s', $html);
+        $this->assertIsInt(session(CommentGuard::sessionKey($post->wp_id)));
+        $before = $count();
+
+        $send()->assertStatus(429);                         // right after the page was shown: too fast
+        $this->assertSame($before, $count());
+
+        $this->travel(CommentGuard::MIN_SECONDS + 1)->seconds();
+        $send([CommentGuard::HONEYPOT => 'http://spam.example.test'])->assertRedirect($url.'#respond');
+        $this->assertSame($before, $count(), 'a filled honeypot looks accepted but stores nothing');
+
+        $send()->assertRedirect($url.'#respond');           // a person, after a few seconds
+        $this->assertSame($before + 1, $count());
+        $this->assertSame('pending', Comment::latest('id')->first()->status);
+
+        session()->forget(CommentGuard::sessionKey($post->wp_id));
+        $send(['comment' => 'No page shown '.uniqid()])->assertStatus(419);   // a post without the page in this session
+        $this->assertSame($before + 1, $count());
     }
 
     /** config/session.php evaluated with the given APP_ENV and SESSION_SECURE_COOKIE (null: not set). */

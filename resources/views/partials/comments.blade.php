@@ -13,7 +13,7 @@
 <label for="url" class="screen-reader-text">Website</label><input placeholder="Website" id="url" name="url" type="url" value="" size="30" />
 <p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" /> <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser for the next time I comment.</label></p>
 <p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='{{ $commentPostId }}' id='comment_post_ID' />
-<input type='hidden' name='comment_parent' id='comment_parent' value='{{ $replyTo->id ?? 0 }}' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='{{ $replyTo->id ?? 0 }}' />{!! \App\Support\Site\CommentGuard::HONEYPOT_HTML !!}
 </p></form>	</div><!-- #respond -->
 @endif
 	

@@ -75,7 +75,9 @@ class AdminGroupCTest extends TestCase
     {
         RateLimiter::clear('comment-flood:127.0.0.1');
 
-        return $this->withHeader('Origin', url('/'))->post('/wp-comments-post.php', $fields + [
+        $shown = [\App\Support\Site\CommentGuard::sessionKey($this->post->wp_id) => now()->subMinute()->getTimestamp()];
+
+        return $this->withSession($shown)->withHeader('Origin', url('/'))->post('/wp-comments-post.php', $fields + [
             'comment_post_ID' => $this->post->wp_id, 'author' => 'Visitor', 'email' => 'visitor@example.test', 'url' => '']);
     }
 

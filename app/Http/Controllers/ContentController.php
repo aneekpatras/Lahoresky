@@ -98,6 +98,10 @@ class ContentController extends Controller
             $type === 'post' ? ['single-format-standard'] : [], self::SITE, $thumb ? ['featured-image-active'] : [],
             ['elementor-default', 'elementor-kit-1927']);
 
+        if ($post->comment_status === 'open') {
+            \App\Support\Site\CommentGuard::formShown(request(), (int) $post->ID);
+        }
+
         return view('pages.single', [
             'pageTitle' => $title.' &#8211; '.e($this->site->option('blogname')),
             'canonical' => $url,

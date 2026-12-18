@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Models\Property;
+use App\Support\Site\CommentGuard;
 use App\Support\Site\SiteContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\RateLimiter;
 /**
  * POST /wp-comments-post.php (the form's action is unchanged). Follows wp_handle_comment_submission():
  * comments must be open, name + email + text required (require_name_email), same length limits, duplicate and
- * 15-second flood checks. Every new comment is stored as "pending" (moderation), never published directly.
+ * 15-second flood checks, plus a honeypot field and a minimum time (CommentGuard). Every new comment is stored as "pending" (moderation), never published directly.
  */
 class CommentController extends Controller
 {
@@ -29,6 +30,17 @@ class CommentController extends Controller
         abort_unless($target, 404);
         if ($target->comment_status !== 'open') {
             return $this->fail('Sorry, comments are closed for this item.', 403);
+        }
+        // honeypot and minimum time (CommentGuard). A filled honeypot gets the normal "pending" answer, nothing stored.
+        $problem = CommentGuard::problem($request, $wpId);
+        if ($problem === 'honeypot') {
+            return redirect()->to($site->permalink($target->wp()).'#respond')->with('comment_pending', true);
+        }
+        if ($problem === 'no_form') {
+            return $this->fail('<strong>Error:</strong> Your session expired. Please reload the page and post your comment again.', 419);
+        }
+        if ($problem === 'too_fast') {
+            return $this->fail('<strong>Error:</strong> Please take a moment before posting your comment.', 429);
         }
 
         $author = trim(strip_tags((string) $request->input('author')));

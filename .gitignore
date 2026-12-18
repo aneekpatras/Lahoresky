@@ -27,9 +27,10 @@ Homestead.yaml
 Thumbs.db
 
 # --- Lahore Sky project ---
-# environment files: only .env.example is committed
+# environment files: only the two templates are committed
 .env.*
 !.env.example
+!.env.production.example
 # live-site captures and local comparison output (may contain contact data and tracking IDs from live)
 /reference/
 /comparison/
