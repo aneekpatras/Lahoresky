@@ -756,6 +756,10 @@ What changed compared with the live site (and the approved baseline):
 - Recovery when mail fails: `php artisan admin:login-code` (interactive, needs server shell) prints a one-time code for the same field; 10 minutes, single use, hashed, lifts a lockout. Refuses when `CACHE_STORE` is array/null.
 - launch:check: "An admin user with two-factor by email exists" (admin with a valid email, and a shared cache store). Tests `EmailTwoFactorTest` (15); app-2FA setup lines removed from older tests.
 
+### 7.10 SMTP (Gmail) ✅
+- `.env`: `MAIL_USERNAME` and `MAIL_FROM_ADDRESS` set to the owner's Gmail address (nothing else touched). `.env.production.example`: `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`, `MAIL_SCHEME=null`, the same address as username/from, `MAIL_PASSWORD` empty (template test updated). DEPLOY.md: app password note. **Owner action:** add `MAIL_PASSWORD` (Gmail app password).
+- Local: with `MAIL_MAILER=log` the 2FA email (subject "Here's your sign-in code") is written to `storage/logs/laravel.log` (checked).
+
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
 - `.gitignore` excludes:

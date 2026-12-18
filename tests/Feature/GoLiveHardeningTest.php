@@ -124,7 +124,14 @@ class GoLiveHardeningTest extends TestCase
         }
         $this->assertSame([], array_values(array_diff($parse('.env.example')->keys()->all(), $prod->keys()->all())),
             'every key of .env.example is in the production template');
-        foreach ($prod as $key => $value) {
+        // Gmail SMTP (owner's choice): host, port, scheme and the sending address are in the template; never the password.
+        $sender = $prod->get('MAIL_FROM_ADDRESS');
+        $this->assertNotFalse(filter_var($sender, FILTER_VALIDATE_EMAIL));
+        foreach (['MAIL_MAILER' => 'smtp', 'MAIL_HOST' => 'smtp.gmail.com', 'MAIL_PORT' => '587', 'MAIL_SCHEME' => 'null',
+            'MAIL_USERNAME' => $sender, 'MAIL_PASSWORD' => ''] as $key => $value) {
+            $this->assertSame($value, $prod->get($key), $key);
+        }
+        foreach ($prod->except(['MAIL_HOST', 'MAIL_USERNAME']) as $key => $value) {
             if (preg_match('/PASSWORD|SECRET|_KEY$|TOKEN|_ID$|WEBHOOK|EMAIL|PHONE|WHATSAPP|NOTIFY|USERNAME|CONVERSION|^APP_URL$|^MAIL_HOST$/', $key)) {
                 $this->assertSame('', $value, "$key must be empty in the template");
             }
