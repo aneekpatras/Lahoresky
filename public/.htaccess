@@ -13,10 +13,8 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # No trailing-slash redirect here: WordPress URLs end with "/" and the app adds it
+    # (AddTrailingSlash). Laravel's default strip-slash rule would loop with it.
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d

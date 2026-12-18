@@ -13,7 +13,7 @@ See `PLAN.md` for the full plan.
   2. **ID clash.** New admin items get max `wp_id` + 1, which can collide with IDs live WordPress hands out after the 2026-12-14 backup. Before any real admin content is created, give the new admin its own ID range (for example from 100000) in `App\Support\Site\WpIds`.
   3. **The clean step is not scripted.** `clean.sql` was filtered by hand in Step 1. Before the freeze, write `tools/data/clean_dump.py` and prove it reproduces today's `clean.sql` from today's dump.
 - **Groups A, B and C (7.2c–e) approved** (owner, 2026-12-18: local placeholder avatar instead of Gravatar; comments stay plain text; Reply link as it is).
-- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batches 2 and 3 approved.** Final polish (owner, 2026-12-19), one commit per group: 1. clear admin labels ✅; 2. go-live data risks ✅; 3. live-site bugs ✅; 4. `docs/DEPLOY.md` ✅. **Waiting for the owner's approval.** Next after approval: staging deploy following `docs/DEPLOY.md`, then the go-live data plan. All page sections planned in 7.3 are now editable (11 pages, 1,001 sections; why-choose-us keeps its block content); hard-coded by decision: thank-you, contact-us, our-location, blogs header, property header.
+- **Page sections (7.3c):** Batch 1 approved (labels stay as generated; rename once at the end). **Batches 2 and 3 approved.** Final polish (owner, 2026-12-19), one commit per group: 1. clear admin labels ✅; 2. go-live data risks ✅; 3. live-site bugs ✅; 4. `docs/DEPLOY.md` ✅ (approved). Pre-launch audit fixes (7.5): Group 1 ✅, Group 2 and 3 next, then stop for approval. All page sections planned in 7.3 are now editable (11 pages, 1,001 sections; why-choose-us keeps its block content); hard-coded by decision: thank-you, contact-us, our-location, blogs header, property header.
   - Later: rename the generated block/field labels once, at the end. Per batch: run `tools/sections/convert.py` on each view, add a `seed_page_sections_batchN` migration, tests, full suite + sweep once, commit.
   - Hard-coded by decision: thank-you, contact-us, our-location, the blogs header, the property header.
 - Next resources, in order. Per group: only the new tests while developing; the full suite and the 167-URL sweep once at the end of the group; commit after a clean secrets scan.
@@ -731,6 +731,10 @@ What changed compared with the live site (and the approved baseline):
 ### 7.4d Polish 4: `docs/DEPLOY.md` ✅
 - Under 120 lines, no secrets (`.env` key names only): server requirements (PHP 8.4 + extensions, php.ini limits, MariaDB), first install, `.env` keys by group, queue worker (supervisor example; the lead mails/webhooks are queued), scheduler (cron; no tasks yet), storage/uploads permissions (no PHP execution in uploads), uploads sync, caching commands, first admin (`admin:create`, 2FA), the data go-live plan, a pre-launch checklist and a rollback plan. README links it.
 - **End of group:** full suite **123 tests, 9,113 assertions, all pass**. Sweep **167 URLs, 0 differences** (new baseline from 7.4c).
+
+### 7.5 Pre-launch audit fixes (owner, 2026-12-19; one commit per group)
+- **Audit (read-only):** npm 0 vulnerabilities; composer 34 advisories (all patch releases); Apache redirect loop found (Laravel's stock strip-slash rule in `public/.htaccess` vs the app's `AddTrailingSlash`).
+- **Group 1 ✅:** strip-slash rule removed from `public/.htaccess` (comment explains why). `composer update`: minor/patch only (Laravel 13.48.0, Symfony 8.2.2, guzzle 8.8.1, nette/php-generator 4.2.5, phpunit 12.5.50); `composer audit` now clean. Test `GoLiveHardeningTest`. Full suite 124 tests, 9,120 assertions, pass; sweep 167 URLs, 0 differences.
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
