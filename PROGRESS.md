@@ -30,7 +30,7 @@ See `PLAN.md` for the full plan.
   - run `python -I tools/snapshot/sweep.py baseline|compare <base>`;
   - start servers with `PHP_CLI_SERVER_WORKERS=4 QUEUE_CONNECTION=null`;
   - remove the worktree afterwards (it holds a copy of `.env`).
-- Owner actions still open: `SITE_PRIVACY_EMAIL` in `.env`; `MAIL_PASSWORD` (Gmail app password) in `.env`.
+- Owner actions still open: `LEADS_NOTIFY_TO` holds a test address; replace it with the two final addresses (comma separated), then `php artisan config:clear` and `php artisan queue:restart`. (`SITE_PRIVACY_EMAIL` and `MAIL_PASSWORD` are set, 2026-12-21.)
 
 ## Steps 1–2 ✅
 - `lahoresky-rea/src/clean.sql`: 7 WordPress tables only; `wp_options_log`, triggers, secrets, contact data and webhooks excluded.
@@ -770,6 +770,20 @@ What changed compared with the live site (and the approved baseline):
 - Cause of missing lead mails locally: `LEADS_NOTIFY_TO` empty and no queue worker (16 lead jobs waiting; none failed). The webhook URLs pointed at the real Make.com scenario, so a local worker would have pushed test leads to the CRM.
 - `PushLeadToWebhook` now calls the webhook only when `LEADS_WEBHOOK_ENABLED=true` (`config('site.leads.webhook_enabled')`, parsed as boolean); otherwise the lead is marked "skipped" with no request. `.env.example` false, `.env.production.example` true. launch:check (19 checks): FAIL in production unless enabled and both URLs set (names only). DEPLOY.md section 3 note.
 - Local data: the 16 pending jobs (8 notification, 8 webhook) deleted; the 8 local leads kept, webhook status set to "skipped". Tests in `LeadFormsTest`, `LaunchCheckTest`, `GoLiveHardeningTest`.
+
+### 7.13 Lead email test, admin "Forgot password?" (2026-12-21, commit cc40bc0) ✅
+- **`.env` (not in git):** `SITE_PRIVACY_EMAIL` added (the privacy page sentence now ends with the address, checked on the running site); `LEADS_NOTIFY_TO` set to a **test** address for now (owner will give two final addresses).
+- **Two notify addresses:** already supported, no code change: `config/site.php` splits `LEADS_NOTIFY_TO` on commas and trims; one admin mail goes to all of them (all in To). Format: `LEADS_NOTIFY_TO=first@example.com,second@example.com`. Tests in `LeadFormsTest` read the env value the way the app does, for one and for two addresses.
+- **Live lead test (local):** queue worker with PHP 8.4; one contact lead sent through the site's form: `SendLeadNotifications` DONE (admin mail + thank-you sent), `PushLeadToWebhook` DONE as "skipped" (`LEADS_WEBHOOK_ENABLED` not set), 0 failed jobs. Before that, the 2 queued jobs of an older local lead (#589) were deleted on the owner's choice and its webhook status set to "skipped".
+- **"Forgot password?" on the admin login:** Filament's own `->passwordReset()`, with two small subclasses:
+  - `App\Filament\Pages\Auth\RequestPasswordReset`: an address with no account gets the same "sent" answer as an admin's (stock Filament says "We can't find a user with that email address", checked). Non-admin users get the same answer and no email (Filament).
+  - `App\Filament\Pages\Auth\ResetPassword`: same password rule as `admin:create` (12+, mixed case, number, symbol).
+  - From Filament/Laravel: signed link, token stored hashed, 60 minutes (`auth.passwords.users.expire`), deleted on use (single use); 2 requests a minute per IP, one email a minute per account; reset page 2 tries a minute per IP and per email; the reset never logs in (back to login, the emailed sign-in code is still asked); remember token changes.
+  - `AppServiceProvider`: on `PasswordReset`, that user's database sessions are deleted (like `admin:password`).
+  - **The reset email is queued** (`Filament\Auth\Notifications\ResetPassword` is `ShouldQueue`): no worker = no email. DEPLOY.md sections 4 and 8 and a checklist item updated.
+- **Admin account:** the existing admin's email was changed to the owner's test address (same account and role; still one user), and one real reset email was sent to it: job DONE, 0 failed.
+- **Tests:** `AdminPasswordResetTest` (10). Full suite **177 tests, 10,258 assertions, all pass**.
+- **Local PHP note:** `php` on PATH is XAMPP's 8.2; the project needs 8.4 (WinGet `PHP.PHP.8.4`). Local server: `php -S 127.0.0.1:8000 ..\vendor\laravel\framework\src\Illuminate\Foundation\resources\server.php` from `public/` (`artisan serve` with `PHP_CLI_SERVER_WORKERS` never listened on Windows).
 
 ## Repository (local git, no remote)
 - `git init` (branch `main`); first commit "Steps 1-6 complete". No remote is configured.
