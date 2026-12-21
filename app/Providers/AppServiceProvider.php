@@ -30,6 +30,15 @@ class AppServiceProvider extends ServiceProvider
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Foundation\Http\Events\RequestHandled::class,
             fn ($event) => $event->request->route()?->flushController());
 
+        // A password reset from the "Forgot password?" link ends that user's other sessions, like `admin:password`.
+        // (Filament already changes the remember token; AuthenticateSession also logs out sessions with the old hash.)
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\PasswordReset::class, function ($event): void {
+            if (config('session.driver') === 'database') {
+                \Illuminate\Support\Facades\DB::table((string) config('session.table', 'sessions'))
+                    ->where('user_id', $event->user->getAuthIdentifier())->delete();
+            }
+        });
+
         \App\Support\TrustedProxies::apply(config('site.trusted_proxies'));
         View::composer(['layouts.app', 'partials.*', 'pages.*'], LayoutComposer::class);
         // the exception handler renders "errors::404"; errors/410 includes "errors.404"

@@ -34,8 +34,8 @@ Start from `.env.production.example` (committed; key names and safe defaults onl
 
 `.env` is never committed; keep a copy in the team's password manager.
 
-## 4. Queue worker (lead emails and CRM webhooks)
-Leads are saved first, then mailed and pushed to the webhooks by queued jobs (5 tries with backoff). Supervisor example, `/etc/supervisor/conf.d/lahoresky-worker.conf`:
+## 4. Queue worker (lead emails, CRM webhooks, password reset emails)
+Leads are saved first, then mailed and pushed to the webhooks by queued jobs (5 tries with backoff). The admin "Forgot password?" email is queued too: **without a running worker no reset link is ever sent.** (The 2FA sign-in code email is sent at once, not queued.) Supervisor example, `/etc/supervisor/conf.d/lahoresky-worker.conf`:
 ```ini
 [program:lahoresky-worker]
 command=php /var/www/lahoresky/artisan queue:work --sleep=3 --tries=5 --max-time=3600
@@ -73,7 +73,7 @@ stdout_logfile=/var/www/lahoresky/storage/logs/worker.log
 ## 8. First admin
 `php artisan admin:create` asks for name, email and password (interactive only, nothing on the command line). Two-factor is required and needs no setup: at every login a 6-digit code is emailed to the admin's own address (valid 10 minutes, single use; 5 wrong codes lock 2FA for 15 minutes; a new code at most once a minute). So mail (section 3) and a shared `CACHE_STORE` (database/redis/file, not array) must work before the first login. Admin URL: `APP_URL/ADMIN_PATH`.
 
-Forgotten password: `php artisan admin:password` asks for the admin's email, then the new password twice (hidden, same rule; interactive only, never printed). It logs out that admin's other sessions; 2FA is unchanged.
+Forgotten password: the login page has a **Forgot password?** link (Filament's reset). It emails a link to the admin's own address, valid 60 minutes and single use (`auth.passwords.users.expire`); 2 requests a minute per IP, at most one email a minute per account. Every address gets the same answer, so the page never shows whether it belongs to an admin. The new password follows the same rule as `admin:create`; the reset ends the admin's other sessions and does not log in: the emailed sign-in code is still required. The email is **queued** (section 4) and its link uses `APP_URL`. On the server without mail: `php artisan admin:password` asks for the admin's email, then the new password twice (hidden, same rule; interactive only, never printed). It logs out that admin's other sessions; 2FA is unchanged.
 
 Code email not arriving (mail down): `php artisan admin:login-code` asks for the admin's email and prints a one-time 6-digit code to type into the same code field (valid 10 minutes, single use; also lifts a wrong-code lockout). It needs shell access to the server. Then fix mail.
 
@@ -92,6 +92,7 @@ php artisan queue:restart
 - [ ] All `.env` keys of section 3 filled; contact data, tracking IDs and webhooks show correctly (view source of the home page, test the forms).
 - [ ] `php artisan test` passed on a staging copy; HTML sweep 0 differences against the last approved baseline.
 - [ ] A test lead from each form arrives by email and in the CRM (`LEADS_WEBHOOK_ENABLED=true`); the queue worker is running.
+- [ ] Admin login → "Forgot password?" → the reset email arrives (needs the queue worker) and its link opens on the production domain.
 - [ ] A test comment (wait a few seconds before sending; the form refuses instant posts and filled honeypots) shows in admin → Comments as pending.
 - [ ] Admin created, 2FA working, `ADMIN_PATH` set; logins limited to 5 a minute per IP and per IP+email; `/wp-admin` and `/wp-login.php` answer 404.
 - [ ] Uploads complete; `/sitemap.xml` and `/robots.txt` correct; old URLs redirect (301) as planned.

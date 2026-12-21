@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
+use App\Filament\Pages\Auth\RequestPasswordReset;
+use App\Filament\Pages\Auth\ResetPassword;
 use App\Auth\EmailCodeAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -29,6 +31,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path(admin_path())              // from ADMIN_PATH, default "lahoresky-admin" (see admin_path())
             ->login(Login::class)             // 5 attempts per minute per IP (Filament) and per IP+email (ours)
+            // "Forgot password?": Filament's emailed reset link (queued mail, 60 min, single use). Never logs in: the
+            // emailed sign-in code is still required. See RequestPasswordReset / ResetPassword for our two changes.
+            ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
             ->profile(isSimple: false)        // name, email, password (2FA needs no setup)
             // Two-factor authentication is required: a 6-digit code emailed to the admin's own address (see EmailCodeAuthentication).
             ->multiFactorAuthentication([

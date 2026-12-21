@@ -198,6 +198,54 @@ class LeadFormsTest extends TestCase
         Mail::assertSent(LeadReceived::class, fn ($m) => $m->hasReplyTo('a@example.test'));
     }
 
+    /** Reads config/site.php with LEADS_NOTIFY_TO set to $value, the same way the app loads it. */
+    private function notifyToFromEnv(string $value): array
+    {
+        $old = [$_ENV['LEADS_NOTIFY_TO'] ?? null, $_SERVER['LEADS_NOTIFY_TO'] ?? null];
+        $_ENV['LEADS_NOTIFY_TO'] = $_SERVER['LEADS_NOTIFY_TO'] = $value;
+        try {
+            return (require config_path('site.php'))['leads']['notify_to'];
+        } finally {
+            foreach ([0 => '_ENV', 1 => '_SERVER'] as $i => $global) {
+                if ($old[$i] === null) {
+                    unset($GLOBALS[$global]['LEADS_NOTIFY_TO']);
+                } else {
+                    $GLOBALS[$global]['LEADS_NOTIFY_TO'] = $old[$i];
+                }
+            }
+        }
+    }
+
+    private function sendNotificationTo(array $notifyTo): void
+    {
+        Mail::fake();
+        config(['site.leads.notify_to' => $notifyTo]);
+        $lead = Lead::create(['form' => 'contact', 'name' => 'A', 'email' => 'a@example.test']);
+        (new SendLeadNotifications($lead))->handle();
+    }
+
+    public function test_one_notify_address_gets_the_lead(): void
+    {
+        $to = $this->notifyToFromEnv('sales@example.test');
+        $this->assertSame(['sales@example.test'], array_values($to));
+
+        $this->sendNotificationTo($to);
+        Mail::assertSent(LeadReceived::class, 1);
+        Mail::assertSent(LeadReceived::class, fn ($m) => $m->hasTo('sales@example.test') && count($m->to) === 1);
+    }
+
+    public function test_two_comma_separated_notify_addresses_both_get_every_lead(): void
+    {
+        $to = $this->notifyToFromEnv(' first@example.test , second@example.test ,');
+        $this->assertSame(['first@example.test', 'second@example.test'], array_values($to));
+
+        $this->sendNotificationTo($to);
+        Mail::assertSent(LeadReceived::class, 1); // one mail, both addresses in To
+        Mail::assertSent(LeadReceived::class, fn ($m) => $m->hasTo('first@example.test')
+            && $m->hasTo('second@example.test') && count($m->to) === 2);
+        Mail::assertNotSent(LeadThankYou::class, fn ($m) => $m->hasTo('first@example.test') || $m->hasTo('second@example.test'));
+    }
+
     // ------------------------------------------------------------------ comments
 
     private function comment(array $data = [], ?string $origin = null): \Illuminate\Testing\TestResponse
