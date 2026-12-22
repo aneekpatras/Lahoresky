@@ -614,6 +614,7 @@
 
 
 </script>
+@include('partials.floating-widgets')
 <script>
   const backToTopButton = document.querySelector('.back-to-top');
 
