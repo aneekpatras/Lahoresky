@@ -28,6 +28,8 @@ use Filament\Tables\Table;
  */
 class SliderResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
     protected static ?string $model = Slider::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
@@ -45,7 +47,7 @@ class SliderResource extends Resource
         $url = fn (string $name, string $label) => TextInput::make($name)->label($label)->maxLength(2000)
             ->rule('nullable')->rule(fn () => function (string $attribute, $value, \Closure $fail) {
                 if (filled($value) && ! preg_match('~^(https?://|/)~i', (string) $value)) {
-                    $fail('Use a full address (https://…) or a site path starting with /.');
+                    $fail('Use a full address (https://â€¦) or a site path starting with /.');
                 }
             });
 

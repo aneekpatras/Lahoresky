@@ -22,6 +22,8 @@ use Filament\Tables\Table;
  */
 class MenuResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
     protected static ?string $model = Menu::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBars3;
@@ -55,7 +57,7 @@ class MenuResource extends Resource
             Section::make()->columnSpanFull()->schema([
                 TextInput::make('name')->required()->maxLength(200)->helperText('For the admin only.'),
                 TextInput::make('slug')->disabled()->dehydrated(false)
-                    ->helperText(fn (?Menu $record): string => 'Shown in: '.(self::PLACES[$record?->slug] ?? '—').'. Fixed: the layout finds the menu by this name.'),
+                    ->helperText(fn (?Menu $record): string => 'Shown in: '.(self::PLACES[$record?->slug] ?? 'â€”').'. Fixed: the layout finds the menu by this name.'),
             ]),
         ]);
     }

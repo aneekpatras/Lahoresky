@@ -22,6 +22,13 @@ use Illuminate\Support\Str;
 /** Form submissions: read only (no create, edit or delete), with filters and a CSV export of the filtered list. */
 class LeadResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
+    protected static function allowedRoles(): array
+    {
+        return [\App\Models\User::ROLE_ADMIN, \App\Models\User::ROLE_SALES];
+    }
+
     public const WEBHOOK = ['pending' => 'Pending', 'sent' => 'Sent', 'failed' => 'Failed', 'skipped' => 'Skipped'];
 
     protected static ?string $model = Lead::class;
@@ -61,7 +68,7 @@ class LeadResource extends Resource
 
     public static function infolist(Schema $schema): Schema
     {
-        $optional = fn (string $field, ?string $label = null) => TextEntry::make($field)->label($label ?? Str::headline($field))->placeholder('—');
+        $optional = fn (string $field, ?string $label = null) => TextEntry::make($field)->label($label ?? Str::headline($field))->placeholder('â€”');
 
         return $schema->columns(2)->components([
             TextEntry::make('form')->formatStateUsing(fn (?string $state) => self::formLabel($state)),
@@ -69,17 +76,17 @@ class LeadResource extends Resource
             TextEntry::make('name'),
             TextEntry::make('email'),
             $optional('phone'), $optional('city'), $optional('project'), $optional('bedrooms'), $optional('budget'),
-            $optional('call_time'), TextEntry::make('visit_date')->date('Y-m-d')->placeholder('—'),
+            $optional('call_time'), TextEntry::make('visit_date')->date('Y-m-d')->placeholder('â€”'),
             $optional('page_url', 'Page'),
-            TextEntry::make('message')->columnSpanFull()->placeholder('—')
+            TextEntry::make('message')->columnSpanFull()->placeholder('â€”')
                 ->formatStateUsing(fn (?string $state) => nl2br(e((string) $state)))->html(),
-            TextEntry::make('utm')->label('UTM')->placeholder('—')
+            TextEntry::make('utm')->label('UTM')->placeholder('â€”')
                 ->formatStateUsing(fn ($state) => is_array($state) ? collect($state)->map(fn ($v, $k) => $k.'='.$v)->implode(', ') : (string) $state),
             TextEntry::make('webhook_status')->label('Webhook')->formatStateUsing(fn (?string $state) => self::WEBHOOK[$state] ?? (string) $state),
             TextEntry::make('webhook_attempts')->label('Webhook attempts'),
-            TextEntry::make('webhook_sent_at')->label('Webhook sent')->dateTime('Y-m-d H:i')->placeholder('—'),
-            TextEntry::make('notified_at')->label('Email notification')->dateTime('Y-m-d H:i')->placeholder('—'),
-            TextEntry::make('confirmed_at')->label('Confirmation email')->dateTime('Y-m-d H:i')->placeholder('—'),
+            TextEntry::make('webhook_sent_at')->label('Webhook sent')->dateTime('Y-m-d H:i')->placeholder('â€”'),
+            TextEntry::make('notified_at')->label('Email notification')->dateTime('Y-m-d H:i')->placeholder('â€”'),
+            TextEntry::make('confirmed_at')->label('Confirmation email')->dateTime('Y-m-d H:i')->placeholder('â€”'),
         ]);
     }
 

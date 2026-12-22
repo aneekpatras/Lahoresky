@@ -28,6 +28,8 @@ use Illuminate\Support\HtmlString;
  */
 class PageResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
     protected static ?string $model = Page::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
@@ -72,13 +74,13 @@ class PageResource extends Resource
         $display = PageSectionForm::display($s);
         $field = match (true) {
             $s->type === 'rich' => Textarea::make('s'.$s->id)->rows(4)->autosize()
-                ->helperText('Allowed: <strong>, <em>, <b>, <i>, <br>, <span>, <a href="…">. Other HTML is refused.'),
+                ->helperText('Allowed: <strong>, <em>, <b>, <i>, <br>, <span>, <a href="â€¦">. Other HTML is refused.'),
             in_array($s->type, ['text'], true) && (mb_strlen($display) > 90 || str_contains($display, "\n")) => Textarea::make('s'.$s->id)->rows(3)->autosize(),
             default => TextInput::make('s'.$s->id),
         };
         if ($s->type === 'image') {
             $field->helperText(new HtmlString('<img src="'.e(PageSections::resolve((string) $s->value)).'" alt="" style="max-height:90px;margin-top:4px">'
-                .'Upload new images in Site → Media and paste their address here.'));
+                .'Upload new images in Site â†’ Media and paste their address here.'));
         }
 
         return $field->label($s->label)->hint($s->key)->required()->maxLength($s->type === 'rich' || $s->type === 'text' ? 10000 : 1000)

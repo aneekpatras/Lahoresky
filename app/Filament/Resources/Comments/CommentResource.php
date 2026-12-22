@@ -27,6 +27,8 @@ use Illuminate\Support\Collection;
  */
 class CommentResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
     public const STATUSES = ['pending' => 'Pending', 'approved' => 'Approved', 'spam' => 'Spam'];
 
     protected static ?string $model = Comment::class;
@@ -56,12 +58,12 @@ class CommentResource extends Resource
         return $schema->columns(2)->components([
             TextEntry::make('author_name')->label('Name'),
             TextEntry::make('author_email')->label('Email'),
-            TextEntry::make('author_url')->label('Website')->placeholder('—'),
+            TextEntry::make('author_url')->label('Website')->placeholder('â€”'),
             TextEntry::make('commentable.title')->label('On'),
-            TextEntry::make('parent.author_name')->label('In reply to')->placeholder('—'),
+            TextEntry::make('parent.author_name')->label('In reply to')->placeholder('â€”'),
             TextEntry::make('status')->formatStateUsing(fn (string $state) => self::STATUSES[$state] ?? ucfirst($state)),
             TextEntry::make('created_at')->label('Submitted')->dateTime('Y-m-d H:i'),
-            TextEntry::make('ip')->label('IP')->placeholder('—'),
+            TextEntry::make('ip')->label('IP')->placeholder('â€”'),
             TextEntry::make('content')->label('Comment')->columnSpanFull()
                 ->formatStateUsing(fn (?string $state) => nl2br(e((string) $state)))->html(),
         ]);

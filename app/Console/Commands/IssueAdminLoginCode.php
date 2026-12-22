@@ -26,7 +26,7 @@ class IssueAdminLoginCode extends Command
         }
 
         $email = strtolower(trim((string) $this->ask('Admin email')));
-        $user = $email === '' ? null : User::where('role', User::ROLE_ADMIN)->whereRaw('lower(email) = ?', [$email])->first();
+        $user = $email === '' ? null : User::whereIn('role', array_keys(User::ROLES))->whereRaw('lower(email) = ?', [$email])->first();
         if (! $user) {
             $this->error('No admin user has that email.');
 

@@ -21,6 +21,13 @@ use Filament\Support\Icons\Heroicon;
  */
 class SiteSettings extends Page
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
+    protected static function allowedRoles(): array
+    {
+        return [\App\Models\User::ROLE_ADMIN];
+    }
+
     /** option key => label. Everything else in the options table is not editable here. */
     public const FIELDS = [
         'blogname' => 'Site name',

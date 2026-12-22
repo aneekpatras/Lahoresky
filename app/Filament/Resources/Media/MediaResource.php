@@ -27,6 +27,8 @@ use Illuminate\Support\HtmlString;
 /** The media library (WordPress attachments): list, search, upload, alt text and title, delete when unused. */
 class MediaResource extends Resource
 {
+    use \App\Filament\Concerns\RestrictedByRole;
+
     protected static ?string $model = Media::class;
 
     protected static ?string $modelLabel = 'media file';
@@ -54,7 +56,7 @@ class MediaResource extends Resource
                     ? new HtmlString('<img src="'.e(self::thumbUrl($record)).'" alt="" style="max-width:100%;height:auto">') : null),
                 TextEntry::make('url')->label('Address')->state(fn (?Media $record) => $record?->url())->copyable(),
                 TextEntry::make('info')->label('Type and size')->state(fn (?Media $record) => $record
-                    ? $record->mime_type.($record->width ? " · {$record->width}×{$record->height} px" : '') : null),
+                    ? $record->mime_type.($record->width ? " Â· {$record->width}Ã—{$record->height} px" : '') : null),
                 TextEntry::make('usage')->label('Used in')->state(fn (?Media $record) => $record
                     ? (implode(', ', MediaUsage::of($record)) ?: 'Not used (can be deleted)') : null),
             ]),
